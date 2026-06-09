@@ -1,0 +1,14 @@
+*.zip
+
+_source/
+_remote_verify/
+review/tmp/
+
+build/
+install/
+log/
+
+.colcon/
+__pycache__/
+*.pyc
+

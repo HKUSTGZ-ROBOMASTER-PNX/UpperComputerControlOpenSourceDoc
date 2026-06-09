@@ -1,0 +1,187 @@
+# 飞书同步记录
+
+同步时间：2026-06-10（Asia/Shanghai）
+
+## 目标
+
+- 本地目录：`D:\Code\rm26_upper_control_opensource_report`
+- 本地文件：`report/README.md`，`report/01_*.md` 到 `report/10_*.md`
+- 飞书路径：队务 > RM26 > 车组/技术组文档 > 工程 > RM26工程机器人上位机开源报告
+- 同步策略：不合并章节；README 作为根节点索引页；01-10 各自作为根节点下独立子页面。
+
+## lark-cli doctor
+
+命令：`lark-cli doctor`
+
+结果：通过。
+
+- cli_version: `1.0.50`
+- cli_update: `1.0.50 (up to date)`
+- config_file: `config.json found`
+- app_resolved: `app: cli_aaa2a8c910385cbd (feishu)`
+- bot_identity: ready
+- user_identity: ready
+- identity_ready: at least one identity is available
+- endpoint_open: `https://open.feishu.cn reachable`
+- endpoint_mcp: `https://mcp.feishu.cn/mcp reachable`
+- workspace: `local`
+
+本次所有飞书操作均显式使用 `--as user`。
+
+## Skill 读取
+
+已按要求读取：
+
+- `C:\Users\18384\.agents\skills\lark-shared\SKILL.md`
+- `C:\Users\18384\.agents\skills\lark-wiki\SKILL.md`
+- `C:\Users\18384\.agents\skills\lark-doc\SKILL.md`
+- `C:\Users\18384\.agents\skills\lark-markdown\SKILL.md`
+- `C:\Users\18384\.agents\skills\lark-drive\SKILL.md`
+- `lark-cli skills read lark-doc references/lark-doc-create.md`
+- `lark-cli skills read lark-doc references/lark-doc-fetch.md`
+- `lark-cli skills read lark-doc references/lark-doc-update.md`
+- `lark-cli skills read lark-doc references/lark-doc-md.md`
+
+## 路径定位
+
+命令：
+
+```powershell
+lark-cli drive +search --as user --query "RM26工程机器人上位机开源报告" --only-title --format json
+lark-cli drive +inspect --as user --url "https://zanpw3z2hb6.feishu.cn/wiki/Qpa1w1uBCiIVlnkQEqCcXtaHnmd" --format json
+```
+
+定位结果：
+
+- 根节点标题：`RM26工程机器人上位机开源报告`
+- 根节点 wiki URL：`https://zanpw3z2hb6.feishu.cn/wiki/Qpa1w1uBCiIVlnkQEqCcXtaHnmd`
+- space_id：`7361362070174498820`
+- root node_token：`Qpa1w1uBCiIVlnkQEqCcXtaHnmd`
+- root obj_type：`docx`
+- root obj_token / doc token：`DsPFdsuV7ob6GYxCXk3cZRk9nKg`
+- root doc URL：`https://www.feishu.cn/docx/DsPFdsuV7ob6GYxCXk3cZRk9nKg`
+
+备注：`lark-cli wiki +node-get --as user --node-token Qpa1w1uBCiIVlnkQEqCcXtaHnmd` 对该 raw token 返回 validation，要求 `--obj-type` 或 typed URL；本次使用 `drive +inspect` 成功完成 wiki 解包。初次 `wiki +node-list` 显示根节点下无子节点，随后创建 10 个子页面。
+
+## 创建与覆盖结果
+
+根节点 README 覆盖命令：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc DsPFdsuV7ob6GYxCXk3cZRk9nKg --command overwrite --doc-format markdown --content @report/README.md --format json
+```
+
+结果：success，revision_id `4`，warnings `[]`。
+
+子节点均通过以下模式创建并覆盖：
+
+```powershell
+lark-cli wiki +node-create --as user --space-id 7361362070174498820 --parent-node-token Qpa1w1uBCiIVlnkQEqCcXtaHnmd --obj-type docx --title "<file>.md" --format json
+lark-cli docs +update --as user --api-version v2 --doc <obj_token> --command overwrite --doc-format markdown --content @report/<file>.md --format json
+```
+
+| 本地文件 | 远端标题 | node_token | doc token / obj_token | 覆盖结果 | revision_id |
+|---|---|---|---|---|---|
+| `README.md` | RM26工程机器人上位机开源报告 | `Qpa1w1uBCiIVlnkQEqCcXtaHnmd` | `DsPFdsuV7ob6GYxCXk3cZRk9nKg` | success | 4 |
+| `01_overall_architecture.md` | 01 整体框架介绍 | `SOXuw0UdKiK7lEkZ2mkcl0vznMd` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 3 |
+| `02_deploy_build_run.md` | 02 部署、构建与启动 | `U0tZwlgFui6WqtkZCDTcTdpJnpg` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 2 |
+| `03_ecat2can_and_sland_can.md` | 03 ecat2can 与 Sland CAN | `F90zwak6zik0I3km3bhcEHpRnpb` | `QqVMdoEQAoSaprx2Sg1cs52OnZb` | success | 3 |
+| `04_write_hardware_interface.md` | 04 如何编写 hardware interface | `VEUXwvO1GiwbV9k0tdRcXKh7nvb` | `Bs1AdDwajoH6I3xpoePcwb0hnDc` | success | 3 |
+| `05_can_device_interface_development.md` | 05 基于 CANDeviceInterface 开发 CAN 设备 | `INC0wrJv1ikdBAkooO6c8TAjnff` | `DMHKdbWeKosYs2xKCZXcd9RunKf` | success | 3 |
+| `06_existing_hardware_interface_usage.md` | 06 现有 hardware interface 功能与使用 | `F7pSweenxi2qAEkop0PctC0Mnsd` | `Lse3dLSoYocXb3xDXPgcgOMAnOg` | success | 4 |
+| `07_write_controller.md` | 07 如何编写 controller | `EF0EwpUaCiJWwvkMqSAcPAQen8g` | `JKPNdD2nGoxvFcxawFHcU0tCnOg` | success | 3 |
+| `08_control_launch_data_flow.md` | 08 整车 control.launch.py 数据流 | `Ml0MwVsTviDXTUkJE0PcYZQLnhf` | `EXpUd48qaobgZwxSKokcWhb0nHb` | success | 3 |
+| `09_arm_and_chassis_power_features.md` | 09 机械臂控制与底盘功率控制特点 | `QluDwIm9aioMd3k5NIycgGHAn28` | `Gm0WdAsC3oMQo5xWqgcc2oijnHd` | success | 3 |
+| `10_rm_manager_referee_vtm.md` | 10 rm_manager、裁判系统与图传 | `PsbBwZsXEiAbX6ky3fXcSCp2nRe` | `DEUhd0jaXoJIk9xDknkcBF80nkd` | success | 4 |
+
+创建/覆盖过程中未返回权限错误，未返回 warnings。
+
+## 子节点校验
+
+命令：
+
+```powershell
+lark-cli wiki +node-list --as user --space-id 7361362070174498820 --parent-node-token Qpa1w1uBCiIVlnkQEqCcXtaHnmd --page-all --format json
+```
+
+结果：根节点下共有 10 个子节点，均为 `obj_type: docx`，`parent_node_token` 均为 `Qpa1w1uBCiIVlnkQEqCcXtaHnmd`。飞书会根据 Markdown 一级标题更新页面标题，因此子节点标题显示为章节中文标题，而不是原始文件名；token 映射见上表。
+
+## Fetch / Diff 验证
+
+逐文件执行：
+
+```powershell
+lark-cli docs +fetch --as user --api-version v2 --doc <doc_token> --doc-format markdown --format json
+```
+
+验证结果：
+
+| 本地文件 | fetch | 差异结论 |
+|---|---|---|
+| `README.md` | OK | 有导出规范化差异：表格分隔线、相对 Markdown 链接退化为文本编号 |
+| `01_overall_architecture.md` | OK | 与本地字节级一致 |
+| `02_deploy_build_run.md` | OK | 仅表格分隔线规范化差异 |
+| `03_ecat2can_and_sland_can.md` | OK | 仅表格分隔线规范化差异 |
+| `04_write_hardware_interface.md` | OK | 仅表格分隔线规范化差异 |
+| `05_can_device_interface_development.md` | OK | 仅表格分隔线规范化差异 |
+| `06_existing_hardware_interface_usage.md` | OK | 仅表格分隔线规范化差异 |
+| `07_write_controller.md` | OK | 仅表格分隔线规范化差异 |
+| `08_control_launch_data_flow.md` | OK | 与本地字节级一致 |
+| `09_arm_and_chassis_power_features.md` | OK | 与本地字节级一致 |
+| `10_rm_manager_referee_vtm.md` | OK | 表格分隔线规范化；裸 URL 链接导出为 `<https://...>` |
+
+抽样 diff：
+
+- 本地表格分隔线 `| --- | --- |` 被飞书导出为 `|-|-|` 或同类紧凑格式。
+- `README.md` 中 `[整体框架介绍](01_overall_architecture.md)` 等相对 Markdown 链接，飞书 docx 导出为 `整体框架介绍` 纯文本；这是 docx 导入/导出对本地相对路径链接的格式限制。
+- `10_rm_manager_referee_vtm.md` 中 `官方入口：[https://...](https://...)` 导出为 `官方入口：<https://...>`。
+
+上述差异均发生在飞书 docx 的 Markdown 导出层；写入命令均使用本地原始 Markdown 文件作为 `--content @report/<file>.md`，并且 fetch 均成功。
+
+## 权限与格式限制
+
+- 权限：本次 user 身份可搜索、解包、创建子节点、覆盖 docx、fetch 验证；未遇到权限阻塞。
+- 格式：远端为飞书 docx/wiki 节点，不是 Drive 原生 `.md` 文件。飞书 docx 支持 Markdown 写入，但 fetch 回 Markdown 时会规范化表格分隔线、URL/链接表现、页面标题等，不能保证与本地 `.md` 字节级完全一致。
+- 本次未修改 `report/` 内容，未同步 zip 或 `_source` 文件。
+
+## 增量同步 2026-06-10
+
+触发原因：主线程修改了 `report/README.md`、`report/02_deploy_build_run.md`、`report/08_control_launch_data_flow.md`。本次只处理这三个文件的飞书覆盖与验证，不修改 `report/` 内容，不合并章节，不触碰 zip 或 `_source`。
+
+重新读取的本地文件：
+
+| 本地文件 | 本地大小 | 本地修改时间 |
+|---|---:|---|
+| `README.md` | 3282 bytes | 2026/6/10 2:11:16 |
+| `02_deploy_build_run.md` | 7097 bytes | 2026/6/10 2:07:39 |
+| `08_control_launch_data_flow.md` | 7204 bytes | 2026/6/10 2:09:15 |
+
+覆盖命令模式：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc <doc_token> --command overwrite --doc-format markdown --content @report/<file>.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | revision_id | warnings |
+|---|---|---|---:|---|
+| `README.md` | `DsPFdsuV7ob6GYxCXk3cZRk9nKg` | success | 6 | none |
+| `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 5 | none |
+| `08_control_launch_data_flow.md` | `EXpUd48qaobgZwxSKokcWhb0nHb` | success | 7 | none |
+
+Fetch / diff 验证命令模式：
+
+```powershell
+lark-cli docs +fetch --as user --api-version v2 --doc <doc_token> --doc-format markdown --format json
+```
+
+验证结果：
+
+| 本地文件 | fetch | raw diff | normalized diff | diff 结论 |
+|---|---|---:|---:|---|
+| `README.md` | OK | 32 | 2 | 飞书 docx Markdown 导出规范化差异：表格分隔线；相对 Markdown 链接 `[文本](xx.md)` 导出为纯文本编号 |
+| `02_deploy_build_run.md` | OK | 2 | 2 | 仅表格分隔线规范化差异：`| --- | --- | --- |` 导出为 `|-|-|-|` |
+| `08_control_launch_data_flow.md` | OK | 0 | 0 | 与本地 fetch 回读一致 |
+
+本次未遇到权限错误或 API 阻塞。

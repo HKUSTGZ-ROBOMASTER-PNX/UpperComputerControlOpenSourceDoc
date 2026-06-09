@@ -1,0 +1,183 @@
+# 09 机械臂控制与底盘功率控制特点
+
+本章聚焦用户最关心的两个部分：机械臂控制链路和底盘功率控制。
+
+## 1. 机械臂控制不是单个 controller
+
+整机 v3 中 `arm_control_group_controller` 是一个 controller 实例，类型为：
+
+```text
+rm_joint_trajectory_controller/JointTrajectoryController
+```
+
+它负责接收轨迹并输出每个关节的 position/velocity reference。真正的力矩/阻抗/重力补偿在 `rm_mit_controller` 中完成。
+
+## 2. RMMitController 特点
+
+插件名：
+
+```text
+RM_hardware_interface/RMMitController
+```
+
+基类：`controller_interface::ChainableControllerInterface`。
+
+主要特点：
+
+- 订阅 `robot_description`，使用 Pinocchio 构建机器人模型。
+- 通过 `control_joint_line` 裁剪目标子臂模型。
+- `control_joints` 可指定实际受控关节；为空时使用子臂全部关节。
+- 支持公开控制模式 `GRAVITY` 和 `IMPEDANCE`。
+- 支持内部 `SAFE_RESTORE`，用于电机失能后 ref/state 差距过大时的安全恢复。
+- 支持动态负载配置、摩擦补偿、DOB 扰动观测器、TF 重力方向修正。
+
+整机 v3 配置中：
+
+```yaml
+control_joint_line: ["j0", "end_differential_controller/j6"]
+control_joints:
+  - j0
+  - j1
+  - j2
+  - j3
+  - j4
+  - end_differential_controller/j5
+  - end_differential_controller/j6
+```
+
+## 3. RMMitController 的接口
+
+对 MIT 电机，它写入：
+
+```text
+<joint>/position_des
+<joint>/velocity_des
+<joint>/torque_ff
+<joint>/kp
+<joint>/kd
+```
+
+对非 MIT 电机，它可写 `<joint>/effort`。
+
+它导出的链式 reference interface 通常是：
+
+```text
+rm_mit_controller/<joint>/position
+rm_mit_controller/<joint>/velocity
+```
+
+因此 `arm_control_group_controller` 的 `command_prefix` 设为 `rm_mit_controller` 后，轨迹输出会流入 MIT 控制器。
+
+## 4. SAFE_RESTORE
+
+`safe_restore_mode` 用于处理“电机曾经失能，重新使能时目标位置与当前状态差距过大”的情况。进入后控制律仍类似阻抗控制，但使用更保守的 `safe_restore_kp/kd`，并不使用 DOB。
+
+典型参数：
+
+```yaml
+safe_restore_mode:
+  enable: true
+  kd_ratio: 0.9
+  kp: [11.0, 15.0, 6.0, 2.0, 3.0, 2.0, 1.0]
+  trigger_threshold: [0.5, 0.5, ...]
+  restore_threshold: [0.2, 0.2, ...]
+```
+
+这对于工程机器人机械臂很重要：机械臂惯量大，直接从远离目标的位置恢复高刚度控制容易产生冲击。
+
+## 5. 末端差动
+
+`RMHalfDifferentialEffortController` 把两个真实电机映射为末端 roll/pitch 虚拟关节。整机配置中：
+
+```yaml
+roll_motor: j6_joint_motor
+pitch_motor: j5_joint_motor
+roll_joint: j6
+pitch_joint: j5
+```
+
+上游轨迹控制器看到的是 `end_differential_controller/j5` 和 `end_differential_controller/j6`，下游硬件实际控制的是 `j5_joint_motor` 和 `j6_joint_motor`。
+
+完整链路是：
+
+```text
+arm_control_group_controller
+  -> rm_mit_controller/end_differential_controller/j5, /j6 position/velocity reference
+  -> RMMitController
+  -> end_differential_controller/j5, /j6 effort reference
+  -> RMHalfDifferentialEffortController
+  -> j5_joint_motor, j6_joint_motor effort
+```
+
+## 6. 底盘功率控制链路
+
+底盘配置中三层 controller 串联：
+
+```text
+mcknum_controller
+  -> chasis_pid_controller
+  -> chasis_power_controller
+  -> DJI C620 effort
+```
+
+v3 配置中 `mcknum_controller.use_stamped_vel=false`，底盘入口使用 `/mcknum_controller/reference_unstamped` 的 `geometry_msgs/msg/Twist`。`remote_controller` 当前默认发布 `TwistStamped`，实际遥控闭环前需要把输入类型与 topic 对齐。`mcknum_controller` 将底盘速度命令转成四轮速度目标。`RMSpeedEffortController` 做速度 PID，输出每个轮子的 effort reference。`RMChasisPowerController` 在最终写入真实电机前做功率限制。
+
+## 7. RMChasisPowerController 特点
+
+插件名：
+
+```text
+RM_hardware_interface/RMChasisPowerController
+```
+
+基类：`controller_interface::ChainableControllerInterface`。
+
+功率模型近似为：
+
+```text
+P = k1 * omega^2 + k2 * tau^2 + alpha + omega * tau
+```
+
+其中：
+
+- `omega`：轮电机状态速度。
+- `tau`：期望或状态力矩。
+- `k1/k2/alpha`：通过拟合得到的损耗模型参数。
+
+控制器读取上游 PID 的 effort reference，估算总功率。如果总功率超过 `power_limit`，就按比例缩放可用功率，并反解每个轮子的 effort 命令。
+
+整机 v3 配置示例：
+
+```yaml
+motor_names: [fl_joint, fr_joint, rl_joint, rr_joint]
+k1: [0.0188, 0.0178, 0.018, 0.018]
+k2: [2.95, 2.9, 3.13, 3.26]
+alpha: [0.95, 0.95, 0.95, 0.95]
+power_limit_max: 120.0
+```
+
+运行时可通过 `power_limit_topic_name`，默认 `power_limit`，动态修改限制。
+
+## 8. ParamFitController
+
+同一个包中还有：
+
+```text
+RM_hardware_interface/ParamFitController
+```
+
+用于在线拟合底盘功率模型参数。它可使用正弦力矩激励或外部 topic 输入，读取速度、力矩、电源功率，使用 RLS 拟合 `k1/k2/alpha`。
+
+参考：
+
+```text
+core/rm_chasis_power_controller/QUICKSTART.md
+core/rm_chasis_power_controller/launch/fit_chasis/config/ros2_controller.yaml
+```
+
+## 9. 使用风险
+
+- `chasis` 是源码拼写，controller 名称和 topic 都要保持一致。
+- 功率限制效果依赖 `k1/k2/alpha` 准确性，换底盘、换轮、电机参数变化后应重新拟合。
+- 限功率只能限制上位机发出的命令，不能替代裁判系统/电控层硬保护。
+- 机械臂 `GRAVITY/IMPEDANCE/SAFE_RESTORE` 模式切换应结合真实负载和使能状态测试，不能只看仿真。
