@@ -204,7 +204,45 @@ source install/setup.bash
 - 使用 Sland CAN/USB2CAN：将设备配置成 `can0..can3` 或修改 xacro 中的 `can_port`。
 - 使用纯 vcan 做无硬件 smoke test：只能验证节点和接口链路，不代表真实电机可控。
 
-## 6. 单 DJI 3508 PID 控制 demo
+## 6. URDF/xacro 模型准备与可视化调试
+
+整机控制依赖 `robot_description`，而 `robot_description` 通常来自 URDF/xacro。当前工程中的模型文件位于：
+
+```text
+src/RM/RMController/core/models/
+src/RM/RMController/core/test/rm26_version3_engineering_model_moveit/config/
+```
+
+如果要从新的机械结构开始搭建控制框架，可以先从 SolidWorks 导出 URDF，再把导出的 URDF、mesh 和材质文件整理进一个 ROS 2 model package。常用流程是：
+
+1. 在 SolidWorks 中整理装配体坐标系、关节轴、link 命名和零位姿。
+2. 使用 SolidWorks URDF Exporter 导出 URDF 与 mesh。插件仓库可参考 <https://github.com/ros/solidworks_urdf_exporter>，安装与导出流程可参考 <https://blog.csdn.net/chengt0312/article/details/132423009>。
+3. 将导出的模型放入 `RMController/core/models/<robot_name>/`，mesh 路径改为 package 相对路径，例如 `package://<robot_name>/meshes/...`。
+4. 把纯 URDF 拆成更易维护的 xacro：几何模型、惯量、传动、`<ros2_control>`、gazebo/mock 配置尽量分文件管理。
+5. 在 `<ros2_control>` 中补充 hardware plugin、joint 的 state/command interface、设备参数和 `can_port`，再在 controller YAML 中配置对应 controller。
+
+从 SolidWorks 导出的 URDF 通常只能作为初稿。正式接入 ros2_control 前，至少要人工检查：
+
+- link 父子关系是否符合真实机构链路。
+- joint 轴向、正方向和零位是否正确。
+- mesh 是否缩放正确，单位是否是米。
+- inertial 的质量、质心、惯量是否可信；若只是 CAD 默认值，机械臂动力学控制前必须重新核对。
+- 关节名是否与 controller YAML、MoveIt SRDF、`<ros2_control>` 中的 joint 名一致。
+
+推荐用 <https://viewer.robotsfan.com/> 快速检查 URDF：上传 URDF 和 mesh 后，看 link 树、joint 方向和模型姿态是否正确。这个检查不能替代实机标定，但能很早发现 link 接反、joint 轴错、mesh 路径错这类问题。
+
+运行 ROS 2 后，推荐使用 Foxglove 作为调试界面。Foxglove 官方 ROS 2 入口：<https://docs.foxglove.dev/docs/getting-started/frameworks/ros2>；若使用 `foxglove_bridge` 连接 ROS 2，可参考 <https://docs.foxglove.dev/docs/visualization/connecting/live/ros-foxglove-bridge>。
+
+常用观察项：
+
+- Robot Model：检查 `/robot_description`、TF 树和关节姿态是否一致。
+- 3D 面板：观察 `base_link`、机械臂 link、末端 link 的运动方向。
+- Plot/State Transitions：观察 `/joint_states`、controller reference、effort/current 输出。
+- Topic 面板：检查 `/enable_*`、`/zero_*`、`/mcknum_controller/reference_unstamped`、`/rm_manager/*` 等输入是否实际到达。
+
+如果 Foxglove 中 Robot Model 不显示，优先检查 `robot_state_publisher` 是否发布了 `/robot_description`，TF 是否连续，mesh 路径是否可由当前 ROS 2 环境解析。
+
+## 7. 单 DJI 3508 PID 控制 demo
 
 仓库提供了一个独立的单电机 demo：
 
@@ -230,7 +268,7 @@ RM_CanDeviceHardwareInterface
 DJIMotor(C620/M3508) -> can0
 ```
 
-### 6.1 硬件与安全前提
+### 7.1 硬件与安全前提
 
 - 电机为 DJI M3508，电调为 C620，电调 CAN ID 先设为 `1`。
 - CAN 速率使用 RoboMaster 常见的 `1000000`。如果使用 Sland CAN，先按第 03 章把设备变成 `can0`。
@@ -238,7 +276,7 @@ DJIMotor(C620/M3508) -> can0
 - demo 默认 `current_control=false`，controller 输出 `effort`，DJI 插件再按力矩常数换算成 C620 电流命令。
 - `single_3508_pid_controller.yaml` 中的 `vel_MaxOut: 0.6` 是保守初值。若机构负载较大，需要逐步增大，而不是一开始就给大输出。
 
-### 6.2 构建 demo
+### 7.2 构建 demo
 
 在 RM 工作区中构建到该 demo 及其依赖：
 
@@ -257,7 +295,7 @@ cd ~/rm26_upper_ws
 source install/setup.bash
 ```
 
-### 6.3 准备 can0
+### 7.3 准备 can0
 
 原生 SocketCAN 设备：
 
@@ -287,7 +325,7 @@ candump can0
 
 如果没有任何反馈，先检查电机供电、CANH/CANL、终端电阻、电调 ID、Sland CAN 速率和接口名。没有反馈时不要继续调 PID。
 
-### 6.4 启动 controller
+### 7.4 启动 controller
 
 ```bash
 ros2 launch rm26_single_3508_pid_demo single_3508_pid.launch.py \
@@ -307,7 +345,7 @@ ros2 topic echo /joint_states --once
 
 期望 `ros2 control list_hardware_components` 中能看到 `single_3508_hardware`，`ros2 control list_controllers` 中能看到 `single_3508_pid_controller`，并且 `/joint_states` 中有 `joint_1`。
 
-### 6.5 使能、归零与发送目标
+### 7.5 使能、归零与发送目标
 
 先把当前轴位置作为零点。这里分两层：`hardware_zero` 重置 DJI 插件的转圈计数，`pid_force_zero` 重置 PID controller 内部的位置计数。
 
@@ -337,7 +375,7 @@ ros2 topic pub -r 50 /single_3508/command \
 ros2 topic pub /single_3508/enable std_msgs/msg/Bool "{data: false}" --once
 ```
 
-### 6.6 观察 PID 与调参
+### 7.6 观察 PID 与调参
 
 demo 已开启 `debug_mode`，可观察：
 
@@ -361,7 +399,7 @@ PID 参数在 `single_3508_pid_controller` 的 `on_configure()` 阶段读取并�
 
 该 demo 只验证单轴 PID 闭环。接入真实机构前，还需要根据机构限位把 `pos_min/pos_max` 改成安全范围，并补上急停、机械限位和上层状态机。
 
-## 7. 启动整机控制框架
+## 8. 启动整机控制框架
 
 当前整机控制主入口：
 
@@ -377,7 +415,7 @@ ros2 launch rm26_version3_engineering_model_moveit control.launch.py
 - `remote_controller`、`rm_manager`、若干 `rm_button_action`。
 - `rm_custom_controller`、`rm_custom_controller_state`、`rm26_energy_unit_pap`、`rm_arm_pose_sender`、`rm_ui`、`rm26_ui_hub` 等应用节点。
 
-## 8. 启动后检查
+## 9. 启动后检查
 
 ```bash
 ros2 node list
@@ -389,7 +427,7 @@ ros2 topic echo /joint_states --once
 
 若没有真实 CAN/串口，可能看到硬件打开 CAN 口失败、串口打开失败或设备反馈超时。这时检查结果只能说明软件启动链路是否走通，不能代表电机闭环控制已经验证。
 
-## 9. 常见问题
+## 10. 常见问题
 
 - `can0: No such device`：没有启动 vcan、slcan 或真实 SocketCAN。
 - `Permission denied`：CAN 口创建、SOEM raw socket、实时调度需要 root 或 capability。

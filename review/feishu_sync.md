@@ -510,6 +510,36 @@ Fetch 回读验证：
 本地检查：
 - `git diff --check` 通过。
 
+## 增量同步 2026-06-10 - 02 章补充 URDF 获取与 Foxglove 调试
+
+触发原因：用户要求在部署部分增加如何获取 URDF 文件：使用 SolidWorks URDF Exporter 从 SolidWorks 转成 URDF，并说明可用 Robot Viewer 检查 link 设置；调试推荐 Foxglove。
+
+本地变更：
+- `02_deploy_build_run.md` 在 `CAN 与串口准备` 后新增 `URDF/xacro 模型准备与可视化调试` 小节。
+- 说明当前工程模型文件位置为 `RMController/core/models/` 与 v3 moveit config。
+- 增加从 SolidWorks 导出 URDF、整理 mesh/package 路径、拆分 xacro、补充 `<ros2_control>` 和 controller YAML 的流程。
+- 增加 SolidWorks URDF Exporter 插件仓库、用户给出的 CSDN 安装导出参考、Robot Viewer 检查入口和 Foxglove ROS 2/foxglove_bridge 官方文档链接。
+- 说明 Robot Viewer 用于检查 link 树、joint 方向、mesh 路径等；Foxglove 推荐观察 Robot Model、TF、`/joint_states`、controller reference、effort/current 和控制输入 topic。
+- 后续单电机 demo、整机启动、启动后检查、常见问题章节编号顺延。
+
+链接验证：
+- `https://blog.csdn.net/chengt0312/article/details/132423009` -> 200
+- `https://viewer.robotsfan.com/` -> 200
+- `https://docs.foxglove.dev/docs/getting-started/frameworks/ros2` -> 200
+- `https://docs.foxglove.dev/docs/visualization/connecting/live/ros-foxglove-bridge` -> 200
+- `https://github.com/ros/solidworks_urdf_exporter` -> 200
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 37 | 37 | none |
+
+Fetch 回读验证：
+- 远端命中 `URDF/xacro 模型准备与可视化调试`、`SolidWorks URDF Exporter`、`blog.csdn.net/chengt0312/article/details/132423009`、`viewer.robotsfan.com`、`Foxglove`、`foxglove_bridge`、`## 7. 单 DJI 3508 PID 控制 demo`。
+
+本地检查：
+- `git diff --check` 通过。
+
 ## 增量同步 2026-06-10 - 01 章补充 controller_manager 插件关系
 
 触发原因：用户要求在整体框架介绍中说明 controller 和 hardware interface 在 `controller_manager` 中的地位是插件。
