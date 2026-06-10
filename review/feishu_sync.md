@@ -534,6 +534,30 @@ Fetch 回读验证：
 - `rg -n "ros2-apt-source|ROS_APT_SOURCE_VERSION|source ~/rm26_ecat_ws/install/setup.bash|ecat2can 相关包|ros-jazzy-desktop|ros-jazzy-ros-base" report/02_deploy_build_run.md` 无命中。
 - `git diff --check` 通过。
 
+## 增量同步 2026-06-10 - 02 章单 DJI 3508 demo 改为参数设置说明
+
+触发原因：用户要求 `单 DJI 3508 PID 控制 demo` 不讲“怎么才能调好”，只讲如何设置参数。
+
+本地变更：
+- `02_deploy_build_run.md` 中 `7.6 观察 PID 与调参` 改为 `7.6 设置 PID 参数`。
+- 删除 `调参顺序建议` 以及关于正反方向、输出弱、速度抖动/啸叫、静差等调参策略描述。
+- 增加 `single_3508_pid_controller.yaml` 参数文件位置。
+- 用表格说明 controller 参数：绑定 joint/interface、`control_mode`、`command_topic`、`reference_timeout`、位置环 PID、速度环 PID、摩擦补偿、前馈、位置范围、归零 topic、归零过程参数和 `debug_mode`。
+- 增加硬件侧参数说明：`can_port`、`motor_can_id`、`motor_type`、`reverse`。
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 52 | 52 | none |
+
+Fetch 回读验证：
+- 远端正文命中 `### 7.6 设置 PID 参数`、`single_3508_pid_controller.yaml`、`vel_MaxOut`、`硬件侧参数不在这个 YAML 中`。
+- 抽取远端 `7.6` 附近正文，确认已显示参数表和生效方式，不再显示旧的调参步骤段落。
+
+本地检查：
+- `rg -n "调参|调好|逐步|抖动|啸叫|静差|观察 PID" report/02_deploy_build_run.md` 未命中旧调参建议。
+- `git diff --check` 通过。
+
 ## 增量同步 2026-06-10 - 流程图改用 Mermaid
 
 触发原因：用户希望报告中的流程图如果可以就使用 Mermaid 绘制。

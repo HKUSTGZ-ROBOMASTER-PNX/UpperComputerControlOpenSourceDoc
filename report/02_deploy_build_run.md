@@ -248,7 +248,7 @@ flowchart TD
 - CAN 速率使用 RoboMaster 常见的 `1000000`。如果使用 Sland CAN，先按第 03 章把设备变成 `can0`。
 - 第一次运行时让电机空载或离地，附近不要有人手、线束或结构件卷入。
 - demo 默认 `current_control=false`，controller 输出 `effort`，DJI 插件再按力矩常数换算成 C620 电流命令。
-- `single_3508_pid_controller.yaml` 中的 `vel_MaxOut: 0.6` 是保守初值。若机构负载较大，需要逐步增大，而不是一开始就给大输出。
+- demo 的 controller 参数位于 `single_3508_pid_controller.yaml`，运行前按本节后面的参数说明设置。
 
 ### 7.2 构建 demo
 
@@ -349,25 +349,47 @@ ros2 topic pub -r 50 /single_3508/command \
 ros2 topic pub /single_3508/enable std_msgs/msg/Bool "{data: false}" --once
 ```
 
-### 7.6 观察 PID 与调参
+### 7.6 设置 PID 参数
 
-demo 已开启 `debug_mode`，可观察：
+参数文件位置：
 
-```bash
-ros2 topic echo /single_3508_pid_controller/joint_1/state/position --once
-ros2 topic echo /single_3508_pid_controller/joint_1/state/velocity --once
-ros2 topic echo /single_3508_pid_controller/joint_1/ref/effort --once
-ros2 topic echo /single_3508_pid_controller/joint_1/vel_pid_output --once
+```text
+src/RM/RMController/core/test/rm26_single_3508_pid_demo/config/single_3508_pid_controller.yaml
 ```
 
-调参顺序建议：
+该文件中 `single_3508_pid_controller.ros__parameters` 下的参数会传给 `RMZeroSpeedPositionController`。常用参数如下：
 
-1. 先固定 `pos_Ki=0`、`pos_Kd=0`，只调小目标位置，确认反馈方向正确。
-2. 如果目标为正但电机反向，优先改 xacro 中 `reverse`，不要用负 PID 增益补偿方向。
-3. 电机完全不动时，先看 `/single_3508/enable` 是否发过、`candump can0` 是否有 `0x201` 反馈、`/single_3508_pid_controller/joint_1/ref/effort` 是否非零。
-4. 如果 effort 有输出但电机弱，逐步增大 `vel_MaxOut` 和 `vel_Kp`。
-5. 如果速度抖动或啸叫，降低 `vel_Kp`、`pos_Kp`；必要时减小 `velocity_lpf_alpha`，让速度反馈滤波更强。
-6. 有静差时再少量增加 `vel_Ki` 或 `pos_Ki`，并保持 `*_Integral_Limit` 较小，防止积分堆积。
+| 参数 | 作用 |
+| --- | --- |
+| `joint` / `motor_name` | controller 绑定的 joint 名称，demo 中均为 `joint_1` |
+| `effort_command_name` | 写入硬件的 command interface，demo 中为 `effort` |
+| `speed_state_name` / `position_state_name` / `effort_state_name` | controller 读取的 state interface 名称 |
+| `control_mode` | 命令解释方式，demo 中为 `position_speed` |
+| `command_topic` | 外部目标 topic，demo 中为 `/single_3508/command` |
+| `reference_timeout` | 命令超时时间，超过后 controller 不再认为 reference 有效 |
+| `pos_Kp` / `pos_Ki` / `pos_Kd` | 位置环 PID 参数 |
+| `pos_MaxOut` | 位置环输出限幅 |
+| `pos_Integral_Limit` | 位置环积分限幅 |
+| `pos_integral_segment_threshold` / `pos_integral_segment_gain` | 位置环分段积分参数 |
+| `vel_Kp` / `vel_Ki` / `vel_Kd` | 速度环 PID 参数 |
+| `vel_MaxOut` | 速度环输出到 effort 的限幅 |
+| `vel_Integral_Limit` | 速度环积分限幅 |
+| `friction_coulomb` / `friction_viscous` / `friction_velocity_deadband` | 摩擦补偿参数 |
+| `feedforward_torque` | 固定前馈力矩 |
+| `pos_min` / `pos_max` | controller 接受的位置目标范围 |
+| `auto_zero_on_start` / `zero_position` | 是否启动后自动归零以及归零目标位置 |
+| `zero_topic` / `force_zero_topic` / `is_zero_topic` | 归零请求、强制归零和归零状态 topic |
+| `zero_timeout` / `zero_position_tolerance` / `zero_velocity_threshold` / `zero_effort` / `zero_stable_count` | 自动归零过程参数 |
+| `debug_mode` | 是否发布 controller 调试 topic |
+
+硬件侧参数不在这个 YAML 中，而是在 demo 的 xacro/launch 参数中设置。常用入口包括：
+
+| 参数 | 作用 |
+| --- | --- |
+| `can_port` | SocketCAN 接口名，启动 launch 时可用 `can_port:=can0` 覆盖 |
+| `motor_can_id` | C620 电调 CAN ID，启动 launch 时可用 `motor_can_id:=1` 覆盖 |
+| `motor_type` | DJI 电机/电调类型，demo 默认为 C620/M3508 链路 |
+| `reverse` | 电机方向反转参数，写在 xacro 的 DJI 电机配置中 |
 
 PID 参数在 `single_3508_pid_controller` 的 `on_configure()` 阶段读取并初始化。修改 `single_3508_pid_controller.yaml` 后，最稳妥的生效方式是停止当前 launch 后重新启动；不要假设运行中的 controller 会自动重新读取 YAML。若只想重载 controller，也需要先 deactivate/unload，再用同一参数文件重新 spawn。
 
