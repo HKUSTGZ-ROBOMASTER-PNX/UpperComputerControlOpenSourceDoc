@@ -69,26 +69,22 @@ CallbackReturn get_target_receive_headers(std::vector<uint16_t> & headers) overr
 
 ## 3. 生命周期与数据流
 
-```text
-RM_CanDeviceHardwareInterface::on_init
-  -> device->initialize(node, name, ComponentInfo)
-  -> device->on_init(info)
+```mermaid
+flowchart TD
+  A["RM_CanDeviceHardwareInterface::on_init"] --> B["device initialize(node, name, ComponentInfo)"]
+  B --> C["device on_init(info)"]
 
-on_configure
-  -> device->configure(init_frames)
-  -> 发送初始化帧
+  D["on_configure"] --> E["device configure(init_frames)"]
+  E --> F["发送初始化帧"]
 
-on_activate
-  -> device->activate(enable_frames)
-  -> 发送使能帧
+  G["on_activate"] --> H["device activate(enable_frames)"]
+  H --> I["发送使能帧"]
 
-read()
-  -> candriver 读取 CAN 帧
-  -> 根据 target_receive_headers 分发给 device->read(frame)
+  J["read()"] --> K["candriver 读取 CAN 帧"]
+  K --> L["按 target_receive_headers 分发给 device read(frame)"]
 
-write()
-  -> 每个 device->write(frames)
-  -> 按 CAN ID 聚合后发送
+  M["write()"] --> N["每个 device write(frames)"]
+  N --> O["按 CAN ID 聚合后发送"]
 ```
 
 ## 4. 插件导出

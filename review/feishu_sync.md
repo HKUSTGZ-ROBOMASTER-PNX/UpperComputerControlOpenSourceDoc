@@ -510,6 +510,37 @@ Fetch 回读验证：
 本地检查：
 - `git diff --check` 通过。
 
+## 增量同步 2026-06-10 - 流程图改用 Mermaid
+
+触发原因：用户希望报告中的流程图如果可以就使用 Mermaid 绘制。
+
+本地变更：
+- `01_overall_architecture.md` 将总体数据方向、整车主入口、仓库运行时边界改为 Mermaid `flowchart`。
+- `02_deploy_build_run.md` 将单 DJI 3508 PID demo 最小闭环改为 Mermaid。
+- `03_ecat2can_and_sland_can.md` 将 ecat2can 桥接链路改为 Mermaid。
+- `05_can_device_interface_development.md` 将 `CANDeviceInterface` 生命周期与 read/write 数据流改为 Mermaid。
+- `08_control_launch_data_flow.md` 将硬件接口、底盘、机械臂、末端差动、图传 pitch 数据流改为 Mermaid。
+- `09_arm_and_chassis_power_features.md` 将机械臂主链路、末端差动链路、底盘功率控制链路改为 Mermaid。
+- 插件名、文件路径、topic 列表、命令示例等仍保留为普通代码块，便于复制。
+
+本地检查：
+- Markdown 代码围栏计数检查通过。
+- `git diff --check` 通过。
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | Mermaid 回读数量 | warnings |
+|---|---|---|---:|---:|---:|---|
+| `report/01_overall_architecture.md` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 28 | 28 | 3 | none |
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 44 | 44 | 1 | none |
+| `report/03_ecat2can_and_sland_can.md` | `QqVMdoEQAoSaprx2Sg1cs52OnZb` | success | 11 | 11 | 1 | none |
+| `report/05_can_device_interface_development.md` | `DMHKdbWeKosYs2xKCZXcd9RunKf` | success | 13 | 13 | 1 | none |
+| `report/08_control_launch_data_flow.md` | `EXpUd48qaobgZwxSKokcWhb0nHb` | success | 25 | 25 | 5 | none |
+| `report/09_arm_and_chassis_power_features.md` | `Gm0WdAsC3oMQo5xWqgcc2oijnHd` | success | 11 | 11 | 3 | none |
+
+飞书同步说明：
+- 首次覆盖 08 章时，底盘与图传 pitch 两个 Mermaid 块因 label 过复杂导致 `partial_success`，回读只有 3 个 Mermaid 块。
+- 已将 08 章相关节点 label 简化后再次覆盖，飞书返回 5 个 whiteboard block，fetch 回读 `MermaidCount=5`，并命中 `四轮 effort command`、`image_pitch_controller reference`、`RMMitController`。
+
 ## 增量同步 2026-06-10 - 02 章补充 URDF 获取与 Foxglove 调试
 
 触发原因：用户要求在部署部分增加如何获取 URDF 文件：使用 SolidWorks URDF Exporter 从 SolidWorks 转成 URDF，并说明可用 Robot Viewer 检查 link 设置；调试推荐 Foxglove。

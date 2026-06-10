@@ -252,20 +252,13 @@ src/RM/RMController/core/test/rm26_single_3508_pid_demo
 
 它用于验证“一个 DJI M3508 + C620 电调 + 一个 SocketCAN 口 + 一个 PID controller”的最小闭环。demo 不新写控制算法，而是复用现有框架：
 
-```text
-rm_controller_interface/msg/PositionSpeedCommand
-        |
-        v
-RMZeroSpeedPositionController
-        |
-        v
-joint_1/effort
-        |
-        v
-RM_CanDeviceHardwareInterface
-        |
-        v
-DJIMotor(C620/M3508) -> can0
+```mermaid
+flowchart TD
+  A["rm_controller_interface/msg/PositionSpeedCommand"] --> B["RMZeroSpeedPositionController"]
+  B --> C["joint_1/effort"]
+  C --> D["RM_CanDeviceHardwareInterface"]
+  D --> E["DJIMotor<br/>C620 / M3508"]
+  E --> F["can0"]
 ```
 
 ### 7.1 硬件与安全前提

@@ -16,12 +16,12 @@ rm_joint_trajectory_controller/JointTrajectoryController
 
 机械臂主链路可以理解为：
 
-```text
-MoveIt / 轨迹输入
-  -> arm_control_group_controller
-  -> rm_mit_controller
-  -> 末端差动 controller
-  -> DM 电机 CAN 设备
+```mermaid
+flowchart TD
+  A["MoveIt / 轨迹输入"] --> B["arm_control_group_controller"]
+  B --> C["rm_mit_controller"]
+  C --> D["末端差动 controller"]
+  D --> E["DM 电机 CAN 设备"]
 ```
 
 其中 `arm_control_group_controller` 更接近轨迹插值和 reference 分发层，`rm_mit_controller` 才是机械臂控制律的核心。
@@ -114,13 +114,13 @@ pitch_joint: j5
 
 完整链路是：
 
-```text
-arm_control_group_controller
-  -> rm_mit_controller/end_differential_controller/j5, /j6 position/velocity reference
-  -> RMMitController
-  -> end_differential_controller/j5, /j6 effort reference
-  -> RMHalfDifferentialEffortController
-  -> j5_joint_motor, j6_joint_motor effort
+```mermaid
+flowchart TD
+  A["arm_control_group_controller"] --> B["rm_mit_controller/end_differential_controller/j5, /j6<br/>position / velocity reference"]
+  B --> C["RMMitController"]
+  C --> D["end_differential_controller/j5, /j6<br/>effort reference"]
+  D --> E["RMHalfDifferentialEffortController"]
+  E --> F["j5_joint_motor, j6_joint_motor effort"]
 ```
 
 ### 1.6 当前动态精度与局限
@@ -142,11 +142,11 @@ arm_control_group_controller
 
 底盘配置中三层 controller 串联：
 
-```text
-mcknum_controller
-  -> chasis_pid_controller
-  -> chasis_power_controller
-  -> DJI C620 effort
+```mermaid
+flowchart TD
+  A["mcknum_controller"] --> B["chasis_pid_controller"]
+  B --> C["chasis_power_controller"]
+  C --> D["DJI C620 effort"]
 ```
 
 v3 配置中 `mcknum_controller.use_stamped_vel=false`，底盘入口使用 `/mcknum_controller/reference_unstamped` 的 `geometry_msgs/msg/Twist`。`remote_controller` 当前默认发布 `TwistStamped`，实际遥控闭环前需要把输入类型与 topic 对齐。

@@ -71,11 +71,12 @@ joint_state_broadcaster
 
 `rm26_version3_engineering_model.ros2_control.xacro` 定义 4 个 CAN 硬件组：
 
-```text
-can0: chasis_hardware        -> C620 底盘
-can1: supporter_hardware     -> image_pitch_motor
-can2: j0j3_hardware          -> j0..j3 DM MIT
-can3: j4j6end_hardware       -> j4 DM MIT + j5/j6/end effort
+```mermaid
+flowchart LR
+  A["can0"] --> B["chasis_hardware"] --> C["C620 底盘"]
+  D["can1"] --> E["supporter_hardware"] --> F["image_pitch_motor"]
+  G["can2"] --> H["j0j3_hardware"] --> I["j0..j3 DM MIT"]
+  J["can3"] --> K["j4j6end_hardware"] --> L["j4 DM MIT + j5 / j6 / end effort"]
 ```
 
 每组硬件都使用：
@@ -88,38 +89,19 @@ can3: j4j6end_hardware       -> j4 DM MIT + j5/j6/end effort
 
 ## 3. 底盘数据流
 
-```text
-/rm_manager/remote_control
-        |
-        v
-remote_controller
-        |
-        v
-底盘速度输入
-        |
-        v
-/mcknum_controller/reference_unstamped  (geometry_msgs/msg/Twist)
-        |
-        v
-mcknum_controller
-        |
-        v
-chasis_pid_controller/fl_joint 等 reference
-        |
-        v
-RMSpeedEffortController 速度 PID
-        |
-        v
-chasis_power_controller/fl_joint/effort 等 reference
-        |
-        v
-RMChasisPowerController 限功率
-        |
-        v
-fl_joint/fr_joint/rl_joint/rr_joint effort
-        |
-        v
-DJIMotor C620 -> can0
+```mermaid
+flowchart TD
+  A[rm_manager remote control] --> B[remote_controller]
+  B --> C[底盘速度输入]
+  C --> D[mcknum_controller reference_unstamped]
+  D --> E[mcknum_controller]
+  E --> F[chasis_pid_controller references]
+  F --> G[RMSpeedEffortController 速度 PID]
+  G --> H[chasis_power_controller references]
+  H --> I[RMChasisPowerController 限功率]
+  I --> J[四轮 effort command]
+  J --> K[DJIMotor C620]
+  K --> L[can0]
 ```
 
 v3 的 `ros2_controllers.yaml` 中 `mcknum_controller.use_stamped_vel=false`，因此底盘控制器实际入口是 `/mcknum_controller/reference_unstamped`。当前 `remote_controller` 包的默认输出仍是 `/mcknum_controller/reference` 的 `TwistStamped`，`ref.yaml` 也没有覆盖 `cmd_vel_topic`；如果要让遥控直接驱动 v3 底盘，启动前应把两端对齐，例如改 `mcknum_controller.use_stamped_vel=true`，或增加一个 `TwistStamped -> Twist` 转接节点/修改 `remote_controller` 输出类型。源码中的调试脚本走的是 `reference_unstamped`。
@@ -138,23 +120,14 @@ v3 的 `ros2_controllers.yaml` 中 `mcknum_controller.use_stamped_vel=false`，�
 
 机械臂主控制链：
 
-```text
-trajectory source / MoveIt / arm_pose_sender / custom_controller
-        |
-        v
-arm_control_group_controller
-        |
-        v
-rm_mit_controller/<joint>/position, velocity reference
-        |
-        v
-RMMitController
-        |
-        v
-DM MIT command interfaces: position_des, velocity_des, torque_ff, kp, kd
-        |
-        v
-DMMotor -> can2/can3
+```mermaid
+flowchart TD
+  A["trajectory source / MoveIt / arm_pose_sender / custom_controller"] --> B["arm_control_group_controller"]
+  B --> C["rm_mit_controller/&lt;joint&gt;/position, velocity reference"]
+  C --> D["RMMitController"]
+  D --> E["DM MIT command interfaces<br/>position_des / velocity_des / torque_ff / kp / kd"]
+  E --> F["DMMotor"]
+  F --> G["can2 / can3"]
 ```
 
 `arm_control_group_controller` 是 `rm_joint_trajectory_controller/JointTrajectoryController` 的实例，不是一个独立包。它控制的 joints 包括：
@@ -171,25 +144,13 @@ end_differential_controller/j6
 
 末端 `j5/j6` 由两个真实电机 `j5_joint_motor`、`j6_joint_motor` 通过 `end_differential_controller` 解耦为虚拟 roll/pitch joint。轨迹控制器并不是直接驱动差动控制器，而是先输出到 `rm_mit_controller` 的链式 reference：
 
-```text
-arm_control_group_controller
-        |
-        v
-rm_mit_controller/end_differential_controller/j5 position, velocity
-rm_mit_controller/end_differential_controller/j6 position, velocity
-        |
-        v
-RMMitController
-        |
-        v
-end_differential_controller/j5/effort
-end_differential_controller/j6/effort
-        |
-        v
-RMHalfDifferentialEffortController
-        |
-        v
-j5_joint_motor, j6_joint_motor effort
+```mermaid
+flowchart TD
+  A["arm_control_group_controller"] --> B["rm_mit_controller/end_differential_controller/j5 position, velocity<br/>rm_mit_controller/end_differential_controller/j6 position, velocity"]
+  B --> C["RMMitController"]
+  C --> D["end_differential_controller/j5/effort<br/>end_differential_controller/j6/effort"]
+  D --> E["RMHalfDifferentialEffortController"]
+  E --> F["j5_joint_motor, j6_joint_motor effort"]
 ```
 
 夹爪由 `gripper_controller` 控制真实 `end_joint`，并映射到左右连杆 joint。
@@ -198,20 +159,13 @@ j5_joint_motor, j6_joint_motor effort
 
 图传 pitch 链路：
 
-```text
-/rm_manager/remote_control
-        |
-        v
-remote_image_pitch_controller
-        |
-        v
-image_pitch_controller/image_pitch_motor reference
-        |
-        v
-RMZeroSpeedPositionController
-        |
-        v
-image_pitch_motor effort -> can1
+```mermaid
+flowchart TD
+  A[rm_manager remote control] --> B[remote_image_pitch_controller]
+  B --> C[image_pitch_controller reference]
+  C --> D["RMZeroSpeedPositionController"]
+  D --> E["image_pitch_motor effort"]
+  E --> F["can1"]
 ```
 
 `image_pitch_controller` 配置了 `zero_topic: /remote_controller/wheel_bigger_1600`，可通过遥控滚轮触发归零。

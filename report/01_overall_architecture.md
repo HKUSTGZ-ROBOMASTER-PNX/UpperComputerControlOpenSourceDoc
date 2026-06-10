@@ -6,29 +6,20 @@ RM26 工程机器人上位机控制框架的核心目标是把上层控制算法
 
 ## 1. 总体数据方向
 
-```text
-裁判系统/图传串口
-        |
-        v
-rm_manager -> rm_message typed topics -> remote_controller / UI / 应用节点
-                                               |
-                                               v
-                                      controller reference topics
-                                      /enable_chasis / /enable_arm
-                                               |
-                                               v
-controller_manager + ros2_control_node <---- ros2_control controllers
-        ^
-        | state / command / reference interfaces
-        |
-        v
-RM_CanDeviceHardwareInterface
-        |
-        v
-SocketCAN can0..canN  (当前 CAN 设备接入方式)
-        |
-        +--> ecat2can/vcan/EtherCAT-CAN 从站 --> 物理 CAN
-        +--> Sland CAN/slcan/原生 SocketCAN USB2CAN --> 物理 CAN
+```mermaid
+flowchart TD
+  A["裁判系统 / 图传串口"] --> B["rm_manager"]
+  B --> C["rm_message typed topics"]
+  C --> D["remote_controller / UI / 应用节点"]
+  D --> E["controller reference topics<br/>/enable_chasis / /enable_arm"]
+  E --> F["ros2_control controllers"]
+  F --> G["controller_manager + ros2_control_node"]
+  G <--> H["RM_CanDeviceHardwareInterface<br/>state / command / reference interfaces"]
+  H --> I["SocketCAN can0..canN<br/>当前 CAN 设备接入方式"]
+  I --> J["ecat2can / vcan / EtherCAT-CAN 从站"]
+  I --> K["Sland CAN / slcan / 原生 SocketCAN USB2CAN"]
+  J --> L["物理 CAN"]
+  K --> L
 ```
 
 在 ros2_control 中，`controller_manager` 是运行时装载、配置、激活和调度插件的核心节点。它本身不实现具体机械臂、底盘或电机控制逻辑，也不直接解析某个 CAN 设备协议；这些能力分别由两类插件提供：
@@ -51,30 +42,24 @@ SocketCAN can0..canN  (当前 CAN 设备接入方式)
 
 整车主入口在 `RMController` 中：
 
-```text
-RMController/control.launch.py
-        |
-        +--> 启动 controller_manager 和 ros2_control controllers
-        +--> 启动 RMManager 仓库中的 rm_manager/remote_controller/UI 相关节点
-        +--> 通过 robot_description 加载 RMHardwearInterface 仓库中的硬件插件
+```mermaid
+flowchart TD
+  A["RMController / control.launch.py"]
+  A --> B["启动 controller_manager 和 ros2_control controllers"]
+  A --> C["启动 RMManager 中的 rm_manager / remote_controller / UI 节点"]
+  A --> D["通过 robot_description 加载 RMHardwearInterface 硬件插件"]
 ```
 
 因此，`RMController` 是运行编排中心，但它不直接碰 CAN 帧；`RMHardwearInterface` 是 ros2_control 与设备通信之间的适配层，但它不关心裁判系统；`RMManager` 提供比赛系统和遥控输入，但不直接拥有硬件资源；`ecat_interface` 位于更底层，只负责让 `can0..canN` 最终连到真实 CAN 总线。
 
 仓库之间最关键的两条运行时边界是：
 
-```text
-RMManager
-  -- ROS topic/service/action -->
-RMController 中的应用节点和 controller 输入
-
-RMController 的 robot_description/controller 配置
-  -- pluginlib + ros2_control state/command/reference interface -->
-RMHardwearInterface
-  -- SocketCAN can0..canN -->
-ecat_interface / Sland CAN / 原生 SocketCAN 设备
-  -- 物理 CAN -->
-DJI/DM 电机等 CAN 设备
+```mermaid
+flowchart TD
+  A["RMManager"] -- "ROS topic / service / action" --> B["RMController 应用节点和 controller 输入"]
+  C["RMController robot_description / controller 配置"] -- "pluginlib + ros2_control interfaces" --> D["RMHardwearInterface"]
+  D -- "SocketCAN can0..canN" --> E["ecat_interface / Sland CAN / 原生 SocketCAN 设备"]
+  E -- "物理 CAN" --> F["DJI / DM 电机等 CAN 设备"]
 ```
 
 `ecat_interface` 和 Sland CAN 是同一位置的两种替代路径：整车控制框架只看到 `can_port`，例如 v3 模型中把底盘、云台/辅助机构、机械臂不同 CAN 段分别配置到 `can0`、`can1`、`can2`、`can3`。这些接口可以来自 ecat2can 创建/桥接的 vcan，也可以来自 Sland CAN 这类 USB2CAN 设备注册出的 SocketCAN 口。对于上层 controller 来说，通信链路的变化不应改变它声明和使用的 joint/sensor/gpio interface。

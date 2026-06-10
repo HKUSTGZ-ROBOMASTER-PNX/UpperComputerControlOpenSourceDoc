@@ -15,8 +15,13 @@
 
 `src/ecat_interface/core/application/rm_ecat2can` 负责 EtherCAT 与 CAN 的桥接：
 
-```text
-ros2_control hardware -> SocketCAN can0..can7 -> rm_ecat2can -> EtherCAT PDO -> EtherCAT-CAN 从站 -> 物理 CAN
+```mermaid
+flowchart LR
+  A["ros2_control hardware"] --> B["SocketCAN can0..can7"]
+  B --> C["rm_ecat2can"]
+  C --> D["EtherCAT PDO"]
+  D --> E["EtherCAT-CAN 从站"]
+  E --> F["物理 CAN"]
 ```
 
 核心结构在 `core/application/rm_ecat2can/include/rm_ecat2can/rm_ecat2can.hpp` 中定义：每个 PDO 包最多承载 17 帧 CAN，包含 `command`、`frame_count`、`can_channel`、11-bit `std_id`、`dlc` 和 8 字节数据。核心桥接逻辑在 `core/application/rm_ecat2can/src/rm_ecat2can/rm_ecat2can_slave.cpp`：
