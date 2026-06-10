@@ -328,3 +328,28 @@ lark-cli docs +update --as user --api-version v2 --doc NahSd3r87o4pu3xIvagcqEGWn
 | `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 14 | none |
 
 Fetch 验证：远端包含 `两个独立 colcon workspace`、`~/rm26_ecat_ws/`、`~/rm26_upper_ws/`、`RMHardwearInterface/`、`RMController/`、`RMManager/`、`尽请期待`、`source ~/rm26_ecat_ws/install/setup.bash`。
+
+## 增量同步 2026-06-10 - 02 统一依赖安装策略
+
+触发原因：用户要求被 ROS 2 package 管理的依赖统一使用 rosdep；非 ROS package 管理的脚本和系统工具应在部署部分提供统一安装命令。
+
+本地变更：
+- 在 `系统要求` 中新增 `依赖安装原则`。
+- 明确 ROS 2 package 依赖统一写入 `package.xml` 并通过 `rosdep install` 安装。
+- 删除手工维护 `ros-jazzy-*` 依赖清单的写法。
+- 增加非 ROS 依赖统一 apt 命令，覆盖 `colcon`、`rosdep`、`vcs`、`unzip`、`git`、`can-utils`、`iproute2`、`usbutils` 等工具。
+- 在构建部分强调两个工作区都先执行 `rosdep install --from-paths src --ignore-src -r -y`，再执行 `colcon build`。
+
+覆盖命令：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc NahSd3r87o4pu3xIvagcqEGWnLb --command overwrite --doc-format markdown --content @report/02_deploy_build_run.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | revision_id | warnings |
+|---|---|---|---:|---|
+| `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 16 | none |
+
+Fetch 验证：远端包含 `依赖安装原则`、`通过 rosdep install 安装`、`非 ROS 依赖统一安装命令`、`rosdep install --from-paths src --ignore-src -r -y`、`不建议在报告中手工维护 ros-jazzy-* 依赖清单`。

@@ -32,32 +32,27 @@
 ## 2. 系统要求
 
 - Ubuntu 24.04 Noble。
-- ROS 2 Jazzy。
-- `colcon`、`rosdep`、`vcs`、`can-utils`、`iproute2`。
-- ros2_control：`ros-jazzy-ros2-control`、`ros-jazzy-ros2-controllers`。
-- MoveIt 相关包：整机模型和 `control.launch.py` 会依赖 MoveIt 配置工具、模型包、`mecanum_drive_controller` 等。
+- ROS 2 Jazzy。ROS 2 本体按官方 Jazzy 安装流程完成后，再进入本章工作区部署。
+- `colcon`、`rosdep`、`vcs`、`unzip`、`git`、`can-utils`、`iproute2`、`usbutils` 等基础工具。
 - 可选：实时内核或可用 `SCHED_FIFO` 的权限。`control.launch.py` 为 `ros2_control_node` 配置了 `thread_priority: 99`。
 
-安装示例：
+依赖安装原则：
+
+- 能由 ROS 2 package 管理的依赖，统一写在各包 `package.xml` 中，并通过 `rosdep install` 安装。
+- 不在 ROS 2 package 管理内的系统工具和调试脚本依赖，在部署阶段用统一 apt 命令安装。
+- 不建议在报告中手工维护 `ros-jazzy-*` 依赖清单；ros2_control、MoveIt、Pinocchio、`generate_parameter_library`、`mecanum_drive_controller` 等都应优先由 `rosdep` 根据源码依赖解析。
+
+非 ROS 依赖统一安装命令：
 
 ```bash
 sudo apt update
 sudo apt install -y \
-  ros-jazzy-desktop \
-  ros-jazzy-ros2-control \
-  ros-jazzy-ros2-controllers \
-  ros-jazzy-moveit \
-  ros-jazzy-moveit-configs-utils \
-  ros-jazzy-trac-ik-kinematics-plugin \
-  ros-jazzy-generate-parameter-library \
-  ros-jazzy-mecanum-drive-controller \
   python3-colcon-common-extensions \
   python3-rosdep \
   python3-vcstool \
-  can-utils iproute2
+  unzip git \
+  can-utils iproute2 usbutils
 ```
-
-上面只是常见前置依赖，最终以 `rosdep install --from-paths src --ignore-src -r -y` 的输出为准。当前快照还会用到 Pinocchio、MoveIt、`generate_parameter_library`、`trac_ik_kinematics_plugin`、`mecanum_drive_controller` 等包；如果 apt 源里包名变化，按 rosdep 或构建日志补齐。
 
 如果机器首次使用 rosdep：
 
@@ -65,6 +60,8 @@ sudo apt install -y \
 sudo rosdep init
 rosdep update
 ```
+
+后续每个工作区都应在源码解压后执行 `rosdep install --from-paths src --ignore-src -r -y`。如果 rosdep 报某个 key 无法解析，优先检查对应包的 `package.xml` 依赖声明是否使用了正确的 rosdep key；临时补装系统包时，也应把命令记录到部署文档或包元数据中，避免只存在于个人 shell 历史里。
 
 ## 3. 工作区组织
 
@@ -127,7 +124,7 @@ colcon build --cmake-args -DDEBUG=ON
 source install/setup.bash
 ```
 
-再构建 RM 控制框架工作区。若需要在同一终端中使用 ecat2can 相关包，可以先 source `~/rm26_ecat_ws/install/setup.bash`，再构建和运行 RM 工作区：
+再构建 RM 控制框架工作区。若需要在同一终端中使用 ecat2can 相关包，可以先 source `~/rm26_ecat_ws/install/setup.bash`，再对 RM 工作区执行 rosdep 和 colcon：
 
 ```bash
 cd ~/rm26_upper_ws
@@ -138,7 +135,7 @@ colcon build --cmake-args -DDEBUG=ON
 source install/setup.bash
 ```
 
-如果某些第三方包没有 apt 版本，需要按构建日志补齐。例如控制器侧会使用 `generate_parameter_library`、MoveIt、Pinocchio、`mecanum_drive_controller` 等。若 `rosdep install` 提示 `ament_python`、`opencv4`、`Eigen3` 这类 key 未解析，通常是包元数据写法和 rosdep key 不完全匹配；确认系统中已有对应 CMake/开发包后，可以继续构建或按本机发行版补齐依赖。
+`rosdep install` 是依赖安装的统一入口。若提示 `ament_python`、`opencv4`、`Eigen3` 这类 key 未解析，通常是包元数据写法和 rosdep key 不完全匹配；优先修正对应 `package.xml` 或 rosdep key。临时补装系统包时，应把命令回写到上面的非 ROS 依赖统一安装命令，或补进对应包的依赖声明。
 
 不建议在当前快照上默认使用 `--symlink-install`。`generate_parameter_library` 生成的 interface library 在 symlink install 阶段可能触发安装错误；普通 `colcon build` 更稳妥。
 
