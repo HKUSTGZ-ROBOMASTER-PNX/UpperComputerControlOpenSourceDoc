@@ -96,7 +96,7 @@ rosdep update
 
 ### 1.4 工作区组织
 
-建议使用两个独立 colcon workspace：`ecat_interface` 单独编译，RM 控制框架单独编译。这样可以把底层通信桥接服务和整车上位机控制框架分开部署，也避免 `ecat_interface` 与 `RMHardwearInterface` 中重复的 `candriver` 包名互相影响。
+建议使用两个独立 colcon workspace：`ecat_interface` 作为后续通信适配预留工作区单独编译，RM 控制框架单独编译。这样可以把底层通信桥接服务和整车上位机控制框架分开部署，也避免 `ecat_interface` 与 `RMHardwearInterface` 中重复的 `candriver` 包名互相影响。当前单电机 demo 和本赛季整机 version3 demo 的必需路径是 RM 控制框架工作区；没有对应通信桥接硬件时，可以先跳过 `ecat_interface` 的构建。
 
 下面假设当前开源仓库已经克隆到本机，并把仓库内 `src/` 路径记为 `RM26_SOURCE_ROOT`：
 
@@ -105,7 +105,7 @@ cd rm26_upper_control_opensource_report
 export RM26_SOURCE_ROOT="$PWD/src"
 ```
 
-工作区 1 只放 ecat_interface：
+可选工作区 1 只放 ecat_interface：
 
 ```bash
 mkdir -p ~/rm26_ecat_ws/src
@@ -142,24 +142,24 @@ ln -s "$RM26_SOURCE_ROOT/RM/RMManager" ~/rm26_upper_ws/src/RM/RMManager
 
 这些目录内部都已经是 ROS 2 package 集合，colcon 可以递归发现包。若不希望工作区通过符号链接引用仓库源码，可以把上面的 `ln -s` 换成 `cp -a` 做一份独立副本。
 
-`ecat_interface` 是为了适配战队后续 ecat2can 硬件开源而提供的通信桥接层。当前没有 EtherCAT-CAN 硬件时，可以先使用 Sland CAN、slcan 或原生 SocketCAN 设备替代；后续 ecat2can 硬件开源后，再把工作区 1 作为独立通信服务接入整车，尽请期待。
+`ecat_interface` 是为了适配战队后续自研 EtherCAT-CAN 硬件开源而预留的通信桥接层。当前部署和 demo 不要求构建或启动其中的桥接包；没有对应硬件时，可以先使用 Sland CAN、slcan 或原生 SocketCAN 设备替代。后续硬件开源后，再把工作区 1 作为独立通信服务接入整车，尽请期待。
 
 ### 1.5 安装依赖并构建
 
-先构建 ecat_interface 工作区：
+当前 demo 必需的是 RM 控制框架工作区：
 
 ```bash
-cd ~/rm26_ecat_ws
+cd ~/rm26_upper_ws
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --cmake-args -DDEBUG=ON
 source install/setup.bash
 ```
 
-再构建 RM 控制框架工作区：
+可选：如需预先验证后续通信适配预留工作区，再单独构建 ecat_interface：
 
 ```bash
-cd ~/rm26_upper_ws
+cd ~/rm26_ecat_ws
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --cmake-args -DDEBUG=ON
@@ -183,8 +183,7 @@ source install/setup.bash
 
 启动前必须让这些 `canX` 在 Linux 下存在。可选路径：
 
-- 使用 ecat2can + vcan：先启动 vcan manager 和 ecat2can。
-- 使用 Sland CAN/USB2CAN：将设备配置成 `can0..can3` 或修改 xacro 中的 `can_port`。
+- 使用 Sland CAN/USB2CAN：采购临时 USB2CAN 时优先选择支持 SLCAN/slcan 固件或模式的 CANable 类模块；不要选择仅 PCAN 模式的版本。采购参考：<https://e.tb.cn/h.R9i2Tk8acoS17TB?tk=uFwRgdj4tdI>。将设备配置成 `can0..can3`，或修改 xacro 中的 `can_port`。
 - 使用纯 vcan 做无硬件 smoke test：只能验证节点和接口链路，不代表真实电机可控。
 
 ## 2. 模型获取

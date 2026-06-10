@@ -510,6 +510,40 @@ Fetch 回读验证：
 本地检查：
 - `git diff --check` 通过。
 
+## 增量同步 2026-06-10 - SLCAN USB2CAN 采购提醒与 CAN 章去 ecat2can 化
+
+触发原因：用户提供淘宝 USB2CAN 采购参考链接，并要求选择 `slcan` 版本、不要选择 `pcan`；同时报告中不应继续引导读者使用不存在的 ecat2can 相关包。
+
+本地变更：
+- `README.md` 将阅读路径中的第 03 章改为 `CAN 通信与 Sland CAN`，并把通信概览改为 CAN 通信接入、Sland CAN、ros2_control 与 rm_manager 数据流。
+- `01_overall_architecture.md` 去掉当前使用 ecat2can 的表述，改为强调 vcan、Sland CAN、原生 SocketCAN 与后续 EtherCAT-CAN 适配均属于通信接入层，controller 只依赖 ros2_control 抽象接口。
+- `02_deploy_build_run.md` 的 CAN 准备部分删除“使用 ecat2can + vcan”启动路径，改为推荐临时 USB2CAN 选择 SLCAN/slcan 版本，明确不要选择仅 PCAN 模式的版本，并加入用户给出的淘宝采购参考链接。
+- 第 03 章本地文件由 `report/03_ecat2can_and_sland_can.md` 改为 `report/03_can_and_sland_can.md`，正文重写为 SocketCAN、vcan、Sland CAN/SLCAN、原生 USB2CAN 和整车 `can_port` 映射说明。
+
+飞书覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/README.md` | `DsPFdsuV7ob6GYxCXk3cZRk9nKg` | success | 20 | 20 | none |
+| `report/01_overall_architecture.md` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 30 | 30 | none |
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 60 | 60 | none |
+| `report/03_can_and_sland_can.md` | `QqVMdoEQAoSaprx2Sg1cs52OnZb` | success | 15 | 15 | none |
+
+Fetch 回读验证：
+- 远端 README 命中 `CAN 通信与 Sland CAN`。
+- 远端 02 与 03 均命中 `SLCAN/slcan`、`PCAN`、`https://e.tb.cn/h.R9i2Tk8acoS17TB?tk=uFwRgdj4tdI`。
+- 远端 03 标题为 `# 03 CAN 通信与 Sland CAN`，并命中 `当前部署不需要启动额外通信桥接包`。
+
+本地检查：
+- `rg -n "03_ecat2can_and_sland_can|ecat2can|rm_ecat2can|service/ecat2can|launch rm_ecat2can" report` 无命中。
+- `rg -n "SLCAN|slcan|PCAN|pcan|淘宝|uFwRgdj4tdI|R9i2Tk8|CANable" report/README.md report/02_deploy_build_run.md report/03_can_and_sland_can.md` 命中预期采购提醒与 SLCAN 使用说明。
+- `git diff --check` 通过。
+
+二次审阅修正：
+- 根据 subagent 审阅反馈，`02_deploy_build_run.md` 将 `ecat_interface` 改为后续通信适配的可选预留工作区；当前 demo 必需构建路径只保留 RM 控制框架工作区。
+- `03_can_and_sland_can.md` 去掉“队内”这类内部语气，采购链接改为中性的“临时采购参考”，PCAN 说明改为“本文档命令和 SocketCAN 调试流程”。
+- 飞书二次覆盖：`report/02_deploy_build_run.md` update/fetch revision_id = 64；`report/03_can_and_sland_can.md` update/fetch revision_id = 18；warnings 均为 none。
+
 ## 增量同步 2026-06-10 - 02 章精简 ROS 2 Jazzy 安装与 RM 工作区构建
 
 触发原因：用户要求 `安装 ROS 2 Jazzy` 部分直接采用官方教程，给链接即可；同时指出部署章中不存在“同一终端使用 ecat2can 相关包”的需求，应删除该描述。
