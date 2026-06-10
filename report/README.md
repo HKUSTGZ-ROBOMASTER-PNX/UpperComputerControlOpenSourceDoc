@@ -31,6 +31,7 @@
 8. [整车 control.launch.py 数据流](08_control_launch_data_flow.md)
 9. [机械臂控制与底盘功率控制特点](09_arm_and_chassis_power_features.md)
 10. [rm_manager、裁判系统与图传](10_rm_manager_referee_vtm.md)
+11. [未来展望与致谢](11_future_outlook_and_acknowledgements.md)
 
 ## 官方资料
 

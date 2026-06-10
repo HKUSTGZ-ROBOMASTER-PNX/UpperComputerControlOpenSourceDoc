@@ -784,3 +784,38 @@ Fetch 回读验证：
 本地检查：
 - `rg -n "开源致谢|香港科技大学|西交利物浦|RM2024-功率控制|RM2023-电机功率|### 2\\.5" report/09_arm_and_chassis_power_features.md` 命中预期内容。
 - `git diff --check` 通过。
+
+## 增量同步 2026-06-10 - 新增 11 章未来展望与致谢
+
+触发原因：用户要求增加第 11 章 `未来展望与致谢`，按提供内容整理排版并加入本地多文件报告结构。
+
+本地变更：
+- 新增 `report/11_future_outlook_and_acknowledgements.md`，包含 `未来展望` 与 `致谢` 两部分。
+- `report/README.md` 的推荐阅读顺序新增第 11 项 `未来展望与致谢`。
+- 审阅 subagent 建议将偏内部聊天语气的表达改为更适合公开报告的表述；本地已将 `个人感觉`、`小电脑`、`看到了一些苗头`、`拖后腿`、`折磨人的工作` 等表达收束为读者可见版本。
+
+飞书新增节点：
+- 根节点：`队务 > RM26 > 车组/技术组文档 > 工程 > RM26 工程机器人上位机开源报告`
+- 根节点 token：`Qpa1w1uBCiIVlnkQEqCcXtaHnmd`
+- 新增第 11 章 wiki node token：`IGaJwEs54irxTkkp9GIc0qajnDc`
+- 新增第 11 章 doc token：`U8TMd18tzo0XCKxvMNdcwycyntg`
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/README.md` | `DsPFdsuV7ob6GYxCXk3cZRk9nKg` | success | 20 | 22 | none |
+| `report/11_future_outlook_and_acknowledgements.md` | `U8TMd18tzo0XCKxvMNdcwycyntg` | success | 8 | 8 | none |
+
+Fetch 回读验证：
+- README 远端命中 `11. 未来展望与致谢`。
+- 第 11 章远端命中 `根据当前实机验证经验`、`车载 mini PC`、`取得了一些初步进展`、`未对赛场表现造成明显负面影响`、`反复而细致的工作`、`凤飞於南，无远弗届！`。
+- 第 11 章远端未命中旧表述 `反复、细碎、重复且细致`。
+
+同步备注：
+- 飞书同步 subagent 先创建并同步第 11 章，随后主线程按审阅修订后的本地最终版对第 11 章执行一次覆盖同步。
+- `lark-cli doctor` 可用；当前 CLI 提示可从 `1.0.50` 更新到 `1.0.51`。
+
+本地检查：
+- `rg -n "个人感觉|小电脑|看到了一些苗头|基本写出来|拖后腿|折磨人|反复、细碎、重复" report/11_future_outlook_and_acknowledgements.md` 无命中。
+- `rg -n "根据当前实机验证经验|车载 mini PC|取得了一些初步进展|未对赛场表现造成明显负面影响|反复而细致|凤飞於南" report/11_future_outlook_and_acknowledgements.md` 命中预期内容。
+- `git diff --check` 通过。
