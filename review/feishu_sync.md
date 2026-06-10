@@ -240,3 +240,42 @@ Fetch 验证：
 - 远端 revision_id 为 14。
 - 远端包含 `## 2. 仓库之间的依赖关系`。
 - 远端不再包含 `HardwareInterface 侧`、`Controller 侧`、`典型底盘链路`、`hardware_interface：` 等原包级描述关键词。
+
+## 增量同步 2026-06-10 - 全篇读者视角清理
+
+触发原因：用户要求 subagent 审查整套文档，删除不应出现在最终报告中的内部交付/审阅/验证口吻，并在整体架构中强调通信解耦、CAN 以外的可扩展性，以及给上层 controller 的抽象接口。
+
+审阅：subagent `Tesla` 完成全篇读者视角审查，建议清理 `pnx-m600 验证中`、`审阅日`、`报告应提醒`、`验证记录中区分`、发布前内部 checklist 等正文内容；保留读者部署、扩展和排障需要的结论。
+
+本地变更：
+- `01_overall_architecture.md`：强化上层 controller 与底层通信解耦；补充 `state interface`、`command interface`、链式 `reference interface`；将 `关键约束` 改为 `架构边界与扩展点`。
+- `02_deploy_build_run.md`：移除具体机器验证口吻和报告仓库管理说明；保留普通 `colcon build` 更稳妥、`--symlink-install` 可能出错等读者可复现建议。
+- `05_can_device_interface_development.md`：将 `最小开发 checklist` 改为 `最小开发步骤`。
+- `06_existing_hardware_interface_usage.md`：删除发布前内部许可证/维护者复核项。
+- `08_control_launch_data_flow.md`：将“验证记录”口吻改为读者诊断口吻。
+- `10_rm_manager_referee_vtm.md`：删除协议审阅日期和写作提醒口吻，改为使用前需要核对的官方协议项。
+
+覆盖命令模式：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc <doc_token> --command overwrite --doc-format markdown --content @report/<file>.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | revision_id | warnings |
+|---|---|---|---:|---|
+| `01_overall_architecture.md` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 17 | none |
+| `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 10 | none |
+| `05_can_device_interface_development.md` | `DMHKdbWeKosYs2xKCZXcd9RunKf` | success | 5 | none |
+| `06_existing_hardware_interface_usage.md` | `Lse3dLSoYocXb3xDXPgcgOMAnOg` | success | 7 | none |
+| `08_control_launch_data_flow.md` | `EXpUd48qaobgZwxSKokcWhb0nHb` | success | 10 | none |
+| `10_rm_manager_referee_vtm.md` | `DEUhd0jaXoJIk9xDknkcBF80nkd` | success | 7 | none |
+
+Fetch 验证：
+- `01` 远端包含 `架构边界与扩展点`、`state interface`、`command interface`、`reference interface`，不再包含 `关键约束`。
+- `02` 远端包含 `工控机或上位机`、`普通 colcon build 更稳妥`，不再包含 `pnx-m600`、`报告仓库`、`不应在报告中宣称`、`验证中`。
+- `05` 远端包含 `## 8. 最小开发步骤`，不再包含 `最小开发 checklist`。
+- `06` 远端不再包含 `开源发布前`。
+- `08` 远端不再包含 `验证记录`。
+- `10` 远端包含 `使用前需要核对的官方协议项`，不再包含 `审阅日`、`报告应提醒`。

@@ -157,7 +157,7 @@ PLUGINLIB_EXPORT_CLASS(my_pkg::MyCanDevice, RM_hardware_interface::CANDeviceInte
 - 命令帧输出到 `frames` map 后，同 CAN ID 的通用写入会覆盖旧值；除非像 DJI 插件一样显式复用同一帧并填充不同字节，否则应避免一个周期内多个设备输出同 ID。
 - `send_peer_times` 可用于降低单设备发送频率，DJI/DM 插件已支持该参数。
 
-## 8. 最小开发 checklist
+## 8. 最小开发步骤
 
 1. 定义设备参数：`can_id`、控制模式、上下限、反向、减速比等。
 2. 在 `on_init` 解析参数并校验范围。

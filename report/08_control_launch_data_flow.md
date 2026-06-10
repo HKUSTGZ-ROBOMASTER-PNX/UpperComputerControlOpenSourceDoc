@@ -243,4 +243,4 @@ ros2 topic echo /rm_manager/remote_control --once
 ros2 topic echo /joint_states --once
 ```
 
-没有真实裁判系统时，`/rm_manager/remote_control` 可能没有数据；没有 CAN 设备时，硬件组件可能无法激活。这些都应在验证记录中区分“软件编译启动通过”和“实机控制闭环通过”。
+没有真实裁判系统时，`/rm_manager/remote_control` 可能没有数据；没有 CAN 设备时，硬件组件可能无法激活。这类现象适合用来判断软件启动链路是否走通，但不能等同于实机闭环控制已经完成。

@@ -1,6 +1,6 @@
 # 02 部署、构建与启动
 
-本章给出从空 Ubuntu 24.04 + ROS 2 Jazzy 环境部署到启动整机 `control.launch.py` 的流程。实际机器人上推荐使用 pnx-m600 这类已经装好实时内核、ROS Jazzy、colcon 和 can-utils 的主机。
+本章给出从空 Ubuntu 24.04 + ROS 2 Jazzy 环境部署到启动整机 `control.launch.py` 的流程。实际机器人上建议使用已经配置好实时调度、ROS Jazzy、colcon 和 CAN 工具的工控机或上位机。
 
 ## 1. 系统要求
 
@@ -66,7 +66,7 @@ src/
   ecat_interface-main/
 ```
 
-这些目录内部都已经是 ROS 2 package 集合，colcon 可以递归发现包。源码快照不建议直接纳入报告仓库 git 管理；报告仓库只管理文档和审阅记录。
+这些目录内部都已经是 ROS 2 package 集合，colcon 可以递归发现包。
 
 另一种更干净的做法是分两个工作区：先构建 `ecat_interface-main`，再在第二个工作区构建 RM 控制框架并 `source` 第一个工作区的 `install/setup.bash`。这种 overlay 方式适合把 ecat2can 作为独立服务部署；同一工作区方式适合一次性 smoke test，但必须如上忽略一个重复 `candriver`。
 
@@ -80,9 +80,9 @@ colcon build --cmake-args -DDEBUG=ON
 source install/setup.bash
 ```
 
-如果某些第三方包没有 apt 版本，需要按构建日志补齐。例如控制器侧会使用 `generate_parameter_library`、MoveIt、Pinocchio、`mecanum_drive_controller` 等。pnx-m600 验证中 `rosdep install` 对当前快照返回了 0，但提示 `ament_python`、`opencv4`、`Eigen3` 三个 rosdep key 未解析；这些属于包元数据写法需要整理，机器上已有对应能力时仍可继续构建。
+如果某些第三方包没有 apt 版本，需要按构建日志补齐。例如控制器侧会使用 `generate_parameter_library`、MoveIt、Pinocchio、`mecanum_drive_controller` 等。若 `rosdep install` 提示 `ament_python`、`opencv4`、`Eigen3` 这类 key 未解析，通常是包元数据写法和 rosdep key 不完全匹配；确认系统中已有对应 CMake/开发包后，可以继续构建或按本机发行版补齐依赖。
 
-不建议在当前快照上默认使用 `--symlink-install`。pnx-m600 验证中，`colcon build --symlink-install` 会在 `rm_bool_trigger_service_caller_parameters` 这类 `generate_parameter_library` 生成的 interface library 安装阶段失败，而普通 `colcon build` 可以完成 72 个包构建。
+不建议在当前快照上默认使用 `--symlink-install`。`generate_parameter_library` 生成的 interface library 在 symlink install 阶段可能触发安装错误；普通 `colcon build` 更稳妥。
 
 ## 4. CAN 与串口准备
 
@@ -127,13 +127,13 @@ ros2 topic list | grep -E 'rm_manager|remote_controller|mcknum|joint_states'
 ros2 topic echo /joint_states --once
 ```
 
-若没有真实 CAN/串口，可能看到硬件打开 CAN 口失败、串口打开失败或设备反馈超时。这不一定代表编译失败，但不应在报告中宣称实机控制已验证。
+若没有真实 CAN/串口，可能看到硬件打开 CAN 口失败、串口打开失败或设备反馈超时。这时检查结果只能说明软件启动链路是否走通，不能代表电机闭环控制已经验证。
 
 ## 7. 常见问题
 
 - `can0: No such device`：没有启动 vcan、slcan 或真实 SocketCAN。
 - `Permission denied`：CAN 口创建、SOEM raw socket、实时调度需要 root 或 capability。
-- `ament_cmake_symlink_install_targets() ... interface library`：当前快照不适合默认 `--symlink-install`，改用普通 `colcon build`。
+- `ament_cmake_symlink_install_targets() ... interface library`：`--symlink-install` 可能触发 interface library 安装错误，改用普通 `colcon build`。
 - `robot_description` 为空：确认 `robot_state_publisher` 已启动，`ros2_control_node` remap `~/robot_description -> /robot_description` 生效。
 - controller 类型找不到：确认对应包已编译并 source 了 `install/setup.bash`。
 - `package.xml` 解析失败：按 colcon 或 rosdep 日志定位具体包名和行号；不要只按上层 launch 报错判断。

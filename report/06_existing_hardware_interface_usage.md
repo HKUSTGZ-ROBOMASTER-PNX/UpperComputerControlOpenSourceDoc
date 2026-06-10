@@ -198,5 +198,4 @@ RMController-20260609-opensource/core/test/rm26_version3_engineering_model_movei
 
 - `RMHardwearInterface` 拼写保留源码现状。
 - 个别 README 和代码不一致，报告中以源码为准。
-- 开源发布前仍应按队内规范复核各包许可证、维护者和说明字段。
 - IMU 这类需要完整帧序列的设备不能使用默认去重读取模式。

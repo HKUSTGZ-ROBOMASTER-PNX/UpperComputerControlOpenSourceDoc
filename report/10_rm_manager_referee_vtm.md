@@ -1,6 +1,6 @@
 # 10 rm_manager、裁判系统与图传
 
-`RMManager-20260609-opensource` 负责把 RoboMaster 裁判系统、图传链路和 ROS 2 控制框架连接起来。报告中的协议描述应以 RoboMaster 官方资料中心当前通信协议 V1.3.0（2026-03-27，审阅日 2026-06-10 核对）为准；若后续版本更新，应重新核对 `cmd_id`、字段长度和 UI/VTM 子协议。本章只描述当前源码实现。
+`RMManager-20260609-opensource` 负责把 RoboMaster 裁判系统、图传链路和 ROS 2 控制框架连接起来。协议字段应以 RoboMaster 官方资料中心发布的当前版本为准；本文只说明当前源码快照中的实现。若官方协议后续更新，需要重新核对 `cmd_id`、字段长度和 UI/VTM 子协议。
 
 ## 1. rm_manager 的两条串口链路
 
@@ -149,9 +149,9 @@ content_id + sender_id + receiver_id + user_data
 
 `rm_custom_controller_imu` 同样消费 `CustomController`，但协议格式不同：首字节区分四元数/位置包和通道/GPIO 包。部署时必须确认图传端发送的数据格式，否则两个节点不能随意混用。
 
-## 7. 与 RoboMaster 官方资料的关系
+## 7. 使用前需要核对的官方协议项
 
-报告应提醒读者到官方资料核对：
+接入真实裁判系统或图传链路前，需要到官方资料核对：
 
 - 通信协议版本号。
 - `cmd_id` 列表。
