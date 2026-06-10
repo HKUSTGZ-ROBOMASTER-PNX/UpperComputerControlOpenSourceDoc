@@ -39,9 +39,3 @@
 - ros2_control 硬件组件编写：<https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html>
 - ros2_control controller 编写：<https://control.ros.org/jazzy/doc/ros2_controllers/doc/writing_new_controller.html>
 - RoboMaster 规则/资料中心：<https://bbs.robomaster.com/wiki/20204847>
-
-## 交付状态
-
-报告与审阅记录由 git 管理；四个 zip 和 `_source/` 解压目录被 `.gitignore` 排除。飞书已按本地多文件结构同步，每个 `report/*.md` 对应飞书报告根节点下的一个章节文档。
-
-pnx-m600 验证结论：普通 `colcon build` 可完成；当前快照不适合默认 `--symlink-install`；`control.launch.py` 可启动整机框架和核心节点，但在无真实 CAN/串口且未修正部分绝对轨迹路径的临时工作区中，不应宣称实机闭环已通过。

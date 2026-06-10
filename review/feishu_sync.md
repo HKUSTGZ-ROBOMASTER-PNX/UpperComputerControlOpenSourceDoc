@@ -185,3 +185,29 @@ lark-cli docs +fetch --as user --api-version v2 --doc <doc_token> --doc-format m
 | `08_control_launch_data_flow.md` | OK | 0 | 0 | 与本地 fetch 回读一致 |
 
 本次未遇到权限错误或 API 阻塞。
+
+## 增量同步 2026-06-10 - 移除 README 交付状态
+
+触发原因：用户要求最终报告不包含 `交付状态` 小节。本次只修改 `report/README.md` 并覆盖飞书根页面，不合并章节，不触碰 zip 或 `_source`。
+
+本地变更：删除 `README.md` 末尾 `## 交付状态` 及其两段交付/验证说明；远程验证结论仍保留在 `review/remote_verify.md`。
+
+覆盖命令：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc DsPFdsuV7ob6GYxCXk3cZRk9nKg --command overwrite --doc-format markdown --content @report/README.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | revision_id | warnings |
+|---|---|---|---:|---|
+| `README.md` | `DsPFdsuV7ob6GYxCXk3cZRk9nKg` | success | 10 | none |
+
+Fetch 验证命令：
+
+```powershell
+lark-cli docs +fetch --as user --api-version v2 --doc DsPFdsuV7ob6GYxCXk3cZRk9nKg --doc-format markdown --format json
+```
+
+验证结果：fetch OK，远端 revision_id 为 10，回读内容不再包含 `交付状态`，页面内容截止到 `官方资料` 章节。
