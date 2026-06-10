@@ -1,7 +1,7 @@
 version: "{build}"
 
 install:
-  - cmd: '"C:\Program Files\Microsoft SDKs\Windows\v7.1\Bin\SetEnv.cmd" /x86'
+  - cmd: 'call "%VS100COMNTOOLS%..\..\VC\vcvarsall.bat" x86'
 
 build_script:
   - cmd: mkdir build

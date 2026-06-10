@@ -466,3 +466,47 @@ Subagent 反馈：
 
 Fetch 回读验证：
 - 02 命中 `docker pull ubuntu:24.04`、`/var/run/docker.sock`、`干净 Ubuntu 24.04 安装 ROS 2 Jazzy`、`ros-jazzy-desktop`、`ros-dev-tools`、`容器 smoke test`。
+
+## 增量同步 2026-06-10 - 开发章节官方文档链接补充
+
+触发原因：用户要求“如何编写 hardware interface”等可以对应官方文档的章节都附上官方文档链接。
+
+本地变更：
+- `03_ecat2can_and_sland_can.md` 增加 Linux SocketCAN 内核文档与 can-utils 上游工具仓库链接，并说明 Sland CAN/SLCAN 最终应整理成 `canX` 接口后交给 hardware interface。
+- `04_write_hardware_interface.md` 增加 ros2_control hardware component、hardware interface 类型、controller_manager 生命周期、ROS 2 pluginlib 官方链接。
+- `05_can_device_interface_development.md` 说明 `CANDeviceInterface` 是工程自定义层，但其插件加载、state/command interface 语义和上层 hardware component 写法应对照 ROS 2/ros2_control 官方文档。
+- `07_write_controller.md` 增加 ros2_control controller 编写、controller chaining/cascade control、controller_manager/spawner 生命周期、ROS 2 pluginlib 官方链接。
+- `src/ecat_interface/core/soem/soem_rsl/soem_rsl/appveyor.yml` 去掉 Windows SDK 绝对路径，改用 Visual Studio 环境变量初始化。
+
+链接验证：
+- `https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html` -> 200
+- `https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/hardware_interface_types_userdoc.html` -> 200
+- `https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html` -> 200
+- `https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Pluginlib.html` -> 200
+- `https://control.ros.org/jazzy/doc/ros2_controllers/doc/writing_new_controller.html` -> 200
+- `https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/controller_chaining.html` -> 200
+- `https://docs.kernel.org/networking/can.html` -> 200
+- `https://github.com/linux-can/can-utils` -> 200
+
+飞书覆盖命令模式：
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc <doc_token> --command overwrite --doc-format markdown --content @report/<file>.md --format json
+```
+
+覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/03_ecat2can_and_sland_can.md` | `QqVMdoEQAoSaprx2Sg1cs52OnZb` | success | 9 | 9 | none |
+| `report/04_write_hardware_interface.md` | `VEUXwvO1GiwbV9k0tdRcXKh7nvb` | success | 6 | 6 | none |
+| `report/05_can_device_interface_development.md` | `DMHKdbWeKosYs2xKCZXcd9RunKf` | success | 11 | 11 | none |
+| `report/07_write_controller.md` | `JKPNdD2nGoxvFcxawFHcU0tCnOg` | success | 5 | 5 | none |
+
+Fetch 回读验证：
+- 03 命中 `docs.kernel.org/networking/can.html`、`github.com/linux-can/can-utils`。
+- 04 命中 `writing_new_hardware_component.html`、`hardware_interface_types_userdoc.html`、`Pluginlib.html`。
+- 05 命中 `CANDeviceInterface`、`官方文档不会直接覆盖这一层`、`writing_new_hardware_component.html`。
+- 07 命中 `writing_new_controller.html`、`controller_chaining.html`、`Pluginlib.html`。
+
+本地检查：
+- `git diff --check` 通过。
+- `rg -n -- "/home/pnx|/path/to|D:\\|C:\\" src report` 无命中。

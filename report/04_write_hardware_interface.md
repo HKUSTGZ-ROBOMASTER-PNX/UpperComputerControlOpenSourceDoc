@@ -2,6 +2,17 @@
 
 本章说明如何按 ROS 2 Jazzy / ros2_control Jazzy 编写一个新的 hardware interface。若只是新增一种 CAN 设备，优先阅读下一章 `CANDeviceInterface`，通常不需要重写整个 `SystemInterface`。
 
+## 官方参考
+
+| 主题 | 官方文档 |
+| --- | --- |
+| 编写 ros2_control hardware component | <https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html> |
+| ros2_control hardware interface 类型 | <https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/hardware_interface_types_userdoc.html> |
+| controller_manager 与 hardware/controller 生命周期 | <https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html> |
+| ROS 2 pluginlib 插件系统 | <https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Pluginlib.html> |
+
+本章示例以这些 Jazzy 官方文档为基准，再说明本工程现有兼容写法与 `RM_CanDeviceHardwareInterface` 的差异。
+
 ## 1. 什么时候需要写新的 SystemInterface
 
 需要新写 `hardware_interface::SystemInterface` 的典型场景：

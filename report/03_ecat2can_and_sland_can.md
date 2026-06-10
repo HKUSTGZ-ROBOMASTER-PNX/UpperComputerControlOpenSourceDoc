@@ -2,6 +2,15 @@
 
 本框架的硬件接口只关心 Linux SocketCAN 接口名，例如 `can0`。因此 ecat2can、vcan、Sland CAN、slcan、原生 USB2CAN 都可以理解为“如何在 Linux 里提供一个可读写的 `canX`”。
 
+## 官方参考与工具文档
+
+| 主题 | 文档 |
+| --- | --- |
+| Linux SocketCAN 内核文档 | <https://docs.kernel.org/networking/can.html> |
+| can-utils 上游工具仓库 | <https://github.com/linux-can/can-utils> |
+
+本章中的 `ip link`、`candump`、`cansend`、`slcand` 等命令均围绕 Linux SocketCAN 生态展开。Sland CAN 若在 Linux 下走 SLCAN 或原生 SocketCAN，最终也应先被整理成 `canX` 接口，再交给本工程的 hardware interface 使用。
+
 ## 1. ecat2can 的作用
 
 `src/ecat_interface/core/application/rm_ecat2can` 负责 EtherCAT 与 CAN 的桥接：

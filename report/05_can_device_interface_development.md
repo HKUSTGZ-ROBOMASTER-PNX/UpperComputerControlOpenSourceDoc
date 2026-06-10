@@ -2,6 +2,17 @@
 
 `CANDeviceInterface` 是本工程中最重要的扩展点。它把“如何解析/生成某个 CAN 设备的帧”与“ros2_control 如何调度硬件”分开。新增一种 CAN 电机、传感器或电源设备时，通常只需要实现一个 `CANDeviceInterface` 插件。
 
+## 官方参考
+
+`CANDeviceInterface` 是本工程自定义的设备插件基类，官方文档不会直接覆盖这一层。但它依赖的插件加载、state/command interface 语义和上层 hardware component 写法，应优先对照以下官方资料：
+
+| 主题 | 官方文档 |
+| --- | --- |
+| ROS 2 pluginlib 插件系统 | <https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Pluginlib.html> |
+| 编写 ros2_control hardware component | <https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html> |
+| ros2_control hardware interface 类型 | <https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/hardware_interface_types_userdoc.html> |
+| controller_manager 资源与生命周期管理 | <https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html> |
+
 ## 1. 基类位置
 
 ```text

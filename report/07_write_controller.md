@@ -2,6 +2,17 @@
 
 本章说明如何在本工程中编写 ros2_control controller。Jazzy 中普通 controller 和链式 controller 的写法不同，工程内多数自研控制器是链式 controller。
 
+## 官方参考
+
+| 主题 | 官方文档 |
+| --- | --- |
+| 编写新的 ros2_control controller | <https://control.ros.org/jazzy/doc/ros2_controllers/doc/writing_new_controller.html> |
+| controller chaining / cascade control | <https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/controller_chaining.html> |
+| controller_manager、spawner 与生命周期 | <https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html> |
+| ROS 2 pluginlib 插件系统 | <https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Pluginlib.html> |
+
+本章的最小代码骨架应先满足上述 Jazzy 官方接口要求，再叠加本工程的参数、链式 reference interface 和控制链约定。
+
 ## 1. 选择 ControllerInterface 还是 ChainableControllerInterface
 
 | 场景 | 基类 |
