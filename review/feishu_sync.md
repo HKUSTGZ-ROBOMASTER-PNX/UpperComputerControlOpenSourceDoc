@@ -544,3 +544,24 @@ Fetch 回读验证：
 - `rg -n "IMU|imu|RMSuperCap|SuperCap|supercap|超级电容|RM_IMU|ICM42688|G431" report` 无命中。
 - `rg -n "power_sensor|cap_state|cap_voltage|input_power|cap_power|fly_extra|battery_consumption" report` 无命中。
 - `git diff --check` 通过。
+
+## 增量同步 2026-06-10 - 09 章拆分机械臂与底盘功率控制
+
+触发原因：用户要求 `09 机械臂控制与底盘功率控制特点` 分成两个部分，分别讲机械臂控制和底盘功率控制，并说明机械臂控制动态精度不佳，可能原因是模型不准确以及控制算法还需要精进。
+
+本地变更：
+- `09_arm_and_chassis_power_features.md` 改为 `第一部分：机械臂控制` 与 `第二部分：底盘功率控制` 两个大段。
+- 机械臂部分保留 `arm_control_group_controller`、`RMMitController`、`SAFE_RESTORE`、末端差动等控制链路说明。
+- 新增 `当前动态精度与局限` 小节，明确当前机械臂动态精度仍然不佳，并列出动力学模型不准确、摩擦/背隙/柔性未充分建模、控制算法和实机调参仍需精进等原因。
+- 底盘部分保留 `mcknum_controller -> chasis_pid_controller -> chasis_power_controller -> DJI C620 effort` 链路、功率模型、`ParamFitController` 和使用风险。
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/09_arm_and_chassis_power_features.md` | `Gm0WdAsC3oMQo5xWqgcc2oijnHd` | success | 8 | 8 | none |
+
+Fetch 回读验证：
+- 远端命中 `第一部分：机械臂控制`、`第二部分：底盘功率控制`、`动态精度仍然不佳`、`动力学模型还不够准确`、`控制算法仍需要精进`。
+
+本地检查：
+- `git diff --check` 通过。

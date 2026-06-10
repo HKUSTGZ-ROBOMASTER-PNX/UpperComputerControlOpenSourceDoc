@@ -1,8 +1,10 @@
 # 09 机械臂控制与底盘功率控制特点
 
-本章聚焦用户最关心的两个部分：机械臂控制链路和底盘功率控制。
+本章分为两个部分：第一部分说明机械臂控制，第二部分说明底盘功率控制。二者都基于 ros2_control 的 controller 链式接口，但解决的问题不同：机械臂侧关注轨迹、动力学补偿与末端差动；底盘侧关注速度闭环后的功率估算与限幅。
 
-## 1. 机械臂控制不是单个 controller
+## 第一部分：机械臂控制
+
+### 1.1 机械臂控制不是单个 controller
 
 整机 v3 中 `arm_control_group_controller` 是一个 controller 实例，类型为：
 
@@ -10,9 +12,21 @@
 rm_joint_trajectory_controller/JointTrajectoryController
 ```
 
-它负责接收轨迹并输出每个关节的 position/velocity reference。真正的力矩/阻抗/重力补偿在 `rm_mit_controller` 中完成。
+它负责接收轨迹并输出每个关节的 position/velocity reference。真正的力矩、阻抗和重力补偿在 `rm_mit_controller` 中完成。
 
-## 2. RMMitController 特点
+机械臂主链路可以理解为：
+
+```text
+MoveIt / 轨迹输入
+  -> arm_control_group_controller
+  -> rm_mit_controller
+  -> 末端差动 controller
+  -> DM 电机 CAN 设备
+```
+
+其中 `arm_control_group_controller` 更接近轨迹插值和 reference 分发层，`rm_mit_controller` 才是机械臂控制律的核心。
+
+### 1.2 RMMitController 特点
 
 插件名：
 
@@ -45,7 +59,7 @@ control_joints:
   - end_differential_controller/j6
 ```
 
-## 3. RMMitController 的接口
+### 1.3 RMMitController 的接口
 
 对 MIT 电机，它写入：
 
@@ -68,7 +82,7 @@ rm_mit_controller/<joint>/velocity
 
 因此 `arm_control_group_controller` 的 `command_prefix` 设为 `rm_mit_controller` 后，轨迹输出会流入 MIT 控制器。
 
-## 4. SAFE_RESTORE
+### 1.4 SAFE_RESTORE
 
 `safe_restore_mode` 用于处理“电机曾经失能，重新使能时目标位置与当前状态差距过大”的情况。进入后控制律仍类似阻抗控制，但使用更保守的 `safe_restore_kp/kd`，并不使用 DOB。
 
@@ -85,7 +99,7 @@ safe_restore_mode:
 
 这对于工程机器人机械臂很重要：机械臂惯量大，直接从远离目标的位置恢复高刚度控制容易产生冲击。
 
-## 5. 末端差动
+### 1.5 末端差动
 
 `RMHalfDifferentialEffortController` 把两个真实电机映射为末端 roll/pitch 虚拟关节。整机配置中：
 
@@ -109,7 +123,22 @@ arm_control_group_controller
   -> j5_joint_motor, j6_joint_motor effort
 ```
 
-## 6. 底盘功率控制链路
+### 1.6 当前动态精度与局限
+
+当前机械臂控制框架已经具备轨迹跟踪、重力补偿、阻抗控制和安全恢复链路，但动态精度仍然不佳，尤其是在快速轨迹、负载变化、末端姿态变化较大的工况下，实机跟踪误差会明显放大。
+
+可能原因包括：
+
+- 机器人动力学模型还不够准确，URDF 中的质量、质心、惯量、传动比、末端负载与实机存在偏差。
+- 摩擦、背隙、同步带/差动结构柔性、线缆拖拽等非理想因素没有被充分建模。
+- 当前控制算法仍需要精进，阻抗参数、重力补偿、DOB 扰动观测器和轨迹前馈之间还需要系统辨识与实机调参。
+- 轨迹生成侧的速度、加速度、加加速度约束会直接影响动态跟踪效果，过激的参考输入会放大模型和控制参数误差。
+
+因此，现阶段更适合把机械臂控制框架理解为可扩展的工程基础：接口链路、controller 分层和安全恢复机制已经搭好，但若要追求更高动态精度，需要继续做模型辨识、控制律优化和实机调参。
+
+## 第二部分：底盘功率控制
+
+### 2.1 底盘功率控制链路
 
 底盘配置中三层 controller 串联：
 
@@ -120,9 +149,11 @@ mcknum_controller
   -> DJI C620 effort
 ```
 
-v3 配置中 `mcknum_controller.use_stamped_vel=false`，底盘入口使用 `/mcknum_controller/reference_unstamped` 的 `geometry_msgs/msg/Twist`。`remote_controller` 当前默认发布 `TwistStamped`，实际遥控闭环前需要把输入类型与 topic 对齐。`mcknum_controller` 将底盘速度命令转成四轮速度目标。`RMSpeedEffortController` 做速度 PID，输出每个轮子的 effort reference。`RMChasisPowerController` 在最终写入真实电机前做功率限制。
+v3 配置中 `mcknum_controller.use_stamped_vel=false`，底盘入口使用 `/mcknum_controller/reference_unstamped` 的 `geometry_msgs/msg/Twist`。`remote_controller` 当前默认发布 `TwistStamped`，实际遥控闭环前需要把输入类型与 topic 对齐。
 
-## 7. RMChasisPowerController 特点
+`mcknum_controller` 将底盘速度命令转成四轮速度目标。`RMSpeedEffortController` 做速度 PID，输出每个轮子的 effort reference。`RMChasisPowerController` 在最终写入真实电机前做功率限制。
+
+### 2.2 RMChasisPowerController 特点
 
 插件名：
 
@@ -158,7 +189,7 @@ power_limit_max: 120.0
 
 运行时可通过 `power_limit_topic_name`，默认 `power_limit`，动态修改限制。
 
-## 8. ParamFitController
+### 2.3 ParamFitController
 
 同一个包中还有：
 
@@ -166,7 +197,7 @@ power_limit_max: 120.0
 RM_hardware_interface/ParamFitController
 ```
 
-用于在线拟合底盘功率模型参数。它可使用正弦力矩激励或外部 topic 输入，读取速度、力矩、电源功率，使用 RLS 拟合 `k1/k2/alpha`。
+用于在线拟合底盘功率模型参数。它可使用正弦力矩激励或外部 topic 输入，读取速度、力矩和电源功率，使用 RLS 拟合 `k1/k2/alpha`。
 
 参考：
 
@@ -175,9 +206,9 @@ core/rm_chasis_power_controller/QUICKSTART.md
 core/rm_chasis_power_controller/launch/fit_chasis/config/ros2_controller.yaml
 ```
 
-## 9. 使用风险
+### 2.4 使用风险
 
 - `chasis` 是源码拼写，controller 名称和 topic 都要保持一致。
 - 功率限制效果依赖 `k1/k2/alpha` 准确性，换底盘、换轮、电机参数变化后应重新拟合。
 - 限功率只能限制上位机发出的命令，不能替代裁判系统/电控层硬保护。
-- 机械臂 `GRAVITY/IMPEDANCE/SAFE_RESTORE` 模式切换应结合真实负载和使能状态测试，不能只看仿真。
+- 功率限制位于速度 PID 之后，过高的速度环输出会先被 power controller 缩放，表现为底盘动态响应变软或加速度下降。
