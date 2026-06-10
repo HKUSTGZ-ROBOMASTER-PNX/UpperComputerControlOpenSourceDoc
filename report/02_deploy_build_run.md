@@ -68,40 +68,71 @@ rosdep update
 
 ## 3. 工作区组织
 
-建议把四个源码包解压到同一个 colcon workspace 的 `src/` 下，但要处理重复的 `candriver` 包名。`RMHardwearInterface-20260609-opensource/submodule_lib/candriver` 与 `ecat_interface-main/core/candriver` 都声明 `<name>candriver</name>`，如果原样一起构建，colcon 会因为重复包名失败。
+建议使用两个独立 colcon workspace：`ecat_interface-main` 单独编译，RM 控制框架单独编译。这样可以把底层通信桥接服务和整车上位机控制框架分开部署，也避免 `ecat_interface-main` 与 `RMHardwearInterface` 中重复的 `candriver` 包名互相影响。
+
+工作区 1 只放 ecat_interface：
 
 ```bash
-mkdir -p ~/rm26_upper_ws/src
-cd ~/rm26_upper_ws/src
+mkdir -p ~/rm26_ecat_ws/src
+cd ~/rm26_ecat_ws/src
+unzip /path/to/ecat_interface-main.zip
+```
+
+目录结构：
+
+```text
+~/rm26_ecat_ws/
+  src/
+    ecat_interface-main/
+```
+
+工作区 2 放 RM 上位机控制框架：
+
+```bash
+mkdir -p ~/rm26_upper_ws/src/RM
+cd ~/rm26_upper_ws/src/RM
 unzip /path/to/RMHardwearInterface-20260609-opensource.zip
 unzip /path/to/RMController-20260609-opensource.zip
 unzip /path/to/RMManager-20260609-opensource.zip
-unzip /path/to/ecat_interface-main.zip
 
-# 二选一保留 candriver。整机控制依赖硬件侧 candriver；
-# 如果同一工作区还要编译 ecat2can，可忽略 ecat_interface 内重复副本。
-touch ecat_interface-main/core/candriver/COLCON_IGNORE
+mv RMHardwearInterface-20260609-opensource RMHardwearInterface
+mv RMController-20260609-opensource RMController
+mv RMManager-20260609-opensource RMManager
 ```
 
-解压后目录类似：
+目录结构：
 
 ```text
-src/
-  RMHardwearInterface-20260609-opensource/
-  RMController-20260609-opensource/
-  RMManager-20260609-opensource/
-  ecat_interface-main/
+~/rm26_upper_ws/
+  src/
+    RM/
+      RMHardwearInterface/
+      RMController/
+      RMManager/
 ```
 
 这些目录内部都已经是 ROS 2 package 集合，colcon 可以递归发现包。
 
-另一种更干净的做法是分两个工作区：先构建 `ecat_interface-main`，再在第二个工作区构建 RM 控制框架并 `source` 第一个工作区的 `install/setup.bash`。这种 overlay 方式适合把 ecat2can 作为独立服务部署；同一工作区方式适合一次性 smoke test，但必须如上忽略一个重复 `candriver`。
+`ecat_interface-main` 是为了适配战队后续 ecat2can 硬件开源而提供的通信桥接层。当前没有 EtherCAT-CAN 硬件时，可以先使用 Sland CAN、slcan 或原生 SocketCAN 设备替代；后续 ecat2can 硬件开源后，再把工作区 1 作为独立通信服务接入整车，尽请期待。
 
 ## 4. 安装依赖并构建
+
+先构建 ecat_interface 工作区：
+
+```bash
+cd ~/rm26_ecat_ws
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --cmake-args -DDEBUG=ON
+source install/setup.bash
+```
+
+再构建 RM 控制框架工作区。若需要在同一终端中使用 ecat2can 相关包，可以先 source `~/rm26_ecat_ws/install/setup.bash`，再构建和运行 RM 工作区：
 
 ```bash
 cd ~/rm26_upper_ws
 source /opt/ros/jazzy/setup.bash
+source ~/rm26_ecat_ws/install/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --cmake-args -DDEBUG=ON
 source install/setup.bash

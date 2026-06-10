@@ -303,3 +303,28 @@ lark-cli docs +update --as user --api-version v2 --doc NahSd3r87o4pu3xIvagcqEGWn
 | `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 11 | 12 | none |
 
 Fetch 验证：远端包含 `## 1. 前置知识`、`ROS graph 中 node、topic、service、action、parameter 的通信逻辑`、`pluginlib 插件系统`、`executor 与 callback 执行模型`、`ros2_control Jazzy`，并包含顺延后的 `## 8. 常见问题`。
+
+## 增量同步 2026-06-10 - 02 调整为双工作区组织
+
+触发原因：用户要求 `工作区组织` 部分采用两个工作区：`ecat_interface` 独立编译，RM 控制框架在另一个工作区的 `RM/` 目录下编译。
+
+本地变更：
+- 删除单 workspace + `COLCON_IGNORE` 处理重复 `candriver` 的旧逻辑。
+- 新增工作区 1：`~/rm26_ecat_ws/src/ecat_interface-main/`，用于独立编译 `ecat_interface`。
+- 新增工作区 2：`~/rm26_upper_ws/src/RM/`，下放 `RMHardwearInterface/`、`RMController/`、`RMManager/`。
+- 构建步骤拆成先构建 ecat_interface 工作区，再构建 RM 控制框架工作区。
+- 注明 `ecat_interface-main` 是为了适配战队后续 ecat2can 硬件开源而提供的通信桥接层，当前可先用 Sland CAN、slcan 或原生 SocketCAN 替代，后续硬件开源尽请期待。
+
+覆盖命令：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc NahSd3r87o4pu3xIvagcqEGWnLb --command overwrite --doc-format markdown --content @report/02_deploy_build_run.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | revision_id | warnings |
+|---|---|---|---:|---|
+| `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 14 | none |
+
+Fetch 验证：远端包含 `两个独立 colcon workspace`、`~/rm26_ecat_ws/`、`~/rm26_upper_ws/`、`RMHardwearInterface/`、`RMController/`、`RMManager/`、`尽请期待`、`source ~/rm26_ecat_ws/install/setup.bash`。
