@@ -558,6 +558,35 @@ Fetch 回读验证：
 - `rg -n "调参|调好|逐步|抖动|啸叫|静差|观察 PID" report/02_deploy_build_run.md` 未命中旧调参建议。
 - `git diff --check` 通过。
 
+## 增量同步 2026-06-10 - 02 章重构为四段式结构
+
+触发原因：用户要求 `部署、构建与启动` 章节直接分成 `环境配置`、`模型获取`、`demo`、`常见问题` 四个部分，并在 `demo` 下分成 `单 DJI 3508 demo` 和 `本赛季整机 version3 demo` 两章。
+
+本地变更：
+- `02_deploy_build_run.md` 顶层标题调整为：
+  - `1. 环境配置`
+  - `2. 模型获取`
+  - `3. demo`
+  - `4. 常见问题`
+- 原 `前置知识`、`系统要求`、`安装 ROS 2 Jazzy`、`工作区组织`、`安装依赖并构建`、`CAN 与串口准备` 下沉为 `环境配置` 的子节。
+- 原 `URDF/xacro 模型准备与可视化调试` 合并为 `模型获取`。
+- `demo` 下新增两个子节结构：`3.1 单 DJI 3508 demo`、`3.2 本赛季整机 version3 demo`。
+- 原单电机 demo 的硬件前提、构建、准备 CAN、启动、使能归零、参数设置下沉到 `3.1` 的四级标题。
+- 原整机启动和启动后检查下沉到 `3.2`。
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 55 | 56 | none |
+
+Fetch 回读验证：
+- 远端命中 `## 1. 环境配置`、`## 2. 模型获取`、`## 3. demo`、`## 4. 常见问题`。
+- 远端命中 `### 3.1 单 DJI 3508 demo`、`### 3.2 本赛季整机 version3 demo`。
+
+本地检查：
+- `rg -n "^## |^### |^#### " report/02_deploy_build_run.md` 确认标题层级符合新结构。
+- `git diff --check` 通过。
+
 ## 增量同步 2026-06-10 - 流程图改用 Mermaid
 
 触发原因：用户希望报告中的流程图如果可以就使用 Mermaid 绘制。

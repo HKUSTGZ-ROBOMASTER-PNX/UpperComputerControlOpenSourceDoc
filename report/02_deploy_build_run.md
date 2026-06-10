@@ -2,7 +2,9 @@
 
 本章给出从空 Ubuntu 24.04 + ROS 2 Jazzy 环境部署到启动整机 `control.launch.py` 的流程。实际机器人上建议使用已经配置好实时调度、ROS Jazzy、colcon 和 CAN 工具的工控机或上位机。
 
-## 1. 前置知识
+## 1. 环境配置
+
+### 1.1 前置知识
 
 本章默认读者已经有一定 ROS 2 基础，不从节点、话题、服务、action、参数和 launch 的基本概念讲起。阅读本章前，建议至少理解：
 
@@ -30,7 +32,7 @@
 
 如果上述概念还不熟，建议先完成 ROS 2 官方 beginner tutorials，再回来看本章的部署命令。否则在排查 `controller_manager`、pluginlib 加载失败、topic 类型不匹配、回调未触发等问题时会比较吃力。
 
-## 2. 系统要求
+### 1.2 系统要求
 
 - Ubuntu 24.04 Noble。
 - ROS 2 Jazzy。ROS 2 本体按官方 Jazzy 安装流程完成后，再进入本章工作区部署。
@@ -54,7 +56,7 @@ docker info
 
 容器 smoke test 还需要额外区分权限和硬件限制：`docker pull`/`docker run` 失败属于容器权限问题；`modprobe vcan`、`ip link add` 失败通常是容器能力不足，需要 `--privileged` 或宿主机侧准备 CAN；`candump` 没有电机反馈属于真实硬件缺失；`rosdep` 或 `colcon` 报包配置错误才优先回到源码和 package metadata 排查。
 
-### 2.1 干净 Ubuntu 24.04 安装 ROS 2 Jazzy
+### 1.3 安装 ROS 2 Jazzy
 
 如果机器或容器里还没有 ROS 2 Jazzy，直接按 ROS 2 官方 Ubuntu deb 安装教程配置 Ubuntu Noble 24.04：<https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html>。
 
@@ -92,7 +94,7 @@ rosdep update
 
 后续每个工作区都应在源码解压后执行 `rosdep install --from-paths src --ignore-src -r -y`。如果 rosdep 报某个 key 无法解析，优先检查对应包的 `package.xml` 依赖声明是否使用了正确的 rosdep key；临时补装系统包时，也应把命令记录到部署文档或包元数据中，避免只存在于个人 shell 历史里。
 
-## 3. 工作区组织
+### 1.4 工作区组织
 
 建议使用两个独立 colcon workspace：`ecat_interface` 单独编译，RM 控制框架单独编译。这样可以把底层通信桥接服务和整车上位机控制框架分开部署，也避免 `ecat_interface` 与 `RMHardwearInterface` 中重复的 `candriver` 包名互相影响。
 
@@ -142,7 +144,7 @@ ln -s "$RM26_SOURCE_ROOT/RM/RMManager" ~/rm26_upper_ws/src/RM/RMManager
 
 `ecat_interface` 是为了适配战队后续 ecat2can 硬件开源而提供的通信桥接层。当前没有 EtherCAT-CAN 硬件时，可以先使用 Sland CAN、slcan 或原生 SocketCAN 设备替代；后续 ecat2can 硬件开源后，再把工作区 1 作为独立通信服务接入整车，尽请期待。
 
-## 4. 安装依赖并构建
+### 1.5 安装依赖并构建
 
 先构建 ecat_interface 工作区：
 
@@ -168,7 +170,7 @@ source install/setup.bash
 
 不建议在当前快照上默认使用 `--symlink-install`。`generate_parameter_library` 生成的 interface library 在 symlink install 阶段可能触发安装错误；普通 `colcon build` 更稳妥。
 
-## 5. CAN 与串口准备
+### 1.6 CAN 与串口准备
 
 整机默认 `rm26_version3_engineering_model.ros2_control.xacro` 使用：
 
@@ -185,7 +187,7 @@ source install/setup.bash
 - 使用 Sland CAN/USB2CAN：将设备配置成 `can0..can3` 或修改 xacro 中的 `can_port`。
 - 使用纯 vcan 做无硬件 smoke test：只能验证节点和接口链路，不代表真实电机可控。
 
-## 6. URDF/xacro 模型准备与可视化调试
+## 2. 模型获取
 
 整机控制依赖 `robot_description`，而 `robot_description` 通常来自 URDF/xacro。当前工程中的模型文件位于：
 
@@ -223,7 +225,9 @@ src/RM/RMController/core/test/rm26_version3_engineering_model_moveit/config/
 
 如果 Foxglove 中 Robot Model 不显示，优先检查 `robot_state_publisher` 是否发布了 `/robot_description`，TF 是否连续，mesh 路径是否可由当前 ROS 2 环境解析。
 
-## 7. 单 DJI 3508 PID 控制 demo
+## 3. demo
+
+### 3.1 单 DJI 3508 demo
 
 仓库提供了一个独立的单电机 demo：
 
@@ -242,7 +246,7 @@ flowchart TD
   E --> F["can0"]
 ```
 
-### 7.1 硬件与安全前提
+#### 3.1.1 硬件与安全前提
 
 - 电机为 DJI M3508，电调为 C620，电调 CAN ID 先设为 `1`。
 - CAN 速率使用 RoboMaster 常见的 `1000000`。如果使用 Sland CAN，先按第 03 章把设备变成 `can0`。
@@ -250,7 +254,7 @@ flowchart TD
 - demo 默认 `current_control=false`，controller 输出 `effort`，DJI 插件再按力矩常数换算成 C620 电流命令。
 - demo 的 controller 参数位于 `single_3508_pid_controller.yaml`，运行前按本节后面的参数说明设置。
 
-### 7.2 构建 demo
+#### 3.1.2 构建 demo
 
 在 RM 工作区中构建到该 demo 及其依赖：
 
@@ -269,7 +273,7 @@ cd ~/rm26_upper_ws
 source install/setup.bash
 ```
 
-### 7.3 准备 can0
+#### 3.1.3 准备 can0
 
 原生 SocketCAN 设备：
 
@@ -299,7 +303,7 @@ candump can0
 
 如果没有任何反馈，先检查电机供电、CANH/CANL、终端电阻、电调 ID、Sland CAN 速率和接口名。没有反馈时不要继续调 PID。
 
-### 7.4 启动 controller
+#### 3.1.4 启动 controller
 
 ```bash
 ros2 launch rm26_single_3508_pid_demo single_3508_pid.launch.py \
@@ -319,7 +323,7 @@ ros2 topic echo /joint_states --once
 
 期望 `ros2 control list_hardware_components` 中能看到 `single_3508_hardware`，`ros2 control list_controllers` 中能看到 `single_3508_pid_controller`，并且 `/joint_states` 中有 `joint_1`。
 
-### 7.5 使能、归零与发送目标
+#### 3.1.5 使能、归零与发送目标
 
 先把当前轴位置作为零点。这里分两层：`hardware_zero` 重置 DJI 插件的转圈计数，`pid_force_zero` 重置 PID controller 内部的位置计数。
 
@@ -349,7 +353,7 @@ ros2 topic pub -r 50 /single_3508/command \
 ros2 topic pub /single_3508/enable std_msgs/msg/Bool "{data: false}" --once
 ```
 
-### 7.6 设置 PID 参数
+#### 3.1.6 设置 PID 参数
 
 参数文件位置：
 
@@ -395,7 +399,9 @@ PID 参数在 `single_3508_pid_controller` 的 `on_configure()` 阶段读取并�
 
 该 demo 只验证单轴 PID 闭环。接入真实机构前，还需要根据机构限位把 `pos_min/pos_max` 改成安全范围，并补上急停、机械限位和上层状态机。
 
-## 8. 启动整机控制框架
+### 3.2 本赛季整机 version3 demo
+
+#### 3.2.1 启动整机控制框架
 
 当前整机控制主入口：
 
@@ -411,7 +417,7 @@ ros2 launch rm26_version3_engineering_model_moveit control.launch.py
 - `remote_controller`、`rm_manager`、若干 `rm_button_action`。
 - `rm_custom_controller`、`rm_custom_controller_state`、`rm26_energy_unit_pap`、`rm_arm_pose_sender`、`rm_ui`、`rm26_ui_hub` 等应用节点。
 
-## 9. 启动后检查
+#### 3.2.2 启动后检查
 
 ```bash
 ros2 node list
@@ -423,7 +429,7 @@ ros2 topic echo /joint_states --once
 
 若没有真实 CAN/串口，可能看到硬件打开 CAN 口失败、串口打开失败或设备反馈超时。这时检查结果只能说明软件启动链路是否走通，不能代表电机闭环控制已经验证。
 
-## 10. 常见问题
+## 4. 常见问题
 
 - `can0: No such device`：没有启动 vcan、slcan 或真实 SocketCAN。
 - `Permission denied`：CAN 口创建、SOEM raw socket、实时调度需要 root 或 capability。
