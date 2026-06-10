@@ -819,3 +819,20 @@ Fetch 回读验证：
 - `rg -n "个人感觉|小电脑|看到了一些苗头|基本写出来|拖后腿|折磨人|反复、细碎、重复" report/11_future_outlook_and_acknowledgements.md` 无命中。
 - `rg -n "根据当前实机验证经验|车载 mini PC|取得了一些初步进展|未对赛场表现造成明显负面影响|反复而细致|凤飞於南" report/11_future_outlook_and_acknowledgements.md` 命中预期内容。
 - `git diff --check` 通过。
+
+## 增量同步 2026-06-10 - 11 章机械臂系统辨识展望表述修订
+
+触发原因：用户要求将机械臂系统辨识展望改为 `对于机械臂，希望可以实现良好的系统辨识，以缩小sim/real的gap。`
+
+本地变更：
+- `report/11_future_outlook_and_acknowledgements.md` 将机械臂后续方向表述改为：`对于机械臂，希望可以实现良好的系统辨识，以缩小sim/real的gap。`
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/11_future_outlook_and_acknowledgements.md` | `U8TMd18tzo0XCKxvMNdcwycyntg` | success | 11 | 12 | none |
+
+Fetch 回读验证：
+- 远端命中 `对于机械臂，希望可以实现良好的系统辨识，以缩小sim/real的gap。`。
+- 远端未命中带空格表述 `对于机械臂，希望可以实现良好的系统辨识，以缩小 sim/real 的 gap。`。
+- 远端未命中旧表述 `后续希望可以认真做好系统辨识，重新核对质量、质心、惯量、传动、摩擦和负载模型`。
