@@ -439,3 +439,30 @@ Fetch 回读验证：
 - 已在 `02_deploy_build_run.md` 中补充：Sland CAN 同名接口占用提醒、硬件/controller 检查来源、双层归零中间读取 `/joint_states`、`velocity_lpf_alpha` 越小滤波越强、修改 `single_3508_pid_controller.yaml` 后需要重启 launch 或重新 spawn controller。
 - 已二次覆盖同步 02 章到飞书，`NahSd3r87o4pu3xIvagcqEGWnLb` update revision_id = fetch revision_id = 25。
 - 二次 fetch 命中 `on_configure`、`停止当前 launch 后重新启动`、`ros2 topic echo /joint_states --once`、`velocity_lpf_alpha`、`single_3508_hardware`。
+
+## 增量同步 2026-06-10 - Ubuntu 24.04 容器部署验证反馈
+
+触发原因：用户要求让 subagent 在远端 `pnx-m600` 拉取 Ubuntu 24.04 镜像，并按当前文档完成项目部署验证，再根据反馈修改文档。
+
+Subagent 反馈：
+- Beauvoir 已连接 `pnx-m600`，确认宿主机是 Ubuntu 24.04.3 LTS，已有 `/opt/ros/jazzy`、`colcon`、`rosdep`。
+- Docker 客户端存在，版本为 `Docker version 29.5.3`。
+- 当前用户无法访问 Docker socket，`docker info` 和 `docker pull ubuntu:24.04` 均因 `/var/run/docker.sock` 权限失败。
+- `sudo -n docker info` 失败，提示需要密码；`root@pnx-m600` SSH 失败；当前用户 `pnx` 不在 `docker` 组。
+- 未发现可用的 rootless `podman`、`nerdctl` 或 `apptainer` 替代命令。
+- 因此本轮严格 Ubuntu 24.04 容器部署验证被环境权限阻断，未进入容器内 ROS/Jazzy 安装、rosdep、colcon 或 launch smoke test。
+
+本地变更：
+- 新增 `review/ubuntu24_container_deploy_feedback.md`，记录本次远端容器验证目标、已执行步骤、阻断点、未执行项和结论。
+- `02_deploy_build_run.md` 增加 Docker 权限检查、`docker pull ubuntu:24.04`、Docker socket 权限错误处理方式。
+- `02_deploy_build_run.md` 增加 `干净 Ubuntu 24.04 安装 ROS 2 Jazzy` 小节，按官方 Jazzy deb 流程给出 ROS apt source、`ros-jazzy-desktop`/`ros-jazzy-ros-base`、`ros-dev-tools` 安装入口。
+- `02_deploy_build_run.md` 增加容器 smoke test 失败分类：容器权限、容器能力、真实硬件缺失、源码/package metadata 问题。
+
+飞书覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 29 | 29 | none |
+
+Fetch 回读验证：
+- 02 命中 `docker pull ubuntu:24.04`、`/var/run/docker.sock`、`干净 Ubuntu 24.04 安装 ROS 2 Jazzy`、`ros-jazzy-desktop`、`ros-dev-tools`、`容器 smoke test`。

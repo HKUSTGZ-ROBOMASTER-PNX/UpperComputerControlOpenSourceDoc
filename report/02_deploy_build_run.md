@@ -23,6 +23,7 @@
 | pluginlib 插件系统 | <https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Pluginlib.html> |
 | executor 与 callback 执行模型 | <https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html> |
 | callback group | <https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html> |
+| ROS 2 Jazzy deb 安装 | <https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html> |
 | ros2_control Jazzy | <https://control.ros.org/jazzy/index.html> |
 | ros2_control controller manager | <https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html> |
 | ros2_control hardware interface 类型 | <https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/hardware_interface_types_userdoc.html> |
@@ -35,6 +36,52 @@
 - ROS 2 Jazzy。ROS 2 本体按官方 Jazzy 安装流程完成后，再进入本章工作区部署。
 - `colcon`、`rosdep`、`vcs`、`unzip`、`git`、`can-utils`、`iproute2`、`usbutils` 等基础工具。
 - 可选：实时内核或可用 `SCHED_FIFO` 的权限。`control.launch.py` 为 `ros2_control_node` 配置了 `thread_priority: 99`。
+
+如果使用 Docker 或其他容器做干净 Ubuntu 24.04 部署验证，先确认当前用户能操作容器运行时：
+
+```bash
+docker info
+docker pull ubuntu:24.04
+```
+
+如果出现 `/var/run/docker.sock` 权限错误，说明当前用户没有 Docker socket 权限。让管理员把用户加入 `docker` 组并重新登录，或改用具备免密 sudo 的部署账号：
+
+```bash
+sudo usermod -aG docker "$USER"
+# 退出当前会话并重新登录后再验证
+docker info
+```
+
+容器 smoke test 还需要额外区分权限和硬件限制：`docker pull`/`docker run` 失败属于容器权限问题；`modprobe vcan`、`ip link add` 失败通常是容器能力不足，需要 `--privileged` 或宿主机侧准备 CAN；`candump` 没有电机反馈属于真实硬件缺失；`rosdep` 或 `colcon` 报包配置错误才优先回到源码和 package metadata 排查。
+
+### 2.1 干净 Ubuntu 24.04 安装 ROS 2 Jazzy
+
+如果机器或容器里还没有 ROS 2 Jazzy，先按官方 Jazzy deb 安装流程配置 Ubuntu Noble 24.04。下面命令面向普通 Ubuntu 用户；如果在 root 容器中执行，可去掉 `sudo`。
+
+```bash
+sudo apt update
+sudo apt install -y locales software-properties-common curl ca-certificates
+sudo locale-gen en_US en_US.UTF-8
+sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
+export LANG=en_US.UTF-8
+
+sudo add-apt-repository universe -y
+sudo apt update
+export ROS_APT_SOURCE_VERSION=$(
+  curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest \
+    | grep -F "tag_name" | awk -F'"' '{print $4}'
+)
+curl -L -o /tmp/ros2-apt-source.deb \
+  "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb
+
+sudo apt update
+sudo apt upgrade -y
+sudo apt install -y ros-jazzy-desktop ros-dev-tools
+source /opt/ros/jazzy/setup.bash
+```
+
+`ros-jazzy-desktop` 更适合开发机和验证环境；如果是无图形界面的最小部署机，也可以先装 `ros-jazzy-ros-base`，再依赖后续 `rosdep install` 补齐工程需要的 ROS 包。
 
 依赖安装原则：
 
