@@ -2,7 +2,34 @@
 
 本章给出从空 Ubuntu 24.04 + ROS 2 Jazzy 环境部署到启动整机 `control.launch.py` 的流程。实际机器人上建议使用已经配置好实时调度、ROS Jazzy、colcon 和 CAN 工具的工控机或上位机。
 
-## 1. 系统要求
+## 1. 前置知识
+
+本章默认读者已经有一定 ROS 2 基础，不从节点、话题、服务、action、参数和 launch 的基本概念讲起。阅读本章前，建议至少理解：
+
+- ROS 2 工作区、package、`source install/setup.bash`、`colcon build` 的基本流程。
+- ROS graph 中 node、topic、service、action、parameter 的通信逻辑。
+- C++ 节点中 callback、executor、callback group 的基本执行模型。
+- ROS 2 的 pluginlib 插件机制，包括插件 XML、CMake 导出和运行时按 class name 加载。
+- ros2_control 的基本角色：`controller_manager`、hardware component、controller、state interface、command interface、reference interface。
+
+官方学习入口：
+
+| 内容 | 官方文档 |
+| --- | --- |
+| ROS 2 Jazzy 教程总览 | <https://docs.ros.org/en/jazzy/Tutorials.html> |
+| topic 通信 | <https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Topics/Understanding-ROS2-Topics.html> |
+| service 通信 | <https://docs.ros.org/en/jazzy/Tutorials/Beginner-CLI-Tools/Understanding-ROS2-Services/Understanding-ROS2-Services.html> |
+| action 通信 | <https://docs.ros.org/en/jazzy/Tutorials/Intermediate/Creating-an-Action.html> |
+| pluginlib 插件系统 | <https://docs.ros.org/en/jazzy/Tutorials/Beginner-Client-Libraries/Pluginlib.html> |
+| executor 与 callback 执行模型 | <https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Executors.html> |
+| callback group | <https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html> |
+| ros2_control Jazzy | <https://control.ros.org/jazzy/index.html> |
+| ros2_control controller manager | <https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html> |
+| ros2_control hardware interface 类型 | <https://control.ros.org/jazzy/doc/ros2_control/hardware_interface/doc/hardware_interface_types_userdoc.html> |
+
+如果上述概念还不熟，建议先完成 ROS 2 官方 beginner tutorials，再回来看本章的部署命令。否则在排查 `controller_manager`、pluginlib 加载失败、topic 类型不匹配、回调未触发等问题时会比较吃力。
+
+## 2. 系统要求
 
 - Ubuntu 24.04 Noble。
 - ROS 2 Jazzy。
@@ -39,7 +66,7 @@ sudo rosdep init
 rosdep update
 ```
 
-## 2. 工作区组织
+## 3. 工作区组织
 
 建议把四个源码包解压到同一个 colcon workspace 的 `src/` 下，但要处理重复的 `candriver` 包名。`RMHardwearInterface-20260609-opensource/submodule_lib/candriver` 与 `ecat_interface-main/core/candriver` 都声明 `<name>candriver</name>`，如果原样一起构建，colcon 会因为重复包名失败。
 
@@ -70,7 +97,7 @@ src/
 
 另一种更干净的做法是分两个工作区：先构建 `ecat_interface-main`，再在第二个工作区构建 RM 控制框架并 `source` 第一个工作区的 `install/setup.bash`。这种 overlay 方式适合把 ecat2can 作为独立服务部署；同一工作区方式适合一次性 smoke test，但必须如上忽略一个重复 `candriver`。
 
-## 3. 安装依赖并构建
+## 4. 安装依赖并构建
 
 ```bash
 cd ~/rm26_upper_ws
@@ -84,7 +111,7 @@ source install/setup.bash
 
 不建议在当前快照上默认使用 `--symlink-install`。`generate_parameter_library` 生成的 interface library 在 symlink install 阶段可能触发安装错误；普通 `colcon build` 更稳妥。
 
-## 4. CAN 与串口准备
+## 5. CAN 与串口准备
 
 整机默认 `rm26_version3_engineering_model.ros2_control.xacro` 使用：
 
@@ -101,7 +128,7 @@ source install/setup.bash
 - 使用 Sland CAN/USB2CAN：将设备配置成 `can0..can3` 或修改 xacro 中的 `can_port`。
 - 使用纯 vcan 做无硬件 smoke test：只能验证节点和接口链路，不代表真实电机可控。
 
-## 5. 启动整机控制框架
+## 6. 启动整机控制框架
 
 当前整机控制主入口：
 
@@ -117,7 +144,7 @@ ros2 launch rm26_version3_engineering_model_moveit control.launch.py
 - `remote_controller`、`rm_manager`、若干 `rm_button_action`。
 - `rm_custom_controller`、`rm_custom_controller_state`、`rm26_energy_unit_pap`、`rm_arm_pose_sender`、`rm_ui`、`rm26_ui_hub` 等应用节点。
 
-## 6. 启动后检查
+## 7. 启动后检查
 
 ```bash
 ros2 node list
@@ -129,7 +156,7 @@ ros2 topic echo /joint_states --once
 
 若没有真实 CAN/串口，可能看到硬件打开 CAN 口失败、串口打开失败或设备反馈超时。这时检查结果只能说明软件启动链路是否走通，不能代表电机闭环控制已经验证。
 
-## 7. 常见问题
+## 8. 常见问题
 
 - `can0: No such device`：没有启动 vcan、slcan 或真实 SocketCAN。
 - `Permission denied`：CAN 口创建、SOEM raw socket、实时调度需要 root 或 capability。

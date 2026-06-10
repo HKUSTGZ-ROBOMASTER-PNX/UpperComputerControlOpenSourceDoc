@@ -279,3 +279,27 @@ Fetch 验证：
 - `06` 远端不再包含 `开源发布前`。
 - `08` 远端不再包含 `验证记录`。
 - `10` 远端包含 `使用前需要核对的官方协议项`，不再包含 `审阅日`、`报告应提醒`。
+
+## 增量同步 2026-06-10 - 02 增加前置知识
+
+触发原因：用户要求 `部署、构建与启动` 部分补充前置条件，说明读者应具备一定 ROS 2 基础，了解 ROS 2 通信逻辑、插件系统、回调等，并给出官方学习指引。
+
+本地变更：
+- 在 `02_deploy_build_run.md` 开头新增 `## 1. 前置知识`。
+- 明确默认读者理解 ROS 2 workspace/package/colcon、node/topic/service/action/parameter、callback/executor/callback group、pluginlib、ros2_control 的 controller/hardware/interface 基本概念。
+- 增加 ROS 2 Jazzy 官方教程、topic/service/action、pluginlib、executor/callback group、ros2_control Jazzy、controller manager、hardware interface 类型等官方链接。
+- 后续章节编号顺延为 `## 2. 系统要求` 到 `## 8. 常见问题`。
+
+覆盖命令：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc NahSd3r87o4pu3xIvagcqEGWnLb --command overwrite --doc-format markdown --content @report/02_deploy_build_run.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 11 | 12 | none |
+
+Fetch 验证：远端包含 `## 1. 前置知识`、`ROS graph 中 node、topic、service、action、parameter 的通信逻辑`、`pluginlib 插件系统`、`executor 与 callback 执行模型`、`ros2_control Jazzy`，并包含顺延后的 `## 8. 常见问题`。
