@@ -211,3 +211,32 @@ lark-cli docs +fetch --as user --api-version v2 --doc DsPFdsuV7ob6GYxCXk3cZRk9nK
 ```
 
 验证结果：fetch OK，远端 revision_id 为 10，回读内容不再包含 `交付状态`，页面内容截止到 `官方资料` 章节。
+
+## 增量同步 2026-06-10 - 调整 01 依赖关系为仓库级
+
+触发原因：用户要求 `01 整体框架介绍` 中的 `包之间的依赖关系` 不再描述每个仓库内部包之间的依赖，而是讲清四个仓库之间的联系。
+
+本地变更：
+- 将 `## 2. 包之间的依赖关系` 改为 `## 2. 仓库之间的依赖关系`。
+- 删除 `HardwareInterface 侧`、`Controller 侧`、`RMManager 侧`、`ecat2can 侧` 这类包级展开。
+- 改为用仓库关系表和运行时边界图说明 `RMController`、`RMHardwearInterface`、`RMManager`、`ecat_interface-main` 之间的连接。
+- 将总图中的具体底盘 reference topic 改为更泛化的 `controller reference topics`，避免在总览中断言某条遥控链路必然直接闭环。
+
+审阅：subagent `Hooke` 完成专项审阅，建议保留四个仓库名、`control.launch.py` 集成入口、`RM_CanDeviceHardwareInterface` 跨仓库插件接口、SocketCAN `canX` 运行时边界、`/rm_manager/remote_control` 到 `remote_controller`/应用节点的间接输入链路；同时删除包级依赖清单和控制器内部链式细节。本次修改已按该建议落地。
+
+覆盖命令：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc PtN8dWLoCoiRFVxhpeec5AF4nEf --command overwrite --doc-format markdown --content @report/01_overall_architecture.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | revision_id | warnings |
+|---|---|---|---:|---|
+| `01_overall_architecture.md` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 14 | none |
+
+Fetch 验证：
+- 远端 revision_id 为 14。
+- 远端包含 `## 2. 仓库之间的依赖关系`。
+- 远端不再包含 `HardwareInterface 侧`、`Controller 侧`、`典型底盘链路`、`hardware_interface：` 等原包级描述关键词。
