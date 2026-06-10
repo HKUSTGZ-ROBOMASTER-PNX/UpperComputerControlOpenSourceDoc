@@ -72,6 +72,14 @@ RM_hardware_interface/DJIMotor
 
 整机 v3 底盘四个轮电机使用 C620，位于 `chasis_hardware/can0`。
 
+单 DJI 3508 PID demo 位于：
+
+```text
+src/RM/RMController/core/test/rm26_single_3508_pid_demo
+```
+
+该 demo 的 xacro 只配置一个 `joint_1`，设备插件为 `RM_hardware_interface/DJIMotor`，`motor_type` 为 `C620`，controller 为 `RM_hardware_interface/RMZeroSpeedPositionController`。它适合在接入整车前单独验证 CAN 口、C620 ID、DJI 插件反馈解析和 PID 输出方向。
+
 ## 3. DM 电机插件
 
 插件名：

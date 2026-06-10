@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="single_3508_pid_demo">
+  <xacro:arg name="can_port" default="can0"/>
+  <xacro:arg name="motor_can_id" default="1"/>
+
+  <link name="base_link"/>
+
+  <link name="motor_rotor">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.04"/>
+      </geometry>
+      <material name="motor_red">
+        <color rgba="0.9 0.1 0.1 1.0"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="joint_1" type="continuous">
+    <parent link="base_link"/>
+    <child link="motor_rotor"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="1.0" velocity="20.0"/>
+  </joint>
+
+  <ros2_control name="single_3508_hardware" type="system">
+    <hardware>
+      <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+      <param name="can_port">$(arg can_port)</param>
+      <param name="enable_topic">/single_3508/enable</param>
+      <param name="zero_topic">/single_3508/hardware_zero</param>
+      <param name="debug">true</param>
+    </hardware>
+
+    <joint name="joint_1">
+      <param name="type">RM_hardware_interface/DJIMotor</param>
+      <param name="can_id">$(arg motor_can_id)</param>
+      <param name="motor_type">C620</param>
+      <param name="reduction_ratio">19.203208556149732</param>
+      <param name="reverse">false</param>
+      <param name="reverse_effort">false</param>
+      <param name="current_control">false</param>
+      <param name="send_peer_times">1</param>
+      <param name="velocity_lpf_alpha">0.3</param>
+      <param name="max_motor_temperature">80.0</param>
+    </joint>
+  </ros2_control>
+</robot>

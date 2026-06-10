@@ -40,11 +40,11 @@ vcan 不需要 bitrate，它只是在主机内核中提供虚拟 CAN 总线。�
 
 ```bash
 source /opt/ros/jazzy/setup.bash
-source ~/rm26_upper_ws/install/setup.bash
+source ~/rm26_ecat_ws/install/setup.bash
 ros2 launch rm_ecat2can launch.py
 ```
 
-如果 ecat2can 按独立工作区部署，则把第二行改为对应工作区，例如 `source ~/soem_interface/install/setup.bash`。源码中的 `service/ecat2can.launch.sh` 默认硬编码 `/home/pnx/code/soem_interface/install`，上线前必须改成实际路径。
+systemd 方式启动时，`service/install.sh` 会写入 `/etc/default/ecat2can`；`service/ecat2can.launch.sh` 优先读取 `ECAT2CAN_INSTALL_DIR` 和 `ECAT2CAN_LOG_DIR`，再 source 对应工作区。
 
 双从站配置：
 
@@ -68,7 +68,7 @@ ros2 launch rm_ecat2can dual_launch.py
 | `communicate_rate` | 通信循环频率，`-1` 表示尽可能快 |
 | `thread_priority` | 通信线程实时优先级 |
 
-systemd 安装脚本在 `service/install.sh`。注意 `service/ecat2can.launch.sh` 中工作区路径是硬编码的，部署到新机器前必须改成实际 install 路径。
+systemd 安装脚本在 `service/install.sh`。迁移到新机器时优先重新运行安装脚本；如果只调整路径，则修改 `/etc/default/ecat2can` 中的 `ECAT2CAN_INSTALL_DIR` 和 `ECAT2CAN_LOG_DIR`。
 
 ## 4. Sland CAN 临时代替路径
 

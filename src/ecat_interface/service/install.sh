@@ -24,10 +24,14 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SERVICE_DIR="/etc/systemd/system"
 BIN_DIR="/usr/local/bin"
+ENV_FILE="/etc/default/ecat2can"
 
 # Service and launch script file names
 SERVICE_FILE="ecat2can.service"
 LAUNCH_SCRIPT="ecat2can.launch.sh"
+WORKSPACE_ROOT="$(cd "${SCRIPT_DIR}/../../.." && pwd)"
+WORKSPACE_INSTALL="${ECAT2CAN_INSTALL_DIR:-${WORKSPACE_ROOT}/install}"
+LOG_DIR="${ECAT2CAN_LOG_DIR:-${WORKSPACE_INSTALL}/logs}"
 
 echo -e "${YELLOW}[*] Installing ECAT2CAN systemd service...${NC}"
 
@@ -39,7 +43,16 @@ cp "${SCRIPT_DIR}/${LAUNCH_SCRIPT}" "${BIN_DIR}/${LAUNCH_SCRIPT}"
 chmod +x "${BIN_DIR}/${LAUNCH_SCRIPT}"
 echo -e "${GREEN}[✓] Launch script installed and made executable${NC}"
 
-# 2. Install the systemd service file
+# 2. Install the environment file
+echo -e "${YELLOW}[*] Writing environment file to ${ENV_FILE}${NC}"
+cat > "${ENV_FILE}" <<EOF
+ECAT2CAN_INSTALL_DIR=${WORKSPACE_INSTALL}
+ECAT2CAN_LOG_DIR=${LOG_DIR}
+EOF
+chmod 644 "${ENV_FILE}"
+echo -e "${GREEN}[✓] Environment file installed${NC}"
+
+# 3. Install the systemd service file
 echo -e "${YELLOW}[*] Installing systemd service to ${SERVICE_DIR}/${SERVICE_FILE}${NC}"
 cp "${SCRIPT_DIR}/${SERVICE_FILE}" "${SERVICE_DIR}/${SERVICE_FILE}"
 
@@ -47,17 +60,17 @@ cp "${SCRIPT_DIR}/${SERVICE_FILE}" "${SERVICE_DIR}/${SERVICE_FILE}"
 chmod 644 "${SERVICE_DIR}/${SERVICE_FILE}"
 echo -e "${GREEN}[✓] Service file installed with correct permissions${NC}"
 
-# 3. Reload systemd daemon to recognize the new service
+# 4. Reload systemd daemon to recognize the new service
 echo -e "${YELLOW}[*] Reloading systemd daemon...${NC}"
 systemctl daemon-reload
 echo -e "${GREEN}[✓] Systemd daemon reloaded${NC}"
 
-# 4. Enable the service (will start on boot)
+# 5. Enable the service (will start on boot)
 echo -e "${YELLOW}[*] Enabling ECAT2CAN service to start on boot...${NC}"
 systemctl enable "${SERVICE_FILE}"
 echo -e "${GREEN}[✓] Service enabled${NC}"
 
-# 5. Start the service immediately
+# 6. Start the service immediately
 echo -e "${YELLOW}[*] Starting ECAT2CAN service...${NC}"
 systemctl start "${SERVICE_FILE}"
 
@@ -69,12 +82,12 @@ else
     exit 1
 fi
 
-# 6. Print service status
+# 7. Print service status
 echo ""
 echo -e "${YELLOW}[*] Service Status:${NC}"
 systemctl status "${SERVICE_FILE}" --no-pager
 
-# 7. Print useful commands
+# 8. Print useful commands
 echo ""
 echo -e "${GREEN}Installation completed successfully!${NC}"
 echo ""

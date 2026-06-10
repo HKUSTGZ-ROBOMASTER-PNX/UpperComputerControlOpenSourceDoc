@@ -10,8 +10,6 @@ WorkingDirectory=__WORKSPACE__
 Environment=HOME=__HOME__
 Environment=USER=__USER__
 Environment=RMW_IMPLEMENTATION=rmw_fastrtps_cpp
-Environment=FASTDDS_DEFAULT_PROFILES_FILE=/home/pnx/fastdds_config/fastdds_no_shm.xml
-Environment=FASTRTPS_DEFAULT_PROFILES_FILE=/home/pnx/fastdds_config/fastdds_no_shm.xml
 ExecStart=/bin/bash -lc 'source "__WORKSPACE__/source.bash" && exec ros2 launch rm26_version3_engineering_model_moveit control.launch.py use_rviz:=false'
 KillSignal=SIGINT
 TimeoutStopSec=20

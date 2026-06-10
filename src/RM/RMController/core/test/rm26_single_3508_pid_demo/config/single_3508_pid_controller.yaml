@@ -1,0 +1,58 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    single_3508_pid_controller:
+      type: RM_hardware_interface/RMZeroSpeedPositionController
+
+single_3508_pid_controller:
+  ros__parameters:
+    joint: joint_1
+    motor_name: joint_1
+    effort_command_name: effort
+    speed_state_name: velocity
+    position_state_name: position
+    effort_state_name: effort
+    motor_enable_effort_threshold: 0.05
+    reference_timeout: 0.3
+    chainable: false
+    control_mode: position_speed
+    command_topic: /single_3508/command
+
+    pos_Kp: 3.0
+    pos_Ki: 0.0
+    pos_Kd: 0.0
+    pos_MaxOut: 2.0
+    pos_Integral_Limit: 0.2
+    pos_integral_segment_threshold: 1.0
+    pos_integral_segment_gain: 0.5
+
+    vel_Kp: 0.08
+    vel_Ki: 0.002
+    vel_Kd: 0.0
+    vel_MaxOut: 0.6
+    vel_Integral_Limit: 0.1
+
+    friction_coulomb: 0.0
+    friction_viscous: 0.0
+    friction_velocity_deadband: 0.001
+    feedforward_torque: 0.0
+
+    pos_max: 6.283185307179586
+    pos_min: -6.283185307179586
+
+    auto_zero_on_start: false
+    zero_position: 0.0
+    zero_timeout: 5.0
+    zero_position_tolerance: 0.001
+    zero_velocity_threshold: 0.5
+    zero_effort: 0.2
+    zero_stable_count: 50
+    zero_topic: /single_3508/pid_zero
+    force_zero_topic: /single_3508/pid_force_zero
+    is_zero_topic: /single_3508/is_zero
+
+    debug_mode: true

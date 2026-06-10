@@ -10,7 +10,7 @@
 ## 构建
 
 ```bash
-cd /home/pnx/code/RMController
+cd src/RM/RMController
 source source.bash
 colcon build --packages-select tf2_target_frame_sender
 ```

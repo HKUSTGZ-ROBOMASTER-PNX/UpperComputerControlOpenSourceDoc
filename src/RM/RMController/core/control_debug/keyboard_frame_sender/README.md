@@ -30,7 +30,7 @@
 ## 构建
 
 ```bash
-cd /home/pnx/code/RMController
+cd src/RM/RMController
 colcon build --packages-select keyboard_frame_sender
 source install/setup.bash
 ```

@@ -68,5 +68,3 @@ def generate_launch_description():
         rm_manager_node,
         remote_controller_node
     ])
-
-# /opt/ros/humble/lib/controller_manager/spawner mcknum_controller --param-file /home/pnx/code/RMController/install/rm_speed_effor_controller/share/rm_speed_effor_controller/test/config/mcknum/ros2_controller.yaml --activate-as-group --ros-args -r __node:=spawner

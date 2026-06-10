@@ -389,3 +389,53 @@ Fetch 回读验证：
 - 8 个章节正文均未命中旧后缀关键词 `-20260609-opensource`、`ecat_interface-main`。
 - 标题检查均通过：飞书回读正文包含对应本地 Markdown 一级标题。
 - 关键词抽查通过：README 命中 `RM26 工程机器人上位机开源报告`、`源码目录`；01 命中 `整体框架介绍`；02 命中 `部署、构建与启动`、`工作区组织`；03 命中 `ecat2can`、`Sland CAN`、`SocketCAN`；05 命中 `CANDeviceInterface`、`CAN 设备`、`开发`；06 命中 `现有 hardware interface`、`DJIMotor`、`RMSuperCap`；08 命中 `control.launch.py`、`controller_manager`；10 命中 `rm_manager`、`裁判系统`、`图传`。
+
+## 增量同步 2026-06-10 - 绝对路径清理与单 DJI 3508 PID demo
+
+触发原因：用户要求去掉代码中的本机绝对路径，并在开发与部署部分加入一个单 DJI 3508 电机 PID 控制 demo。
+
+本地变更：
+- 新增 `src/RM/RMController/core/test/rm26_single_3508_pid_demo` demo 包，包含 `single_3508_pid.launch.py`、`single_3508.urdf.xacro` 和 `single_3508_pid_controller.yaml`。
+- `02_deploy_build_run.md` 新增 `单 DJI 3508 PID 控制 demo`，覆盖硬件前提、构建、Sland CAN/SocketCAN 准备、启动、使能、归零、目标发布和 PID 调参。
+- `03_ecat2can_and_sland_can.md` 改为按 `~/rm26_ecat_ws/install/setup.bash` 启动 ecat2can，并说明 systemd 读取 `/etc/default/ecat2can` 中的 `ECAT2CAN_INSTALL_DIR`。
+- `05_can_device_interface_development.md` 与 `06_existing_hardware_interface_usage.md` 增加 demo 引用。
+- `08_control_launch_data_flow.md` 更新轨迹路径说明，强调 package share 和相对路径，不再描述本机专属路径。
+
+本地与远端验证：
+- 本地 `rg -n -- "/home/pnx|/path/to" src report` 无命中。
+- 本地 `python -m py_compile` 检查新增 demo launch、v3 `control.launch.py`、handle arm launch、gravity identification launch 通过。
+- 本地 XML/YAML 解析通过：`rm26_single_3508_pid_demo/package.xml`、`single_3508.urdf.xacro`、`single_3508_pid_controller.yaml`。
+- 远端 `pnx-m600` 临时目录 `/tmp/rm26_verify_20260610_175613/rm_ws` 中，`rosdep install --from-paths src --ignore-src -r -y` 与 `colcon build --packages-up-to rm26_single_3508_pid_demo --cmake-args -DDEBUG=ON` 完成；二次针对 demo 相关包构建 9 个包通过。
+- 远端 `ros2 launch rm26_single_3508_pid_demo single_3508_pid.launch.py --show-args` 通过。
+- 远端 xacro 展开确认包含 `RM_hardware_interface/RM_CanDeviceHardwareInterface`、`RM_hardware_interface/DJIMotor`、`can0`、`C620`、`joint_1`。
+
+飞书覆盖命令模式：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc <doc_token> --command overwrite --doc-format markdown --content @report/<file>.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 22 | 22 | none |
+| `report/03_ecat2can_and_sland_can.md` | `QqVMdoEQAoSaprx2Sg1cs52OnZb` | success | 7 | 7 | none |
+| `report/05_can_device_interface_development.md` | `DMHKdbWeKosYs2xKCZXcd9RunKf` | success | 9 | 9 | none |
+| `report/06_existing_hardware_interface_usage.md` | `Lse3dLSoYocXb3xDXPgcgOMAnOg` | success | 13 | 13 | none |
+| `report/08_control_launch_data_flow.md` | `EXpUd48qaobgZwxSKokcWhb0nHb` | success | 16 | 16 | none |
+
+Fetch 回读验证：
+- 5 个章节均可用 `lark-cli docs +fetch --as user --api-version v2 --doc <doc_token> --doc-format markdown --format json` 正常回读。
+- 5 个章节的 fetch revision_id 均与本次 update revision_id 一致。
+- `02` 命中 `单 DJI 3508 PID 控制 demo`、`rm26_single_3508_pid_demo`、`PositionSpeedCommand`、`ros2 topic pub -r 50 /single_3508/command`、`轨迹文件找不到`。
+- `03` 命中 `source ~/rm26_ecat_ws/install/setup.bash`、`ECAT2CAN_INSTALL_DIR`、`Sland CAN`。
+- `05` 命中 `CANDeviceInterface`、`rm26_single_3508_pid_demo`、`最小开发步骤`。
+- `06` 命中 `现有 hardware interface`、`单 DJI 3508 PID demo`、`RMZeroSpeedPositionController`。
+- `08` 命中 `control.launch.py`、`package share`、`Trajectory file does not exist`。
+
+审阅后补丁：
+- Bohr 审阅指出 `RMZeroSpeedPositionController` 的 PID 参数在 `on_configure()` 读取，02 章调参步骤需要说明修改 YAML 后重新启动或重新加载 controller 才生效。
+- 已在 `02_deploy_build_run.md` 中补充：Sland CAN 同名接口占用提醒、硬件/controller 检查来源、双层归零中间读取 `/joint_states`、`velocity_lpf_alpha` 越小滤波越强、修改 `single_3508_pid_controller.yaml` 后需要重启 launch 或重新 spawn controller。
+- 已二次覆盖同步 02 章到飞书，`NahSd3r87o4pu3xIvagcqEGWnLb` update revision_id = fetch revision_id = 25。
+- 二次 fetch 命中 `on_configure`、`停止当前 launch 后重新启动`、`ros2 topic echo /joint_states --once`、`velocity_lpf_alpha`、`single_3508_hardware`。

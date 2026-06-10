@@ -70,7 +70,8 @@ rosdep update
 下面假设当前开源仓库已经克隆到本机，并把仓库内 `src/` 路径记为 `RM26_SOURCE_ROOT`：
 
 ```bash
-export RM26_SOURCE_ROOT=/path/to/rm26_upper_control_opensource_report/src
+cd rm26_upper_control_opensource_report
+export RM26_SOURCE_ROOT="$PWD/src"
 ```
 
 工作区 1 只放 ecat_interface：
@@ -156,7 +157,164 @@ source install/setup.bash
 - 使用 Sland CAN/USB2CAN：将设备配置成 `can0..can3` 或修改 xacro 中的 `can_port`。
 - 使用纯 vcan 做无硬件 smoke test：只能验证节点和接口链路，不代表真实电机可控。
 
-## 6. 启动整机控制框架
+## 6. 单 DJI 3508 PID 控制 demo
+
+仓库提供了一个独立的单电机 demo：
+
+```text
+src/RM/RMController/core/test/rm26_single_3508_pid_demo
+```
+
+它用于验证“一个 DJI M3508 + C620 电调 + 一个 SocketCAN 口 + 一个 PID controller”的最小闭环。demo 不新写控制算法，而是复用现有框架：
+
+```text
+rm_controller_interface/msg/PositionSpeedCommand
+        |
+        v
+RMZeroSpeedPositionController
+        |
+        v
+joint_1/effort
+        |
+        v
+RM_CanDeviceHardwareInterface
+        |
+        v
+DJIMotor(C620/M3508) -> can0
+```
+
+### 6.1 硬件与安全前提
+
+- 电机为 DJI M3508，电调为 C620，电调 CAN ID 先设为 `1`。
+- CAN 速率使用 RoboMaster 常见的 `1000000`。如果使用 Sland CAN，先按第 03 章把设备变成 `can0`。
+- 第一次运行时让电机空载或离地，附近不要有人手、线束或结构件卷入。
+- demo 默认 `current_control=false`，controller 输出 `effort`，DJI 插件再按力矩常数换算成 C620 电流命令。
+- `single_3508_pid_controller.yaml` 中的 `vel_MaxOut: 0.6` 是保守初值。若机构负载较大，需要逐步增大，而不是一开始就给大输出。
+
+### 6.2 构建 demo
+
+在 RM 工作区中构建到该 demo 及其依赖：
+
+```bash
+cd ~/rm26_upper_ws
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --packages-up-to rm26_single_3508_pid_demo --cmake-args -DDEBUG=ON
+source install/setup.bash
+```
+
+如果前面已经完整构建过 RM 工作区，只需要重新 source：
+
+```bash
+cd ~/rm26_upper_ws
+source install/setup.bash
+```
+
+### 6.3 准备 can0
+
+原生 SocketCAN 设备：
+
+```bash
+sudo ip link set can0 down || true
+sudo ip link set can0 type can bitrate 1000000
+sudo ip link set can0 up
+ip -details link show can0
+```
+
+Sland CAN 如果枚举为串口，先生成 `can0`：
+
+如果之前已经用 vcan 或旧的 `slcand` 占用了同名 `can0`，先关闭旧接口；否则新的 Sland CAN 可能无法绑定到 `can0`。
+
+```bash
+sudo modprobe slcan
+sudo slcand -o -c -s8 /dev/ttyACM0 can0
+sudo ip link set can0 up
+ip -details link show can0
+```
+
+上电后先看反馈帧。CAN ID 为 `1` 的 C620/M3508 反馈 ID 应为 `0x201`：
+
+```bash
+candump can0
+```
+
+如果没有任何反馈，先检查电机供电、CANH/CANL、终端电阻、电调 ID、Sland CAN 速率和接口名。没有反馈时不要继续调 PID。
+
+### 6.4 启动 controller
+
+```bash
+ros2 launch rm26_single_3508_pid_demo single_3508_pid.launch.py \
+  can_port:=can0 \
+  motor_can_id:=1
+```
+
+另开一个终端检查：
+
+```bash
+cd ~/rm26_upper_ws
+source install/setup.bash
+ros2 control list_hardware_components
+ros2 control list_controllers
+ros2 topic echo /joint_states --once
+```
+
+期望 `ros2 control list_hardware_components` 中能看到 `single_3508_hardware`，`ros2 control list_controllers` 中能看到 `single_3508_pid_controller`，并且 `/joint_states` 中有 `joint_1`。
+
+### 6.5 使能、归零与发送目标
+
+先把当前轴位置作为零点。这里分两层：`hardware_zero` 重置 DJI 插件的转圈计数，`pid_force_zero` 重置 PID controller 内部的位置计数。
+
+```bash
+ros2 topic pub /single_3508/hardware_zero std_msgs/msg/Bool "{data: true}" --once
+ros2 topic echo /joint_states --once
+ros2 topic pub /single_3508/pid_force_zero std_msgs/msg/Bool "{data: true}" --once
+```
+
+使能硬件输出：
+
+```bash
+ros2 topic pub /single_3508/enable std_msgs/msg/Bool "{data: true}" --once
+```
+
+发送一个小角度目标。`PositionSpeedCommand.position` 是目标位置，单位 rad；`speed` 在 `position_speed` 模式下是位置外环输出的速度限幅，单位 rad/s。命令要持续发布，频率应高于 `reference_timeout` 对应的超时要求。
+
+```bash
+ros2 topic pub -r 50 /single_3508/command \
+  rm_controller_interface/msg/PositionSpeedCommand \
+  "{position: 0.3, speed: 0.8}"
+```
+
+停止时先发当前位置附近的保持目标，或直接失能硬件：
+
+```bash
+ros2 topic pub /single_3508/enable std_msgs/msg/Bool "{data: false}" --once
+```
+
+### 6.6 观察 PID 与调参
+
+demo 已开启 `debug_mode`，可观察：
+
+```bash
+ros2 topic echo /single_3508_pid_controller/joint_1/state/position --once
+ros2 topic echo /single_3508_pid_controller/joint_1/state/velocity --once
+ros2 topic echo /single_3508_pid_controller/joint_1/ref/effort --once
+ros2 topic echo /single_3508_pid_controller/joint_1/vel_pid_output --once
+```
+
+调参顺序建议：
+
+1. 先固定 `pos_Ki=0`、`pos_Kd=0`，只调小目标位置，确认反馈方向正确。
+2. 如果目标为正但电机反向，优先改 xacro 中 `reverse`，不要用负 PID 增益补偿方向。
+3. 电机完全不动时，先看 `/single_3508/enable` 是否发过、`candump can0` 是否有 `0x201` 反馈、`/single_3508_pid_controller/joint_1/ref/effort` 是否非零。
+4. 如果 effort 有输出但电机弱，逐步增大 `vel_MaxOut` 和 `vel_Kp`。
+5. 如果速度抖动或啸叫，降低 `vel_Kp`、`pos_Kp`；必要时减小 `velocity_lpf_alpha`，让速度反馈滤波更强。
+6. 有静差时再少量增加 `vel_Ki` 或 `pos_Ki`，并保持 `*_Integral_Limit` 较小，防止积分堆积。
+
+PID 参数在 `single_3508_pid_controller` 的 `on_configure()` 阶段读取并初始化。修改 `single_3508_pid_controller.yaml` 后，最稳妥的生效方式是停止当前 launch 后重新启动；不要假设运行中的 controller 会自动重新读取 YAML。若只想重载 controller，也需要先 deactivate/unload，再用同一参数文件重新 spawn。
+
+该 demo 只验证单轴 PID 闭环。接入真实机构前，还需要根据机构限位把 `pos_min/pos_max` 改成安全范围，并补上急停、机械限位和上层状态机。
+
+## 7. 启动整机控制框架
 
 当前整机控制主入口：
 
@@ -172,7 +330,7 @@ ros2 launch rm26_version3_engineering_model_moveit control.launch.py
 - `remote_controller`、`rm_manager`、若干 `rm_button_action`。
 - `rm_custom_controller`、`rm_custom_controller_state`、`rm26_energy_unit_pap`、`rm_arm_pose_sender`、`rm_ui`、`rm26_ui_hub` 等应用节点。
 
-## 7. 启动后检查
+## 8. 启动后检查
 
 ```bash
 ros2 node list
@@ -184,7 +342,7 @@ ros2 topic echo /joint_states --once
 
 若没有真实 CAN/串口，可能看到硬件打开 CAN 口失败、串口打开失败或设备反馈超时。这时检查结果只能说明软件启动链路是否走通，不能代表电机闭环控制已经验证。
 
-## 8. 常见问题
+## 9. 常见问题
 
 - `can0: No such device`：没有启动 vcan、slcan 或真实 SocketCAN。
 - `Permission denied`：CAN 口创建、SOEM raw socket、实时调度需要 root 或 capability。
@@ -192,4 +350,4 @@ ros2 topic echo /joint_states --once
 - `robot_description` 为空：确认 `robot_state_publisher` 已启动，`ros2_control_node` remap `~/robot_description -> /robot_description` 生效。
 - controller 类型找不到：确认对应包已编译并 source 了 `install/setup.bash`。
 - `package.xml` 解析失败：按 colcon 或 rosdep 日志定位具体包名和行号；不要只按上层 launch 报错判断。
-- `Trajectory file does not exist: /home/pnx/code/RMController/...`：v3 部分应用配置里仍有绝对路径，换工作区部署时需要改成实际路径或关闭对应 `rm26_energy_unit_pap` 节点。
+- 轨迹文件找不到：当前 v3 launch 已尽量通过 package share 和相对路径解析轨迹文件。新增自动任务配置时不要写本机专属路径，优先把轨迹文件放进对应 package 的 `config/trajectory/` 下并随包安装。

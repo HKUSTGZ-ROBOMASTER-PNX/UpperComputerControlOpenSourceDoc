@@ -63,14 +63,14 @@ source install/setup.bash
 
 ```bash
 ros2 run arm_gravity_identification arm_gravity_identification_node --ros-args \
-  --params-file /path/to/gravity_fit.yaml
+  --params-file gravity_fit.yaml
 ```
 
 或：
 
 ```bash
 ros2 launch arm_gravity_identification arm_gravity_identification.launch.py \
-  params_file:=/path/to/gravity_fit.yaml
+  params_file:=gravity_fit.yaml
 ```
 
 参数文件示例：

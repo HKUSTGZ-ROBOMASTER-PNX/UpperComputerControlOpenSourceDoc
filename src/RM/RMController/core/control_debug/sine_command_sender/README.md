@@ -45,7 +45,7 @@ $$y = A \cdot \sin(2\pi f t + \phi) + B$$
 ### 编译
 
 ```bash
-cd /home/pnx/code/RMController
+cd src/RM/RMController
 colcon build --packages-select sine_command_sender
 ```
 

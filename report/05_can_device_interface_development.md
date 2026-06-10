@@ -166,4 +166,4 @@ PLUGINLIB_EXPORT_CLASS(my_pkg::MyCanDevice, RM_hardware_interface::CANDeviceInte
 5. 在 `write` 根据命令变量打包 CAN 帧。
 6. 实现 `enable/disable/zero/get_disable_frames`。
 7. 写插件 XML、CMake、`PLUGINLIB_EXPORT_CLASS`。
-8. 写一个最小 xacro + launch，用 vcan 或 Sland CAN 做 smoke test。
+8. 写一个最小 xacro + launch，用 vcan 或 Sland CAN 做 smoke test。若要先验证现成 DJI 链路，可直接参考 `rm26_single_3508_pid_demo` 的单电机 xacro、controller YAML 和 launch。

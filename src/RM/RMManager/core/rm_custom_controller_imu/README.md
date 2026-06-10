@@ -109,7 +109,7 @@ typedef struct {
 
 ### 1. 构建包
 ```bash
-cd /home/pnx/code/RMManager
+cd src/RM/RMManager
 colcon build --packages-select rm_custom_controller_imu
 source install/setup.bash
 ```

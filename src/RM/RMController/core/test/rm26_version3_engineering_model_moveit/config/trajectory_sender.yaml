@@ -2,4 +2,4 @@ mounts:
   - name: "up_step_arm_support"
     service: "~/up_step_arm_support"
     trajectory_topic: "/arm_control_group_controller/joint_trajectory"
-    trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/arm_support_trajectory.yaml"
+    trajectory_file: "trajectory/arm_support_trajectory.yaml"

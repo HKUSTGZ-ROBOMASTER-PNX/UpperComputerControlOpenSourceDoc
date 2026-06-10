@@ -277,7 +277,7 @@ When the normal control path completes and debug publishing runs, inactive featu
 
 ## Key Parameters
 
-See [src/rm_rack_pinions_onefixed_controller.yaml](/home/pnx/code/RMController/core/rm_rack_pinions_onefixed_controller/src/rm_rack_pinions_onefixed_controller.yaml) for the full list.
+See [src/rm_rack_pinions_onefixed_controller.yaml](src/rm_rack_pinions_onefixed_controller.yaml) for the full list.
 
 The main behavior-shaping parameters are:
 

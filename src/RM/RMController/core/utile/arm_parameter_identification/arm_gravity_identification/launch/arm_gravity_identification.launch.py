@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, OpaqueFunction
 from launch.substitutions import LaunchConfiguration
@@ -7,16 +8,7 @@ from launch_ros.actions import Node
 
 
 DEFAULT_PARAMETERS = {
-    'input_csv_path': '/home/pnx/code/RMController/arm_data_record.csv',
     'input_csv_paths': ['__none__'],
-    'input_urdf_path': (
-        '/home/pnx/code/RMController/core/models/rm26_version3_engineering_model/'
-        'urdf/rm26_version3_engineering_model.urdf'
-    ),
-    'output_urdf_path': (
-        '/home/pnx/code/RMController/finished_urdf/'
-        'rm26_version3_engineering_model_identified.urdf'
-    ),
     'active_joint_names': [
         'j0',
         'j1',
@@ -43,11 +35,30 @@ DEFAULT_PARAMETERS = {
 
 
 def generate_launch_description():
+    model_share_dir = get_package_share_directory('rm26_version3_engineering_model')
+    default_input_urdf_path = str(
+        Path(model_share_dir) / 'urdf' / 'rm26_version3_engineering_model.urdf')
+
     return LaunchDescription([
         DeclareLaunchArgument(
             'params_file',
             default_value='',
             description='Optional YAML parameter file for arm_gravity_identification.',
+        ),
+        DeclareLaunchArgument(
+            'input_csv_path',
+            default_value='',
+            description='CSV data file recorded by arm_data_recorder.',
+        ),
+        DeclareLaunchArgument(
+            'input_urdf_path',
+            default_value=default_input_urdf_path,
+            description='URDF file used as the fitting baseline.',
+        ),
+        DeclareLaunchArgument(
+            'output_urdf_path',
+            default_value='rm26_version3_engineering_model_identified.urdf',
+            description='Output URDF path.',
         ),
         OpaqueFunction(function=_launch_setup),
     ])
@@ -61,6 +72,11 @@ def _launch_setup(context):
         if not params_path.is_file():
             raise RuntimeError(f'params_file is not a file: {params_file}')
         parameters.append(str(params_path))
+    parameters.append({
+        'input_csv_path': LaunchConfiguration('input_csv_path').perform(context),
+        'input_urdf_path': LaunchConfiguration('input_urdf_path').perform(context),
+        'output_urdf_path': LaunchConfiguration('output_urdf_path').perform(context),
+    })
 
     return [
         Node(

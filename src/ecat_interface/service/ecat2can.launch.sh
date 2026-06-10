@@ -3,13 +3,33 @@
 # ECAT2CAN Launch Script for systemd
 # This script sets up the ROS 2 environment and launches the rm_ecat2can application
 
-# Configuration (adjust these paths as needed)
+# Configuration
 ROS_DISTRO="${ROS_DISTRO:-jazzy}"
-WORKSPACE_INSTALL="/home/pnx/code/soem_interface/install"
 ROS_SETUP_PATH="/opt/ros/${ROS_DISTRO}/setup.bash"
 
+if [ -z "${ECAT2CAN_INSTALL_DIR:-}" ]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    for candidate in \
+        "${SCRIPT_DIR}/../install" \
+        "${SCRIPT_DIR}/../../install" \
+        "${SCRIPT_DIR}/../../../install"
+    do
+        if [ -f "${candidate}/setup.bash" ]; then
+            ECAT2CAN_INSTALL_DIR="$(cd "${candidate}" && pwd)"
+            break
+        fi
+    done
+fi
+
+if [ -z "${ECAT2CAN_INSTALL_DIR:-}" ]; then
+    echo "[ERROR] ECAT2CAN_INSTALL_DIR is not set and no install/setup.bash was found nearby" >&2
+    exit 1
+fi
+
+WORKSPACE_INSTALL="${ECAT2CAN_INSTALL_DIR}"
+
 # Log directory and file setup
-LOG_DIR="${WORKSPACE_INSTALL}/logs"
+LOG_DIR="${ECAT2CAN_LOG_DIR:-${WORKSPACE_INSTALL}/logs}"
 TIMESTAMP=$(date +"%Y-%m-%d_%H-%M-%S")
 LOG_FILE="${LOG_DIR}/ecat2can_${TIMESTAMP}.log"
 

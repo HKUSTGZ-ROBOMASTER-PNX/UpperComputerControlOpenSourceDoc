@@ -77,8 +77,17 @@ def get_auto_pap_launch() -> list[Node]:
     )
     trajectory_dir = os.path.join(package_share_dir, 'config', 'trajectory')
 
-    def trajectory_file(name: str) -> str:
-        return os.path.join(trajectory_dir, name)
+    def energy_unit_trajectory_params(name: str) -> dict[str, str]:
+        base_dir = os.path.join(trajectory_dir, 'energy_unit_auto_pap', name)
+        return {
+            'move_to_energy_unit_trajectory_file': os.path.join(
+                base_dir, 'move_to_energy_unit.yaml'),
+            'take_out_energy_unit_trajectory_file': os.path.join(
+                base_dir, 'take_out_energy_unit.yaml'),
+            'place_energy_unit_trajectory_file': os.path.join(
+                base_dir, 'place_energy_unit.yaml'),
+            'restore_trajectory_file': os.path.join(base_dir, 'restore.yaml'),
+        }
 
     return [
         Node(
@@ -87,6 +96,7 @@ def get_auto_pap_launch() -> list[Node]:
             name='left_energy_unit_pap',
             parameters=[
                 config_file,
+                energy_unit_trajectory_params('left_energy_unit_pap'),
             ],
             output='screen',
             emulate_tty=True,
@@ -97,6 +107,7 @@ def get_auto_pap_launch() -> list[Node]:
             name='right_down_energy_unit_pap',
             parameters=[
                 config_file,
+                energy_unit_trajectory_params('right_down_energy_unit_pap'),
             ],
             output='screen',
             emulate_tty=True,
@@ -107,6 +118,7 @@ def get_auto_pap_launch() -> list[Node]:
             name='right_up_energy_unit_pap',
             parameters=[
                 config_file,
+                energy_unit_trajectory_params('right_up_energy_unit_pap'),
             ],
             output='screen',
             emulate_tty=True,

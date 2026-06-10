@@ -19,7 +19,7 @@
   <depend>std_msgs</depend>
   <depend>rm_controller_interface</depend>
   <depend>rm_watch_dog</depend>
-  <depend>Eigen3</depend>
+  <depend>eigen</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

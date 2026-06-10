@@ -230,7 +230,7 @@ image_pitch_motor effort -> can1
 
 因此整机 launch 不是单纯的 ros2_control 启动文件，而是把底盘、机械臂、图传 UI、裁判系统和自动任务全部拉起来的集成入口。
 
-迁移工作区时要特别检查 `config/auto_pap_energy_unit.yaml` 和 `config/trajectory_sender.yaml`。当前快照中部分轨迹文件参数仍写成 `/home/pnx/code/RMController/...` 这类绝对路径；如果源码解压到其他目录，相关应用节点会在启动时抛出 `Trajectory file does not exist`，需要改成实际路径或先关闭对应自动任务节点。
+迁移工作区时要特别检查自动任务和轨迹回放配置。当前 v3 `control.launch.py` 中的能量机关轨迹会从 package share 下的 `config/trajectory/energy_unit_auto_pap/` 解析，`trajectory_sender` 也应优先使用相对 package 配置目录的轨迹文件。新增轨迹配置时不要写本机专属路径，否则换工作区后会出现 `Trajectory file does not exist`。
 
 ## 8. 启动检查命令
 

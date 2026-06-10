@@ -108,8 +108,9 @@ ros2 service call /trajectory_recorder/start_recording std_srvs/srv/Trigger "{}"
 ros2 service call /trajectory_recorder/stop_and_save std_srvs/srv/Trigger "{}"
 
 # 4) 启动 player
+MOUNTS_YAML="$(ros2 pkg prefix arm_trajectory_record_replay)/share/arm_trajectory_record_replay/config/player_mounts_example.yaml"
 ros2 run arm_trajectory_record_replay trajectory_player_node --ros-args \
-  -p mounts_yaml_path:=/home/pnx/code/RMController/core/control_debug/arm_trajectory_record_replay/config/player_mounts_example.yaml
+  -p mounts_yaml_path:="$MOUNTS_YAML"
 
 # 5) 触发某条轨迹发布
 ros2 service call /trajectory_player/play_left_arm_home std_srvs/srv/Trigger "{}"

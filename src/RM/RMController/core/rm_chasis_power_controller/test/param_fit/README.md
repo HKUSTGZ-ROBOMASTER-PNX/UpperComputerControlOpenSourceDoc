@@ -25,7 +25,7 @@
 ### 1. C++ 单元测试
 
 ```bash
-cd /home/pnx/code/RMController
+cd src/RM/RMController
 colcon test --packages-select rm_chasis_power_controller --ctest-args tests
 ```
 
@@ -40,7 +40,7 @@ ros2 launch rm_chasis_power_controller test_param_fit.launch.py
 #### 2.2 在另一个终端运行测试脚本
 
 ```bash
-python3 /home/pnx/code/RMController/core/rm_chasis_power_controller/test/param_fit/test_param_fit_controller.py
+python3 core/rm_chasis_power_controller/test/param_fit/test_param_fit_controller.py
 ```
 
 ### 3. 手动测试

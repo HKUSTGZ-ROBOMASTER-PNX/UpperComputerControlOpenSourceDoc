@@ -4,10 +4,10 @@ left_energy_unit_pap:
         take_pipeline_service_name: "~/take_energy_unit"
 
         trajectory_topic: "/arm_control_group_controller/joint_trajectory"
-        move_to_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/left_energy_unit_pap/move_to_energy_unit.yaml"
-        take_out_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/left_energy_unit_pap/take_out_energy_unit.yaml"
-        place_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/left_energy_unit_pap/place_energy_unit.yaml"
-        restore_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/left_energy_unit_pap/restore.yaml"
+        move_to_energy_unit_trajectory_file: ""
+        take_out_energy_unit_trajectory_file: ""
+        place_energy_unit_trajectory_file: ""
+        restore_trajectory_file: ""
 
         open_gripper_topic: "/gripper_controller/open"
         close_gripper_topic: "/gripper_controller/close"
@@ -32,10 +32,10 @@ right_down_energy_unit_pap:
         take_pipeline_service_name: "~/take_energy_unit"
 
         trajectory_topic: "/arm_control_group_controller/joint_trajectory"
-        move_to_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_down_energy_unit_pap/move_to_energy_unit.yaml"
-        take_out_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_down_energy_unit_pap/take_out_energy_unit.yaml"
-        place_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_down_energy_unit_pap/place_energy_unit.yaml"
-        restore_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_down_energy_unit_pap/restore.yaml"
+        move_to_energy_unit_trajectory_file: ""
+        take_out_energy_unit_trajectory_file: ""
+        place_energy_unit_trajectory_file: ""
+        restore_trajectory_file: ""
 
         open_gripper_topic: "/gripper_controller/open"
         close_gripper_topic: "/gripper_controller/close"
@@ -59,10 +59,10 @@ right_up_energy_unit_pap:
         take_pipeline_service_name: "~/take_energy_unit"
 
         trajectory_topic: "/arm_control_group_controller/joint_trajectory"
-        move_to_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_up_energy_unit_pap/move_to_energy_unit.yaml"
-        take_out_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_up_energy_unit_pap/take_out_energy_unit.yaml"
-        place_energy_unit_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_up_energy_unit_pap/place_energy_unit.yaml"
-        restore_trajectory_file: "/home/pnx/code/RMController/core/test/rm26_version3_engineering_model_moveit/config/trajectory/energy_unit_auto_pap/right_up_energy_unit_pap/restore.yaml"
+        move_to_energy_unit_trajectory_file: ""
+        take_out_energy_unit_trajectory_file: ""
+        place_energy_unit_trajectory_file: ""
+        restore_trajectory_file: ""
 
         open_gripper_topic: "/gripper_controller/open"
         close_gripper_topic: "/gripper_controller/close"

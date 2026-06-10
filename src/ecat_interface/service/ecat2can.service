@@ -5,6 +5,7 @@ Requires=vcan_manager.service
 
 [Service]
 Type=simple
+EnvironmentFile=-/etc/default/ecat2can
 ExecStart=/usr/local/bin/ecat2can.launch.sh
 Restart=on-failure
 RestartSec=5s

@@ -24,6 +24,8 @@ SERVICE_FILE="ecat2can.service"
 LAUNCH_SCRIPT="ecat2can.launch.sh"
 SERVICE_DIR="/etc/systemd/system"
 BIN_DIR="/usr/local/bin"
+ENV_FILE="/etc/default/ecat2can"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo -e "${YELLOW}========================================"
 echo -e "ECAT2CAN Service Uninstallation"
@@ -41,6 +43,7 @@ echo -e "${YELLOW}[!] Warning: This will uninstall the ECAT2CAN service${NC}"
 echo -e "${YELLOW}[!] The following will be removed:${NC}"
 echo "    - Systemd service: ${SERVICE_DIR}/${SERVICE_FILE}"
 echo "    - Launch script: ${BIN_DIR}/${LAUNCH_SCRIPT}"
+echo "    - Environment file: ${ENV_FILE}"
 echo ""
 echo -e "${YELLOW}[?] Are you sure you want to continue? (yes/no)${NC}"
 read -r -p "Enter your choice: " CONFIRM
@@ -96,12 +99,27 @@ echo -e "${YELLOW}[?] Do you want to remove the logs directory? (yes/no)${NC}"
 read -r -p "Enter your choice: " REMOVE_LOGS
 
 if [[ "$REMOVE_LOGS" =~ ^[Yy][Ee][Ss]$ ]]; then
-    LOG_DIR="/home/pnx/code/soem_interface/install/logs"
+    if [ -f "${ENV_FILE}" ]; then
+        # shellcheck disable=SC1090
+        source "${ENV_FILE}"
+    fi
+    LOG_DIR="${ECAT2CAN_LOG_DIR:-}"
     if [ -d "${LOG_DIR}" ]; then
         echo -e "${YELLOW}[*] Removing logs directory: ${LOG_DIR}${NC}"
         rm -rf "${LOG_DIR}"
         echo -e "${GREEN}[✓] Logs directory removed${NC}"
+    else
+        echo -e "${BLUE}[*] Logs directory not configured or not found${NC}"
     fi
+fi
+
+# 7. Remove the environment file
+echo -e "${YELLOW}[*] Removing environment file...${NC}"
+if [ -f "${ENV_FILE}" ]; then
+    rm -f "${ENV_FILE}"
+    echo -e "${GREEN}[✓] Environment file removed${NC}"
+else
+    echo -e "${BLUE}[*] Environment file not found${NC}"
 fi
 
 echo ""
@@ -112,8 +130,9 @@ echo ""
 echo -e "${YELLOW}Summary:${NC}"
 echo "  - Service file removed from: ${SERVICE_DIR}/${SERVICE_FILE}"
 echo "  - Launch script removed from: ${BIN_DIR}/${LAUNCH_SCRIPT}"
+echo "  - Environment file removed from: ${ENV_FILE}"
 echo "  - Service is no longer enabled or running"
 echo ""
 echo -e "${YELLOW}To reinstall the service later, run:${NC}"
-echo "  sudo /home/pnx/code/soem_interface/service/install.sh"
+echo "  sudo ${SCRIPT_DIR}/install.sh"
 echo ""
