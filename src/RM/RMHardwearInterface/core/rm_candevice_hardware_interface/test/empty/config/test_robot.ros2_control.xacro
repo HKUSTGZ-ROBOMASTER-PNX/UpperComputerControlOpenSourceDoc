@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can3</param>
+            <param name="enable_topic">enable_topic</param>
+            <param name="zero_topic">zero</param>
+            <param name="debug">true</param>
+        </hardware>
+
+    </ros2_control>
+</robot>

@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="test_2joint_model">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import test_2joint_model urdf file -->
+    <xacro:include filename="$(find test_2joint_model)/urdf/test_2joint_model.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="test_2joint_model.ros2_control.xacro" />
+
+</robot>

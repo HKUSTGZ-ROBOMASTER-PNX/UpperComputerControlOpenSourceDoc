@@ -1,0 +1,1 @@
+colcon build --cmake-args -DDEBUG=ON

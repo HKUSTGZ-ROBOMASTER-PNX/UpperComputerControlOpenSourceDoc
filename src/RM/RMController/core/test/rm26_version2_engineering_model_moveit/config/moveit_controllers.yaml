@@ -1,0 +1,29 @@
+# MoveIt uses this configuration for controller management
+
+moveit_controller_manager: moveit_simple_controller_manager/MoveItSimpleControllerManager
+
+moveit_simple_controller_manager:
+  controller_names:
+    - left_arm_control_group_controller
+    - right_arm_control_group_controller
+
+  left_arm_control_group_controller:
+    type: FollowJointTrajectory
+    joints:
+      - left_j0_joint
+      - left_j1_joint
+      - left_j2_joint
+      - left_j3_joint
+      - left_end_differential_controller/left_j4_joint
+      - left_end_differential_controller/left_j5_joint
+    action_ns: follow_joint_trajectory
+  right_arm_control_group_controller:
+    type: FollowJointTrajectory
+    joints:
+      - right_j0_joint
+      - right_j1_joint
+      - right_j2_joint
+      - right_j3_joint
+      - right_end_differential_controller/right_j4_joint
+      - right_end_differential_controller/right_j5_joint
+    action_ns: follow_joint_trajectory

@@ -1,0 +1,50 @@
+rm_bool_trigger_service_caller:
+
+    input_topic:
+        {
+            type: string,
+            default_value: "~/trigger_input",
+            read_only: true,
+            description: "Bool topic name. Each incoming true message tries to trigger one Trigger service call, but true messages received while a previous call is still in flight are dropped.",
+        }
+
+    service_name:
+        {
+            type: string,
+            default_value: "~/trigger_service",
+            read_only: true,
+            description: "Target std_srvs/Trigger service name.",
+        }
+
+    subscription_queue_size:
+        {
+            type: int,
+            default_value: 10,
+            read_only: true,
+            description: "Subscription queue depth for the Bool topic.",
+            validation: {
+                gt<>: 0,
+            },
+        }
+
+    wait_for_service_timeout_sec:
+        {
+            type: double,
+            default_value: 2.0,
+            read_only: true,
+            description: "How long to wait for the target service to appear when a true message arrives. Set 0 to fail fast.",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }
+
+    service_response_timeout_sec:
+        {
+            type: double,
+            default_value: 5.0,
+            read_only: true,
+            description: "How long to wait for the target service response before clearing the pending request. Set 0 to disable the timeout.",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }

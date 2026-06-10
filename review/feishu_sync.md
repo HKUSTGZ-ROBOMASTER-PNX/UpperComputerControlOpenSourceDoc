@@ -353,3 +353,39 @@ lark-cli docs +update --as user --api-version v2 --doc NahSd3r87o4pu3xIvagcqEGWn
 | `02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 16 | none |
 
 Fetch 验证：远端包含 `依赖安装原则`、`通过 rosdep install 安装`、`非 ROS 依赖统一安装命令`、`rosdep install --from-paths src --ignore-src -r -y`、`不建议在报告中手工维护 ros-jazzy-* 依赖清单`。
+
+## 增量同步 2026-06-10 - 源码目录清理后多章节同步
+
+触发原因：主线程正在整理源码目录并去除顶层源码目录后缀，本同步侧按用户指定 token 将当前本地已修改的章节覆盖同步到飞书知识库 `队务 > RM26 > 车组/技术组文档 > 工程 > RM26 工程机器人上位机开源报告`，保持与本地 `report/*.md` 一致的多文件结构，不合并。
+
+执行边界：本次只执行飞书覆盖更新、fetch 回读校验，并追加本记录到 `review/feishu_sync.md`；未修改 `report/`、`src/`、`.gitignore`，未执行 git stage/commit。
+
+`doctor` 结果：
+- 先按要求尝试 `lark-cli doctor --as user`，当前 CLI 版本不支持该参数，返回 `unknown flag "--as"`。
+- 随后执行 `lark-cli doctor` 成功，CLI 版本 `1.0.50`，配置文件、bot identity、user identity、Feishu endpoint、MCP endpoint 均为 pass；后续 `docs +update` 和 `docs +fetch` 均显式使用 `--as user`。
+
+覆盖命令模式：
+
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc <doc_token> --command overwrite --doc-format markdown --content @report/<file>.md --format json
+```
+
+覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/README.md` | `DsPFdsuV7ob6GYxCXk3cZRk9nKg` | success | 15 | 15 | none |
+| `report/01_overall_architecture.md` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 21 | 21 | none |
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 19 | 19 | none |
+| `report/03_ecat2can_and_sland_can.md` | `QqVMdoEQAoSaprx2Sg1cs52OnZb` | success | 5 | 5 | none |
+| `report/05_can_device_interface_development.md` | `DMHKdbWeKosYs2xKCZXcd9RunKf` | success | 7 | 7 | none |
+| `report/06_existing_hardware_interface_usage.md` | `Lse3dLSoYocXb3xDXPgcgOMAnOg` | success | 10 | 10 | none |
+| `report/08_control_launch_data_flow.md` | `EXpUd48qaobgZwxSKokcWhb0nHb` | success | 13 | 13 | none |
+| `report/10_rm_manager_referee_vtm.md` | `DEUhd0jaXoJIk9xDknkcBF80nkd` | success | 11 | 11 | none |
+
+Fetch 回读验证：
+- 8 个章节均可用 `lark-cli docs +fetch --as user --api-version v2 --doc <doc_token> --doc-format markdown --format json` 正常回读。
+- 8 个章节的 fetch revision_id 均与本次 update revision_id 一致。
+- 8 个章节正文均未命中旧后缀关键词 `-20260609-opensource`、`ecat_interface-main`。
+- 标题检查均通过：飞书回读正文包含对应本地 Markdown 一级标题。
+- 关键词抽查通过：README 命中 `RM26 工程机器人上位机开源报告`、`源码目录`；01 命中 `整体框架介绍`；02 命中 `部署、构建与启动`、`工作区组织`；03 命中 `ecat2can`、`Sland CAN`、`SocketCAN`；05 命中 `CANDeviceInterface`、`CAN 设备`、`开发`；06 命中 `现有 hardware interface`、`DJIMotor`、`RMSuperCap`；08 命中 `control.launch.py`、`controller_manager`；10 命中 `rm_manager`、`裁判系统`、`图传`。

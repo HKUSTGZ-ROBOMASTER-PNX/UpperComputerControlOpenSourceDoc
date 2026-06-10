@@ -1,0 +1,66 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    mcknum_controller:
+      type: "mecanum_drive_controller/MecanumDriveController"
+    chasis_pid_controller:
+      type: RM_hardware_interface/RMSpeedEffortController
+    chasis_power_controller:
+      type: RM_hardware_interface/RMChasisPowerController
+
+chasis_pid_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMSpeedEffortController
+    joint: [chasis_power_controller/wheel_fl_joint, chasis_power_controller/wheel_fr_joint, chasis_power_controller/wheel_rl_joint, chasis_power_controller/wheel_rr_joint]
+    speed_state_name: [wheel_fl_joint/velocity, wheel_fr_joint/velocity, wheel_rl_joint/velocity, wheel_rr_joint/velocity]
+    effort_state_name: [wheel_fl_joint/effort, wheel_fr_joint/effort, wheel_rl_joint/effort, wheel_rr_joint/effort]
+    chainable: [true]
+    Kp: [1.05, 1.05, 1.05, 1.05]
+    Kd: [0.7, 0.7, 0.7, 0.7]
+    Ki: [0.0, 0.0, 0.0, 0.0]
+    MaxOut: [3.0, 3.0, 3.0, 3.0]
+    DeadBand: [0.01, 0.01, 0.01, 0.01]
+    derivative_only_on_measurement: [true, true, true, true]
+    front_feed: [0.0, 0.0, 0.0, 0.0]
+    static_friction: [0.0, 0.0, 0.0, 0.0]
+    friction_co: [0.0, 0.0, 0.0, 0.0]
+    debug_mode: true
+
+chasis_power_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMChasisPowerController
+    motor_names: [wheel_fl_joint, wheel_fr_joint, wheel_rl_joint, wheel_rr_joint]
+    k1: [0.0001, 0.0001, 0.0001, 0.0001]
+    k2: [0.01, 0.01, 0.01, 0.01]
+    alpha: [5.0, 5.0, 5.0, 5.0]
+    debug_mode: true
+
+mcknum_controller:
+  ros__parameters:
+    type: "mecanum_drive_controller/MecanumDriveController"
+    reference_timeout: 0.9
+
+    front_left_wheel_command_joint_name: "chasis_pid_controller/chasis_power_controller/wheel_fl_joint"
+    front_right_wheel_command_joint_name: "chasis_pid_controller/chasis_power_controller/wheel_fr_joint"
+    rear_left_wheel_command_joint_name: "chasis_pid_controller/chasis_power_controller/wheel_rl_joint"
+    rear_right_wheel_command_joint_name: "chasis_pid_controller/chasis_power_controller/wheel_rr_joint"
+
+    front_left_wheel_state_joint_name: "wheel_fl_joint"
+    front_right_wheel_state_joint_name: "wheel_fr_joint"
+    rear_left_wheel_state_joint_name: "wheel_rl_joint"
+    rear_right_wheel_state_joint_name: "wheel_rr_joint"
+
+    kinematics:
+      base_frame_offset: { x: 0.0, y: 0.0, theta: 0.0 }
+      wheels_radius: 0.076
+      sum_of_robot_center_projection_on_X_Y_axis: 0.376
+
+    use_stamped_vel: false
+    in_chained_mode: false
+
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    enable_odom_tf: true
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.001]

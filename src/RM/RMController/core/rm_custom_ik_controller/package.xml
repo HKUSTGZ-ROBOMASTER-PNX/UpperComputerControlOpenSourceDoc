@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+    <name>rm_custom_ik_controller</name>
+    <version>0.0.0</version>
+    <description>TF2 target frame follower using MoveIt IK and JointTrajectory publishing</description>
+    <maintainer email="183842220@qq.com">pnx</maintainer>
+    <license>MIT</license>
+
+    <buildtool_depend>ament_cmake</buildtool_depend>
+
+    <build_depend>generate_parameter_library</build_depend>
+    <exec_depend>generate_parameter_library</exec_depend>
+
+    <depend>rclcpp</depend>
+    <depend>rclcpp_components</depend>
+    <depend>pluginlib</depend>
+    <depend>sensor_msgs</depend>
+    <depend>std_msgs</depend>
+    <depend>std_srvs</depend>
+    <depend>trajectory_msgs</depend>
+    <depend>geometry_msgs</depend>
+    <depend>tf2</depend>
+    <depend>tf2_ros</depend>
+    <depend>moveit_core</depend>
+    <depend>moveit_ros_planning</depend>
+
+    <exec_depend>rm26_version2_engineering_model_moveit</exec_depend>
+    <exec_depend>moveit_configs_utils</exec_depend>
+
+    <test_depend>ament_lint_auto</test_depend>
+    <test_depend>ament_lint_common</test_depend>
+    <test_depend>ament_cmake_gtest</test_depend>
+    <test_depend>ament_index_cpp</test_depend>
+    <test_depend>xacro</test_depend>
+
+    <export>
+        <build_type>ament_cmake</build_type>
+    </export>
+</package>

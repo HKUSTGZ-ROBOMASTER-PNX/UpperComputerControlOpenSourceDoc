@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="can1_port" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_MixtureMotorHardwearInterface</plugin>
+            <param name="can_port">can3</param>
+            <param name="enable_topic">enable</param>
+            <param name="zero_topic">zero</param>
+        </hardware>
+
+        <joint name="C610_1">
+
+            <param name="type">DJI</param>
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C610</param>
+            <param name="offset">3.141592653</param>
+            <!-- <param name="reverse">true</param> -->
+
+            <param name="reduction_ratio">36</param>
+
+        </joint>
+
+
+    </ros2_control>
+
+</robot>

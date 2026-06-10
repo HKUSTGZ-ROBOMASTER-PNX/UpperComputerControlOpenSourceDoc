@@ -1,0 +1,29 @@
+remote_controller:
+  ros__parameters:
+    max_x: 2.0
+    max_y: 2.0
+    max_z: 3.0
+    keyboard_mousex_scale: -0.01
+    bridge_topics: ["/rm_custom_controller_state/chassis_cmd_vel"]
+
+
+rm_manager:
+  ros__parameters:
+    referee_port: ""
+    image_port: "/dev/ttyImage"
+
+right_gripper_open_close_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/STOP"
+    press_edge_action_topics: ["/right_gripper_controller/close", "/right_gripper_controller/open"]
+    press_edge_action_types: ["bool", "bool"]
+    press_edge_action_bool_values: [true, true]
+    press_edge_action_float_values: [0.2, 0.4] # no use
+
+left_gripper_open_close_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/KEYR"
+    press_edge_action_topics: ["/left_gripper_controller/close", "/left_gripper_controller/open"]
+    press_edge_action_types: ["bool", "bool"]
+    press_edge_action_bool_values: [true, true]
+    press_edge_action_float_values: [0.2, 0.4] # no use

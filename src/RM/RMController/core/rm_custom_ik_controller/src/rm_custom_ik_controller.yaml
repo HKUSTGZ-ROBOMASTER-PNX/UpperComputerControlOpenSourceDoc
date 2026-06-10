@@ -1,0 +1,216 @@
+rm_custom_ik_controller:
+
+    base_frame:
+        {
+            type: string,
+            default_value: "base_link",
+            description: "TF base frame used as IK reference frame.",
+        }
+
+    target_frame:
+        {
+            type: string,
+            default_value: "right_ee_target",
+            description: "TF target frame name. The controller tracks this frame pose.",
+        }
+
+    move_group_name:
+        {
+            type: string,
+            default_value: "right_arm_group",
+            description: "MoveIt planning group used for IK.",
+        }
+
+    tip_link:
+        {
+            type: string,
+            default_value: "right_j5_link",
+            description: "Tip link used for IK. Empty means use group default tip.",
+        }
+
+    joint_state_topic:
+        {
+            type: string,
+            default_value: "/joint_states",
+            description: "JointState topic used to seed IK with current robot state.",
+        }
+
+    trajectory_topic:
+        {
+            type: string,
+            default_value: "/right_arm_control_group_controller/joint_trajectory",
+            description: "JointTrajectory topic sent to arm controller.",
+        }
+
+    publish_loop_toggle_service:
+        {
+            type: string,
+            default_value: "~/set_enable_publish_loop",
+            description: "SetBool service name for enabling/disabling timer callback publish loop.",
+        }
+
+    auto_start:
+        {
+            type: bool,
+            default_value: false,
+            description: "Initial value of enable_publish_loop.",
+        }
+
+    robot_description_param:
+        {
+            type: string,
+            default_value: "robot_description",
+            description: "Parameter key for robot description used by RobotModelLoader.",
+        }
+
+    trajectory_mode:
+        {
+            type: string,
+            default_value: "single_point",
+            description: "Trajectory generation mode. Currently only 'single_point' is supported.",
+        }
+
+    publish_rate:
+        {
+            type: double,
+            default_value: 20.0,
+            description: "Timer frequency for TF lookup and IK solve (Hz).",
+            validation: {
+                gt<>: 0.0,
+            },
+        }
+
+    trajectory_duration:
+        {
+            type: double,
+            default_value: 0.3,
+            description: "time_from_start for the single-point trajectory command (s).",
+            validation: {
+                gt<>: 0.0,
+            },
+        }
+
+    ik_timeout:
+        {
+            type: double,
+            default_value: 0.005,
+            description: "Timeout per IK attempt (s).",
+            validation: {
+                gt<>: 0.0,
+            },
+        }
+
+    ik_attempts:
+        {
+            type: int,
+            default_value: 2,
+            description: "Number of IK attempts before giving up.",
+            validation: {
+                gt<>: 0,
+            },
+        }
+
+    tf_lookup_timeout:
+        {
+            type: double,
+            default_value: 0.01,
+            description: "Timeout for TF lookupTransform (s).",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }
+
+    joint_delta_threshold:
+        {
+            type: double,
+            default_value: 0.001,
+            description: "Minimum max joint difference from last command to publish a new trajectory.",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }
+
+    target_pose_position_threshold:
+        {
+            type: double,
+            default_value: 0.0005,
+            description: "Position threshold for target pose deduplication (m).",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }
+
+    target_pose_orientation_threshold:
+        {
+            type: double,
+            default_value: 0.005,
+            description: "Orientation threshold for target pose deduplication (rad).",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }
+
+    suppress_duplicate_target_stamp:
+        {
+            type: bool,
+            default_value: false,
+            description: "Deprecated. Retained only for backward compatibility and ignored in controller flow.",
+        }
+
+    disable_redundant_target_check:
+        {
+            type: bool,
+            default_value: false,
+            description: "Disable redundant target check when set to true.",
+        }
+
+    enable_random_ik_seed_retry:
+        {
+            type: bool,
+            default_value: true,
+            description: "Use random joint seed between IK retries when IK fails.",
+        }
+
+    enable_jump_protection:
+        {
+            type: bool,
+            default_value: true,
+            description: "Enable jump protection for published joint commands.",
+        }
+
+    jump_protection_max_delta:
+        {
+            type: double,
+            default_value: 0.2,
+            description: "Maximum allowed per-joint command step (rad) when jump protection is enabled.",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }
+
+    jump_protection_toggle_topic:
+        {
+            type: string,
+            default_value: "~/enable_jump_protection",
+            description: "Bool topic to enable/disable jump protection at runtime.",
+        }
+
+    moveit_init_retry_initial:
+        {
+            type: double,
+            default_value: 1.0,
+            description: "Initial retry interval when MoveIt initialization fails (s).",
+            validation: {
+                gt<>: 0.0,
+            },
+        }
+
+    moveit_init_retry_max:
+        {
+            type: double,
+            default_value: 5.0,
+            description: "Maximum retry interval when MoveIt initialization fails (s).",
+            validation: {
+                gt_eq<>: 0.0,
+            },
+        }

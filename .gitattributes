@@ -1,0 +1,33 @@
+* text=auto
+
+.gitattributes text eol=lf
+*.bash text eol=lf
+*.c text eol=lf
+*.cc text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.hpp text eol=lf
+*.launch text eol=lf
+*.md text eol=lf
+*.msg text eol=lf
+*.py text eol=lf
+*.rst text eol=lf
+*.service text eol=lf
+*.sh text eol=lf
+*.srv text eol=lf
+*.urdf text eol=lf
+*.xacro text eol=lf
+*.xml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+CMakeLists.txt text eol=lf
+
+*.a binary
+*.dae binary
+*.jpg binary
+*.jpeg binary
+*.lib binary
+*.pdf binary
+*.png binary
+*.stl binary
+*.STL binary

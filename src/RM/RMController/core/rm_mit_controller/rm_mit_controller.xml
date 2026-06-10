@@ -1,0 +1,7 @@
+<library path="rm_mit_controller">
+  <class name="RM_hardware_interface/RMMitController"
+         type="RM_hardware_interface::RMMitController" base_class_type="controller_interface::ChainableControllerInterface">
+  <description>
+    The mit controller for arm</description>
+  </class>
+</library>

@@ -169,7 +169,7 @@ RM_hardware_interface/RMSuperCap
 关键文件：
 
 ```text
-RMController-20260609-opensource/core/test/rm26_version3_engineering_model_moveit/config/rm26_version3_engineering_model.ros2_control.xacro
+src/RM/RMController/core/test/rm26_version3_engineering_model_moveit/config/rm26_version3_engineering_model.ros2_control.xacro
 ```
 
 硬件组：

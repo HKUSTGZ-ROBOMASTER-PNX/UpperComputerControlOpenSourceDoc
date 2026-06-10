@@ -1,0 +1,7 @@
+<library path="rm_custom_ik_controller_component">
+    <class name="rm_custom_ik_controller/RmCustomIkController"
+                  type="rm_custom_ik_controller::RmCustomIkController"
+                  base_class_type="rclcpp_components::NodeFactory">
+        <description>TF2 frame listener + MoveIt IK + single-point trajectory publisher.</description>
+    </class>
+</library>

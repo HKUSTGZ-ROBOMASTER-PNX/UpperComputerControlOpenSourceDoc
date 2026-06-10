@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>ros2_control_test_assets/MockSystem</plugin>
+            <param name="enable_topic">enable</param>
+        </hardware>
+
+        <joint name="joint_1">
+
+            <param name="type">DJI</param>
+
+            <param name="reduction_ratio">36</param>
+
+            <command_interface name="effort"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+            <state_interface name="effort"/>
+            <state_interface name="enable"/>
+
+        </joint>
+
+    </ros2_control>
+
+</robot>

@@ -1,0 +1,35 @@
+tf2_target_frame_sender:
+    ros__parameters:
+        base_frame: "energy_mark_base"
+        target_frame: "energy_mark"
+        target_euler_topic: "/tf2_target_frame_sender/set_target_euler"
+        publish_pose_topic: "/custom_control/left_arm/pose_command"
+
+        publish_rate: 50.0
+        accept_pose_header_frame_id: false
+        log_pose_update: true
+
+        init_x: 0.0
+        init_y: 0.0
+        init_z: 0.0
+        init_roll: 0.0
+        init_pitch: 0.0
+        init_yaw: 0.0
+
+tf22_target_frame_sender:
+    ros__parameters:
+        base_frame: "base_link"
+        target_frame: "energy_mark_base"
+        # target_euler_topic: "/tf2_target_frame_sender/set_target_euler"
+        # publish_pose_topic: "/custom_control/left_arm/pose_command"
+
+        publish_rate: 50.0
+        accept_pose_header_frame_id: false
+        log_pose_update: true
+
+        init_x: 0.20
+        init_y: 0.0
+        init_z: 0.0
+        init_roll: 0.0
+        init_pitch: 0.0
+        init_yaw: 1.57079632

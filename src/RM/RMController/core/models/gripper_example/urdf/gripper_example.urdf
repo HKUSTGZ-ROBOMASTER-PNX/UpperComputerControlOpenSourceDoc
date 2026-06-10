@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="gripper_example">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00148119059769659 0.0015888581483222 -0.051180685403053"
+        rpy="0 0 0" />
+      <mass
+        value="0.0867204963436218" />
+      <inertia
+        ixx="2.6206704094526E-05"
+        ixy="-1.76619445983869E-06"
+        ixz="-7.43316466497523E-10"
+        iyy="9.83860701386549E-06"
+        iyz="-1.46200100477602E-09"
+        izz="2.43326700796266E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.847058823529412 0.847058823529412 0.847058823529412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="left_link">
+    <inertial>
+      <origin
+        xyz="-0.0280540820760486 0.0365498266655489 -0.0280000000000001"
+        rpy="0 0 0" />
+      <mass
+        value="0.0345046611432151" />
+      <inertia
+        ixx="1.69144825966984E-05"
+        ixy="6.20371017526446E-06"
+        ixz="4.12928561786471E-21"
+        iyy="8.16603702361144E-06"
+        iyz="8.470329472543E-22"
+        izz="1.75300424228265E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/left_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.847058823529412 0.847058823529412 0.847058823529412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/left_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_controller/left"
+    type="revolute">
+    <origin
+      xyz="0.0280000000000015 0.015499999999964 -0.0769999999999592"
+      rpy="-1.5707963267949 -0.0893022475585696 -1.57079632679481" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.15"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_link">
+    <inertial>
+      <origin
+        xyz="0.0200834908761692 0.0414677554810972 -0.0280000000000016"
+        rpy="0 0 0" />
+      <mass
+        value="0.0345046611432151" />
+      <inertia
+        ixx="1.90139045727452E-05"
+        ixy="-3.96380731276919E-06"
+        ixz="-8.04681299891585E-21"
+        iyy="6.06661504756463E-06"
+        iyz="8.470329472543E-22"
+        izz="1.75300424228265E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/right_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.847058823529412 0.847058823529412 0.847058823529412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/right_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="gripper_controller/right"
+    type="revolute">
+    <origin
+      xyz="0.0280000000000046 -0.0155000000000328 -0.0769999999999135"
+      rpy="-1.57079632679489 -0.0893022475585415 -1.57079632679482" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.15"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="motor_link">
+    <inertial>
+      <origin
+        xyz="-4.31696451814456E-05 -1.60722220738929E-05 -0.0142555578323246"
+        rpy="0 0 0" />
+      <mass
+        value="0.00485545910264498" />
+      <inertia
+        ixx="4.35793165951481E-07"
+        ixy="3.39967328330917E-12"
+        ixz="1.10678670393069E-09"
+        iyy="4.3583391362479E-07"
+        iyz="-1.18293727294508E-09"
+        izz="1.85562301815045E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/motor_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.796078431372549 0.823529411764706 0.937254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://gripper_example/meshes/motor_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="motor"
+    type="revolute">
+    <origin
+      xyz="-0.000499999999998828 0 -0.0885000000000023"
+      rpy="3.14159265358976 0 2.88152145818901" />
+    <parent
+      link="base_link" />
+    <child
+      link="motor_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.15"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

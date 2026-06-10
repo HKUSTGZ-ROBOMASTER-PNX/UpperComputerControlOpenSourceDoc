@@ -3,7 +3,7 @@
 当前整机控制主要通过以下 launch 启动：
 
 ```text
-RMController-20260609-opensource/core/test/rm26_version3_engineering_model_moveit/launch/control.launch.py
+src/RM/RMController/core/test/rm26_version3_engineering_model_moveit/launch/control.launch.py
 ```
 
 本章按启动顺序和数据流解释它做了什么。

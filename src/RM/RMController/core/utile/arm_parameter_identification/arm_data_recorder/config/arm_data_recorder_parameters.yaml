@@ -1,0 +1,75 @@
+arm_data_recorder:
+
+  joint_state_topic:
+    {
+      type: string,
+      default_value: "/joint_states",
+      read_only: true,
+      description: "JointState topic to subscribe.",
+    }
+
+  joint_names:
+    {
+      type: string_array,
+      read_only: true,
+      description: "Ordered joint names to record. Empty is invalid.",
+    }
+
+  output_csv_path:
+    {
+      type: string,
+      default_value: "/tmp/arm_data_record.csv",
+      read_only: true,
+      description: "CSV output file path.",
+    }
+
+  record_rate:
+    {
+      type: double,
+      default_value: 50.0,
+      read_only: true,
+      description: "Sampling rate in Hz.",
+      validation: {
+        gt<>: 0.0,
+      },
+    }
+
+  record_position:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Record JointState position values.",
+    }
+
+  record_velocity:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Record JointState velocity values.",
+    }
+
+  record_effort:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Record JointState effort values.",
+    }
+
+  allow_missing_interfaces:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Write empty CSV fields when enabled interfaces are absent or too short. If false, drop those samples.",
+    }
+
+  flush_each_sample:
+    {
+      type: bool,
+      default_value: false,
+      read_only: true,
+      description: "Flush the CSV file after every written sample.",
+    }

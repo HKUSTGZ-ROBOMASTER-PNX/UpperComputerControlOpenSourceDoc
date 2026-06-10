@@ -1,0 +1,82 @@
+# This config file is used by ros2_control
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    left_arm_control_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+
+
+    right_arm_control_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+
+
+    left_gripper_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+
+
+    right_gripper_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+left_arm_control_group_controller:
+  ros__parameters:
+    joints:
+      - left_j0_joint
+      - left_j1_joint
+      - left_j2_joint
+      - left_j3_joint
+      - left_end_differential_controller/left_j4_joint
+      - left_end_differential_controller/left_j5_joint
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+right_arm_control_group_controller:
+  ros__parameters:
+    joints:
+      - right_j0_joint
+      - right_j1_joint
+      - right_j2_joint
+      - right_j3_joint
+      - right_end_differential_controller/right_j4_joint
+      - right_end_differential_controller/right_j5_joint
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+left_gripper_group_controller:
+  ros__parameters:
+    joints:
+      - left_gripper_joint
+      - left_gripper_controller/left_gripper_left_joint
+      - left_gripper_controller/left_gripper_right_joint
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+right_gripper_group_controller:
+  ros__parameters:
+    joints:
+      - right_gripper_joint
+      - right_gripper_controller/right_gripper_left_joint
+      - right_gripper_controller/right_gripper_right_joint
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true

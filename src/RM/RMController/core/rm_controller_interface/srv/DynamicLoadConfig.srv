@@ -1,0 +1,17 @@
+# 负载质量
+float32 load_mass
+# 负载相对于指定joint的frame的位置
+geometry_msgs/Point load_position
+# inertia 矩阵的六个独立分量
+float64 load_inertia_xx
+float64 load_inertia_xy
+float64 load_inertia_xz
+float64 load_inertia_yy
+float64 load_inertia_yz
+float64 load_inertia_zz
+# 指定负载附加到机械臂的哪个joint上
+string attach_joint_name
+
+---
+
+bool success

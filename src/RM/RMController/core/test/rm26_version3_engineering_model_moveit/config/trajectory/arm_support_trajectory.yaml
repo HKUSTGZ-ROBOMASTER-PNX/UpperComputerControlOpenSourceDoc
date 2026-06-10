@@ -1,0 +1,33 @@
+format_version: 1
+joint_names:
+  - 'j0'
+  - 'j1'
+  - 'j2'
+  - 'j3'
+  - 'j4'
+  - 'end_differential_controller/j5'
+  - 'end_differential_controller/j6'
+source_topic: '/joint_states'
+recorded_at: '2026-03-13T07:11:18.763Z'
+points:
+  - time_from_start: 0
+    positions: [0, 0, 0, 0, 0, 0, 0]
+    velocities: [0, 0, 0, 0, 0, 0, 0]
+  - time_from_start: 0.3
+    positions: [0, 0.5236, 0.16, 0, 0, 0.3141, 0]
+    velocities: [0, 0.5, 0.5, 0, 0, 0.5, 0]
+  - time_from_start: 0.6
+    positions: [0, 1.0472, 0.32, 0, 0, 0.6283, 0]
+    velocities: [0, 0.5, 0.5, 0, 0, 0.5, 0]
+  - time_from_start: 0.9
+    positions: [0, 1.5707, 0.48, 0, 0, 0.9424, 0]
+    velocities: [0, 0.5, 0.5, 0, 0, 0.5, 0]
+  - time_from_start: 1.2
+    positions: [0, 2.3943, 0.64, 0, 0, 1.2566, 0]
+    velocities: [0, 0.5, 0.5, 0, 0, 0.5, 0]
+  - time_from_start: 1.5
+    positions: [0, 2.9179, 0.8, 0, 0, 1.6707, 0]
+    velocities: [0, 0, 0, 0, 0, 0, 0]
+  - time_from_start: 20.0
+    positions: [0, 2.9179, 0.8, 0, 0, 1.6707, 0]
+    velocities: [0, 0, 0, 0, 0, 0, 0]

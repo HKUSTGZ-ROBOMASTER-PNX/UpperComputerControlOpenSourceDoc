@@ -1,0 +1,7 @@
+<library path="rm_differential_effort_controller">
+  <class name="RM_hardware_interface/RMDifferentialEffortController"
+         type="RM_hardware_interface::RMDifferentialEffortController" base_class_type="controller_interface::ChainableControllerInterface">
+  <description>
+    The differential effort controller transforms position and speed commands into effort commands for the robot's joints.</description>
+  </class>
+</library>

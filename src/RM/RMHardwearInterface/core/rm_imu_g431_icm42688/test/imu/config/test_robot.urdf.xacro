@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="imu_test_robot">
+
+    <xacro:include filename="test_robot.urdf" />
+    <xacro:include filename="test_robot.ros2_control.xacro" />
+
+</robot>

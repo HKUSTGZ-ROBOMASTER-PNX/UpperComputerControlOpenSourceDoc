@@ -1,0 +1,45 @@
+# This config file is used by ros2_control
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    arm_control_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+
+    gripper_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+arm_control_group_controller:
+  ros__parameters:
+    joints:
+      - j0
+      - j1
+      - j2
+      - j3
+      - j4
+      - end_differential_controller/j5
+      - end_differential_controller/j6
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true
+
+gripper_group_controller:
+  ros__parameters:
+    joints:
+      - end_joint
+      - gripper_controller/end_left_joint
+      - gripper_controller/end_right_joint
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    allow_nonzero_velocity_at_trajectory_end: true

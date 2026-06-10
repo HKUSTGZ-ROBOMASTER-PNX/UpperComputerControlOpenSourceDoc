@@ -1,0 +1,8 @@
+---
+bool success
+string message
+---
+uint8 current_step_index
+uint8 total_steps
+string current_step_name
+string state

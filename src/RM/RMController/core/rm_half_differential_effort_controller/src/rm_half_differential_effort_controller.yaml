@@ -1,0 +1,220 @@
+rm_half_differential_effort_controller:
+    chainable:
+        type: bool
+        default_value: false
+        description: "Whether the controller can be chained with other controllers"
+
+    debug_mode:
+        type: bool
+        default_value: false
+        description: "Enable debug mode to publish debug topics"
+
+    command_topic:
+        type: string
+        default_value: ""
+        description: "Command topic name, if empty, use ${controller_name}/command"
+
+    time_out:
+        type: double
+        default_value: 0.5
+        description: "Command timeout in seconds"
+
+    max_roll_motor_effort_command:
+        type: double
+        default_value: 0.0
+        description: "Maximum roll motor effort command limit (<=0 means disabled)"
+
+    max_pitch_motor_effort_command:
+        type: double
+        default_value: 0.0
+        description: "Maximum pitch motor effort command limit (<=0 means disabled)"
+
+    roll_motor:
+        type: string
+        default_value: "roll_motor"
+        description: "Roll motor name"
+
+    pitch_motor:
+        type: string
+        default_value: "pitch_motor"
+        description: "Pitch motor name"
+
+    roll_motor_state_position:
+        type: string
+        default_value: ""
+        description: "Roll motor state position interface name. If empty, auto-filled as '{roll_motor}/position'"
+
+    roll_motor_state_velocity:
+        type: string
+        default_value: ""
+        description: "Roll motor state velocity interface name. If empty, auto-filled as '{roll_motor}/velocity'"
+
+    roll_motor_state_velocity_low_pass_coefficient:
+        type: double
+        default_value: 1.0
+        description: "Low-pass filter coefficient for roll motor state velocity in (0, 1]. 1.0 disables filtering"
+
+    roll_motor_state_effort:
+        type: string
+        default_value: ""
+        description: "Roll motor state effort interface name. If empty, auto-filled as '{roll_motor}/effort'"
+
+    roll_motor_command_effort:
+        type: string
+        default_value: ""
+        description: "Roll motor command effort interface name. If empty, auto-filled as '{roll_motor}/effort'"
+
+    pitch_motor_state_position:
+        type: string
+        default_value: ""
+        description: "Pitch motor state position interface name. If empty, auto-filled as '{pitch_motor}/position'"
+
+    pitch_motor_state_velocity:
+        type: string
+        default_value: ""
+        description: "Pitch motor state velocity interface name. If empty, auto-filled as '{pitch_motor}/velocity'"
+
+    pitch_motor_state_velocity_low_pass_coefficient:
+        type: double
+        default_value: 1.0
+        description: "Low-pass filter coefficient for pitch motor state velocity in (0, 1]. 1.0 disables filtering"
+
+    pitch_motor_state_effort:
+        type: string
+        default_value: ""
+        description: "Pitch motor state effort interface name. If empty, auto-filled as '{pitch_motor}/effort'"
+
+    pitch_motor_command_effort:
+        type: string
+        default_value: ""
+        description: "Pitch motor command effort interface name. If empty, auto-filled as '{pitch_motor}/effort'"
+
+    k_roll:
+        type: double
+        default_value: 1.0
+        description: "Roll axis reduction ratio (output/input)"
+
+    k_pitch:
+        type: double
+        default_value: 1.0
+        description: "Pitch axis reduction ratio (output/input)"
+
+    k_pitch_roll_radius:
+        type: double
+        default_value: 1.0
+        description: "Pitch to roll radius ratio when pitch rotates but roll doesn't"
+
+    roll_joint:
+        type: string
+        default_value: "roll_joint"
+        description: "Roll joint name"
+
+    pitch_joint:
+        type: string
+        default_value: "pitch_joint"
+        description: "Pitch joint name"
+
+    roll_joint_inverse:
+        type: bool
+        default_value: false
+        description: "Inverse roll joint direction"
+
+    pitch_joint_inverse:
+        type: bool
+        default_value: false
+        description: "Inverse pitch joint direction"
+
+    roll_joint_torque_transfer_coefficient:
+        type: double
+        default_value: 1.0
+        description: "Roll joint torque transfer coefficient"
+
+    pitch_joint_torque_transfer_coefficient:
+        type: double
+        default_value: 1.0
+        description: "Pitch joint torque transfer coefficient"
+
+    zero_effort_roll_motor:
+        type: double
+        default_value: 1.0
+        description: "Effort applied to roll motor during zeroing"
+
+    zero_effort_pitch_motor:
+        type: double
+        default_value: 1.0
+        description: "Effort applied to pitch motor during zeroing"
+
+    zero_enable_check_enabled:
+        type: bool
+        default_value: true
+        description: "Enable motor enable check before zeroing"
+
+    zero_roll_motor_enable_effort_threshold:
+        type: double
+        default_value: 0.01
+        description: "Roll motor effort threshold to detect if motor is enabled (<=0 means skip check)"
+
+    zero_pitch_motor_enable_effort_threshold:
+        type: double
+        default_value: 0.01
+        description: "Pitch motor effort threshold to detect if motor is enabled (<=0 means skip check)"
+
+    maximum_rotational_range:
+        type: double
+        default_value: 6.283185307179586476925286766559
+        description: "Maximum rotational range for circle counter (rad)"
+
+    zero_topic:
+        type: string
+        default_value: ""
+        description: "Zero trigger topic (std_msgs/msg/Bool)"
+
+    force_zero_topic:
+        type: string
+        default_value: ""
+        description: "Force zero trigger topic (std_msgs/msg/Bool)"
+
+    zero_roll_position:
+        type: double
+        default_value: 0.0
+        description: "Roll joint position after zeroing (rad)"
+
+    zero_pitch_position:
+        type: double
+        default_value: 0.0
+        description: "Pitch joint position after zeroing (rad)"
+
+    zero_timeout:
+        type: double
+        default_value: 5.0
+        description: "Zeroing timeout (seconds)"
+
+    zero_position_tolerance:
+        type: double
+        default_value: 0.001
+        description: "Position tolerance for zeroing stability (rad)"
+
+    zero_effort_threshold:
+        type: double
+        default_value: 0.5
+        description: "Effort threshold for zeroing stability"
+
+    zero_stable_count:
+        type: int
+        default_value: 50
+        description: "Number of stable readings required for zeroing success"
+
+    auto_zero_on_start:
+        type: bool
+        default_value: false
+        description: "Automatically start zeroing on controller activation"
+
+    no_need_zero_motor:
+        type: bool
+        default_value: false
+        description: "if true, the controller will consider the motors are already zeroed, and the zeroing process will be skipped, the auto_zero_on_start will also be disabled"
+
+    is_zero_topic:
+        type: string
+        default_value: "~/is_zero"
+        description: "Topic to publish zero state (-1=fail, 0=in_progress, 1=success)"

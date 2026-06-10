@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can0</param>
+            <param name="read_all_frames">true</param>
+            <param name="debug">true</param>
+        </hardware>
+
+        <sensor name="imu">
+            <param name="type">RM_hardware_interface/RM_IMU_G431ICM42688</param>
+            <param name="debug">false</param>
+            <param name="base_link">base_link</param>
+            <param name="child_link">imu_link</param>
+            <param name="pair_timeout_ms">4.0</param>
+        </sensor>
+    </ros2_control>
+
+</robot>

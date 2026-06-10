@@ -1,0 +1,229 @@
+rm_lead_screw_gripper_controller:
+
+  # 基本配置
+
+  motor_name: {
+    type: string,
+    description: "要控制的电机名称"
+  }
+
+  motor_effort_command_name: {
+    type: string,
+    default_value: "",
+    description: "电机力矩命令接口名称，如果为空，将会使用 ${motor_name}/effort"
+  }
+
+  motor_position_state_name: {
+    type: string,
+    default_value: "",
+    description: "电机位置状态接口名称，如果为空，将会使用 ${motor_name}/position"
+  }
+
+  motor_velocity_state_name: {
+    type: string,
+    default_value: "",
+    description: "电机速度状态接口名称，如果为空，将会使用 ${motor_name}/velocity"
+  }
+
+  motor_effort_state_name: {
+    type: string,
+    default_value: "",
+    description: "电机力矩状态接口名称，如果为空，将会使用 ${motor_name}/effort"
+  }
+
+  time_out: {
+    type: double,
+    default_value: 0.1,
+    description: "等待命令的超时时间，单位秒",
+    validation: {
+      gt_eq<>: 0.0
+    }
+  }
+
+  # chainable control config
+  left_gripper_joint_name: {
+    type: string,
+    description: "左夹爪关节名称，仅在启用链式控制时使用，指定后将会导出该关节的位置状态接口供其他控制器使用，最后的名字会是 {controller_name}/{left_gripper_joint_name}/(position or velocity)"
+  }
+
+  right_gripper_joint_name: {
+    type: string,
+    description: "右夹爪关节名称，仅在启用链式控制时使用，指定后将会导出该关节的位置状态接口供其他控制器使用，最后的名字会是 {controller_name}/{right_gripper_joint_name}/(position or velocity)"
+  }
+
+  inverse_left_rotate_axis: {
+    type: bool,
+    default_value: false,
+    description: "是否反转左夹爪的旋转轴方向，仅在启用链式控制时使用，启用后将会反转导出的左夹爪位置状态接口的数值符号"
+  }
+
+  inverse_right_rotate_axis: {
+    type: bool,
+    default_value: false,
+    description: "是否反转右夹爪的旋转轴方向，仅在启用链式控制时使用，启用后将会反转导出的右夹爪位置状态接口的数值符号"
+  }
+
+  # Topic 名称配置
+
+  open_command_topic: {
+    type: string,
+    default_value: "",
+    description: "张开命令话题名称，如果为空，将会使用 ${controller_name}/open，话题类型为 std_msgs/Bool"
+  }
+
+  close_command_topic: {
+    type: string,
+    default_value: "",
+    description: "夹紧命令话题名称，如果为空，将会使用 ${controller_name}/close，话题类型为 std_msgs/Bool"
+  }
+
+  effort_command_topic: {
+    type: string,
+    default_value: "",
+    description: "力矩命令话题名称，如果为空，将会使用 ${controller_name}/effort_command，话题类型为 std_msgs/Float64"
+  }
+
+  ratio: {
+    type: double,
+    description: "丝杆传动比，夹爪旋转一单位所需电机旋转的单位数",
+    validation: {
+      gt<>: 0.0
+    }
+  }
+
+  debug_mode: {
+    type: bool,
+    default_value: false,
+    description: "是否启用调试模式，启用后将会pub输出更多的调试信息"
+  }
+
+  # 方向配置
+
+  inverted: {
+    type: bool,
+    default_value: false,
+    description: "是否反转来自电机的读数与命令的方向，默认情况下，正值表示夹爪闭合，负值表示夹爪张开"
+  }
+
+  # 置零配置
+
+  zero_effort: {
+    type: double,
+    default_value: 0.5,
+    description: "置零时的电机力矩参考值，单位 Nm",
+  }
+
+  zero_topic: {
+    type: string,
+    default_value: "",
+    description: "置零命令话题名称，如果为空，将会使用 /${controller_name}/zero， 话题类型为 std_msgs/Empty"
+  }
+
+  force_zero_topic: {
+    type: string,
+    default_value: "",
+    description: "强制置零命令话题名称，如果为空，将会使用 /${controller_name}/force_zero， 话题类型为 std_msgs/Empty"
+  }
+
+  zero_state_topic: {
+    type: string,
+    default_value: "",
+    description: "置零状态话题名称，如果为空，将会使用 /${controller_name}/zero_state， 话题类型为 std_msgs/Int8"
+  }
+
+  gripper_state_topic: {
+    type: string,
+    default_value: "",
+    description: "夹爪状态话题名称，如果为空，将会使用 /${controller_name}/gripper_state， 话题类型为 std_msgs/Int8"
+  }
+
+  zero_timeout: {
+    type: double,
+    default_value: 5.0,
+    description: "置零操作的超时时间，单位秒，如果在该时间内未完成置零操作，置零将失败",
+    validation: {
+      gt_eq<>: 0.0
+    }
+  }
+
+  auto_zero_on_start: {
+    type: bool,
+    default_value: true,
+    description: "是否在控制器启动时自动执行置零操作"
+  }
+
+  zero_position: {
+    type: double,
+    default_value: 0.0,
+    description: "置零后夹爪的位置参考值，单位弧度",
+  }
+
+  zero_effort_min: {
+    type: double,
+    default_value: 0.1,
+    description: "电机使能判定最小力矩反馈，当反馈力矩的绝对值小于此值时，判定电机失能，单位 Nm",
+    validation: {
+      gt_eq<>: 0.0
+    }
+  }
+
+  # 夹爪力矩控制参数
+
+  open_effort: {
+    type: double,
+    default_value: -1.0,
+    description: "张开时的电机力矩，单位 Nm，带符号，正值表示一个方向，负值表示相反方向",
+  }
+
+  close_effort: {
+    type: double,
+    default_value: 1.0,
+    description: "夹紧时的电机力矩，单位 Nm",
+  }
+
+  hold_effort: {
+    type: double,
+    default_value: 0.5,
+    description: "保持夹紧时的电机力矩，单位 Nm，在夹紧完成后使用此力矩保持夹紧状态",
+    validation: {
+      gt_eq<>: 0.0
+    }
+  }
+
+  max_effort: {
+    type: double,
+    default_value: 5.0,
+    description: "最大输出力矩限幅，单位 Nm，控制器输出的力矩将被限制在 [-max_effort, max_effort] 范围内",
+    validation: {
+      gt<>: 0.0
+    }
+  }
+
+  # 夹紧检测参数
+
+  stall_position_tolerance: {
+    type: double,
+    default_value: 0.001,
+    description: "夹紧/张开时的位置容差，单位弧度，用于判断夹爪位置是否稳定",
+    validation: {
+      gt_eq<>: 0.0
+    }
+  }
+
+  stall_detect_frames: {
+    type: int,
+    default_value: 200,
+    description: "夹紧/张开/置零堵转检测所需的连续无位移帧数，当位置变化小于 close_position_tolerance 持续该帧数则判定夹紧完成",
+    validation: {
+      gt_eq<>: 1
+    }
+  }
+
+  zero_position_tolerance: {
+    type: double,
+    default_value: 0.001,
+    description: "置零时的位置容差，单位弧度，用于判断电机位置是否有有效变化",
+    validation: {
+      gt_eq<>: 0.0
+    }
+  }

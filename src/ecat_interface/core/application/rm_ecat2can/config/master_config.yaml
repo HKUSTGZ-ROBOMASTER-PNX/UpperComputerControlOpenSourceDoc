@@ -1,0 +1,10 @@
+rm_ecat2can_master:
+  ros__parameters:
+    thread_priority: 40
+    bus_name: "enp2s0"
+    slave_names: ["Slave1"]
+    communicate_rate: -1
+    debug: false
+    Slave1:
+      can_ports: ["can0", "can1", "can2", "can3"]
+      channels: [0, 1, 2, 3]

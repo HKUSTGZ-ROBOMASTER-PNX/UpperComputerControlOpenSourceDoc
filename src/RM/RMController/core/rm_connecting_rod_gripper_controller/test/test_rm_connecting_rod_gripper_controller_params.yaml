@@ -1,0 +1,18 @@
+test_gripper:
+  ros__parameters:
+    type: RM_hardware_interface/RMConnectingRodGripperController
+    gripper_motor: motor
+    left_connecting_rod_joint: left_joint
+    right_connecting_rod_joint: right_joint
+    open_position: -1.0
+    close_position: 1.0
+    kp: 1.5
+    ki: 0.1
+    kd: 0.05
+    max_output: 2.0
+    max_integral: 1.0
+    static_friction: 0.05
+    hold_effort: 0.2
+    position_threshold: 0.05
+    position_reach_frames: 1
+    debug: false

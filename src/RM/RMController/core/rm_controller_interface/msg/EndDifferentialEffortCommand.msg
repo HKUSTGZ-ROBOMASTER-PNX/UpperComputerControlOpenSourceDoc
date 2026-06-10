@@ -1,0 +1,2 @@
+float32 roll_effort
+float32 pitch_effort

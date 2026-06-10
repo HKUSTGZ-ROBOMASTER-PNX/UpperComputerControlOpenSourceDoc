@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rm26_custom_controller_v2">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import rm26_version2_engineering_model urdf file -->
+    <xacro:include filename="$(find rm26_custom_controller_v2)/urdf/rm26_custom_controller_v2.urdf" />
+    <xacro:include filename="rm26_custom_controller_v2.ros2_control.xacro" />
+
+</robot>

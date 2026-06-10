@@ -1,0 +1,418 @@
+# This config file is used by ros2_control
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    # chassis
+    chasis_power_controller:
+      type: RM_hardware_interface/RMChasisPowerController
+    chasis_pid_controller:
+      type: RM_hardware_interface/RMSpeedEffortController
+    mcknum_controller:
+      type: mecanum_drive_controller/MecanumDriveController
+
+    # left arm
+    left_end_differential_controller:
+      type: RM_hardware_interface/RMHalfDifferentialEffortController
+    left_rm_mit_controller:
+      type: RM_hardware_interface/RMMitController
+    left_arm_control_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+    left_gripper_controller:
+      type: RM_hardware_interface/RMLeadScrewGripperController
+
+    # right arm
+    right_end_differential_controller:
+      type: RM_hardware_interface/RMHalfDifferentialEffortController
+    right_rm_mit_controller:
+      type: RM_hardware_interface/RMMitController
+    right_arm_control_group_controller:
+      type: rm_joint_trajectory_controller/JointTrajectoryController
+    right_gripper_controller:
+      type: RM_hardware_interface/RMLeadScrewGripperController
+
+    # joint state broadcaster
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+# chassis controllers
+
+chasis_power_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMChasisPowerController
+    motor_names: [fl_joint, fr_joint, rl_joint, rr_joint]
+    k1: [0.0188, 0.0178,0.018, 0.018]
+    k2: [2.95, 2.9, 3.13, 3.26]
+    alpha: [0.95, 0.95, 0.95, 0.95]
+    power_limit_max: 120.0
+    debug_mode: false
+
+chasis_pid_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMSpeedEffortController
+    joint: [fl_joint, fr_joint, rl_joint, rr_joint]
+    effort_command_name: [chasis_power_controller/fl_joint/effort,
+                          chasis_power_controller/fr_joint/effort,
+                          chasis_power_controller/rl_joint/effort,
+                          chasis_power_controller/rr_joint/effort]
+    chainable: [true]
+    Kp: [0.75, 0.75, 0.75, 0.75]
+    Kd: [0.0, 0.0, 0.0, 0.0]
+    Ki: [0.017, 0.017, 0.017, 0.017]
+    IntegralLimit: [50.0, 50.0, 50.0, 50.0]
+    velocity_state_cutoff_hz: [20.0, 20.0, 20.0, 20.0]
+    MaxOut: [7.0, 7.0, 7.0, 7.0]
+    DeadBand: [0.1, 0.1, 0.1, 0.1]
+    derivative_only_on_measurement: [true, true, true, true]
+    front_feed: [0.0, 0.0, 0.0, 0.0]
+    static_friction: [0.0, 0.0, 0.0, 0.0]
+    friction_co: [0.0, 0.0, 0.0, 0.0]
+    debug_mode: true
+
+
+mcknum_controller:
+  ros__parameters:
+    type: mecanum_drive_controller/MecanumDriveController
+    reference_timeout: 0.2
+
+    front_left_wheel_command_joint_name: "chasis_pid_controller/fl_joint"
+    front_right_wheel_command_joint_name: "chasis_pid_controller/fr_joint"
+    rear_left_wheel_command_joint_name: "chasis_pid_controller/rl_joint"
+    rear_right_wheel_command_joint_name: "chasis_pid_controller/rr_joint"
+
+    front_left_wheel_state_joint_name: "fl_joint"
+    front_right_wheel_state_joint_name: "fr_joint"
+    rear_left_wheel_state_joint_name: "rl_joint"
+    rear_right_wheel_state_joint_name: "rr_joint"
+
+    kinematics:
+      base_frame_offset: { x: 0.0, y: 0.0, theta: 0.0 }
+      wheels_radius: 0.076
+      sum_of_robot_center_projection_on_X_Y_axis: 0.42
+
+    use_stamped_vel: false
+    in_chained_mode: false
+
+    base_frame_id: "base_link"
+    odom_frame_id: "odom"
+    enable_odom_tf: true
+    pose_covariance_diagonal: [0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
+    twist_covariance_diagonal: [0.9, 0.9, 0.9, 0.9, 0.9, 0.9]
+
+# left arm controllers
+
+left_end_differential_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMHalfDifferentialEffortController
+    roll_motor: left_j5_joint_motor
+    pitch_motor: left_j4_joint_motor
+    chainable: true
+    debug_mode: false
+    roll_motor_state_velocity_low_pass_coefficient: 1.0
+    pitch_motor_state_velocity_low_pass_coefficient: 1.0
+
+    k_roll: 2.0
+    k_pitch: 1.0
+    k_pitch_roll_radius: 1.0
+
+    roll_joint: left_j5_joint
+    roll_joint_inverse: false
+    pitch_joint: left_j4_joint
+    pitch_joint_inverse: true
+
+    roll_joint_torque_transfer_coefficient: 1.0
+    pitch_joint_torque_transfer_coefficient: 1.0
+
+    zero_effort_roll_motor: -0.2
+    zero_effort_pitch_motor: -0.8
+
+    zero_enable_check_enabled: true
+    zero_roll_motor_enable_effort_threshold: 0.01
+    zero_pitch_motor_enable_effort_threshold: 0.01
+
+    maximum_rotational_range: 12.566370614359172953850573533118
+    zero_timeout: 5.0
+    zero_position_tolerance: 0.001
+    zero_effort_threshold: 0.5
+    zero_stable_count: 500
+    no_need_zero_motor: true
+
+    zero_roll_position: 0.0
+    zero_pitch_position: 1.5707963267948966192313216916
+
+    time_out: 0.5
+    max_roll_motor_effort_command: 0.0
+    max_pitch_motor_effort_command: 0.0
+
+left_rm_mit_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMMitController
+    kp: [55.0 , 150.0, 60.0, 12.0, 4.0, 1.5]
+    kd: [1.7, 4.0, 3.0, 1.5, 0.20, 0.2]
+    max_output: [10.0, 30.0, 28.0, 10.0, 4.0, 4.0]
+    max_effort_ff: [15.0, 40.0, 35.0, 12.0, 5.0, 5.0]
+    DeadBand: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+    coulomb_friction: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    safe_restore_mode:
+      enable: true
+      kp: [2.0, 4.0, 3.0, 2.0, 1.5, 1.5]
+      kd: [0.5, 1.0, 0.8, 0.4, 0.40, 0.3]
+      trigger_threshold: [0.3, 0.3, 0.5, 0.5, 2.0, 2.0]
+    motor_enable_threshold: [0.05, 0.05, 0.05, 0.000001, 0.00001, 0.00001]
+    motor_disable_confirm_frames: 10
+    mit_motor_support: [true, true, true, true, false, false]
+    gravity_tf:
+      enable: false
+      ground_frame: "map"
+      robot_frame: "base_link"
+      update_period: 0.02
+    time_out: 1.0
+    dob_config:
+      enabled: true
+      g_bw: [5.0, 5.0, 10.0, 20.0, 20.0, 20.0]
+      dob_output_limit: [5.0, 20.0, 20.0, 20.0, 6.0, 0.0]
+    # init_control_model: "GRAVITY"
+
+    debug_mode: true
+    chainable: true
+
+    control_joint_line: ["left_j0_joint", "left_end_differential_controller/left_j5_joint"]
+    control_joints: ["left_j0_joint","left_j1_joint", "left_j2_joint",  "left_j3_joint", 
+      "left_end_differential_controller/left_j4_joint", "left_end_differential_controller/left_j5_joint"]
+
+left_arm_control_group_controller:
+  ros__parameters:
+    type: rm_joint_trajectory_controller/JointTrajectoryController
+    joints:
+      - left_j0_joint
+      - left_j1_joint
+      - left_j2_joint
+      - left_j3_joint
+      - left_end_differential_controller/left_j4_joint
+      - left_end_differential_controller/left_j5_joint
+    cmd_timeout: 0.1
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    command_prefix:
+      - "left_rm_mit_controller"
+      - "left_rm_mit_controller"
+      - "left_rm_mit_controller"
+      - "left_rm_mit_controller"
+      - "left_rm_mit_controller"
+      - "left_rm_mit_controller"
+    allow_nonzero_velocity_at_trajectory_end: true
+    constraints:
+      left_j0_joint:  
+        goal: 0.15
+      left_j1_joint:
+        goal: 0.15
+      left_j2_joint:
+        goal: 0.15
+      left_j3_joint:
+        goal: 0.15
+      left_end_differential_controller/left_j4_joint:
+        goal: 0.15
+      left_end_differential_controller/left_j5_joint:
+        goal: 0.15
+
+
+# right arm controllers
+
+right_end_differential_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMHalfDifferentialEffortController
+    roll_motor: right_j5_joint_motor
+    pitch_motor: right_j4_joint_motor
+    chainable: true
+    debug_mode: false
+    roll_motor_state_velocity_low_pass_coefficient: 1.0
+    pitch_motor_state_velocity_low_pass_coefficient: 1.0
+
+    k_roll: 2.0
+    k_pitch: 1.0
+    k_pitch_roll_radius: 1.0
+
+    roll_joint: right_j5_joint
+    roll_joint_inverse: false
+    pitch_joint: right_j4_joint
+    pitch_joint_inverse: false
+
+    roll_joint_torque_transfer_coefficient: 1.0
+    pitch_joint_torque_transfer_coefficient: 1.0
+
+    zero_effort_roll_motor: -0.2
+    zero_effort_pitch_motor: 0.8
+
+    zero_enable_check_enabled: true
+    zero_roll_motor_enable_effort_threshold: 0.01
+    zero_pitch_motor_enable_effort_threshold: 0.01
+
+    maximum_rotational_range: 12.566370614359172953850573533118
+    zero_timeout: 5.0
+    zero_position_tolerance: 0.001
+    zero_effort_threshold: 0.5
+    zero_stable_count: 500
+    no_need_zero_motor: true
+
+    zero_roll_position: -0.0
+    zero_pitch_position: 1.5707963267948966192313216916
+
+    time_out: 0.5
+    max_roll_motor_effort_command: 0.0
+    max_pitch_motor_effort_command: 0.0
+
+right_rm_mit_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMMitController
+    kp: [55.0 , 150.0, 60.0, 12.0, 4.0, 1.5]
+    kd: [1.7, 4.0, 3.0, 1.5, 0.20, 0.2]
+    max_output: [10.0, 30.0, 28.0, 10.0, 5.0, 2.0]
+    max_effort_ff: [15.0, 40.0, 35.0, 12.0, 5.0, 5.0]
+    DeadBand: [0.01, 0.01, 0.01, 0.01, 0.01, 0.01]
+    coulomb_friction: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    mit_motor_support: [true, true, true, true, false, false]
+    enable_velocity_compensation: [true, true, true, true, true, false]
+    gravity_tf:
+      enable: false
+      ground_frame: "map"
+      robot_frame: "base_link"
+      update_period: 0.02
+    time_out: 1.0
+    safe_restore_mode:
+      enable: true
+      kp: [2.0, 4.0, 3.0, 2.0, 1.5, 0.5]
+      kd: [0.5, 1.0, 0.8, 0.4, 0.10, 0.10]
+      trigger_threshold: [0.3, 0.3, 0.5, 0.5, 2.2, 2.2]
+    motor_enable_threshold: [0.05, 0.05, 0.05, 0.000001, 0.00001, 0.00001]
+    motor_disable_confirm_frames: 10
+    # init_control_model: "GRAVITY"
+    dob_config:
+      enabled: true
+      g_bw: [5.0, 5.0, 10.0, 20.0, 5.0, 20.0]
+      dob_output_limit: [5.0, 20.0, 20.0, 20.0, 6.0, 0.0]
+
+    debug_mode: false
+    chainable: true
+
+    control_joint_line: ["right_j0_joint", "right_end_differential_controller/right_j5_joint"]
+    control_joints: ["right_j0_joint","right_j1_joint", "right_j2_joint",  "right_j3_joint", 
+      "right_end_differential_controller/right_j4_joint", "right_end_differential_controller/right_j5_joint"]
+
+right_arm_control_group_controller:
+  ros__parameters:
+    type: rm_joint_trajectory_controller/JointTrajectoryController
+    joints:
+      - right_j0_joint
+      - right_j1_joint
+      - right_j2_joint
+      - right_j3_joint
+      - right_end_differential_controller/right_j4_joint
+      - right_end_differential_controller/right_j5_joint
+    cmd_timeout: 0.1
+    command_interfaces:
+      - position
+      - velocity
+    state_interfaces:
+      - position
+      - velocity
+    command_prefix:
+      - "right_rm_mit_controller"
+      - "right_rm_mit_controller"
+      - "right_rm_mit_controller"
+      - "right_rm_mit_controller"
+      - "right_rm_mit_controller"
+      - "right_rm_mit_controller"
+    allow_nonzero_velocity_at_trajectory_end: true
+    constraints:
+      right_j0_joint:
+        goal: 0.15
+      right_j1_joint:
+        goal: 0.15
+      right_j2_joint:
+        goal: 0.15
+      right_j3_joint:
+        goal: 0.15
+      right_end_differential_controller/right_j4_joint:
+        goal: 0.15
+      right_end_differential_controller/right_j5_joint:
+        goal: 0.15
+
+
+left_gripper_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMLeadScrewGripperController
+    motor_name: left_gripper_joint
+    ratio: 15.0
+    debug_mode: false
+    
+    # Topic 配置
+    # open_command_topic: "~/open"
+    # close_command_topic: "~/close"
+    # effort_command_topic: "~/effort_command"
+    
+    # 力矩控制参数
+    open_effort: -0.6      # 张开力矩（带符号）
+    close_effort: 0.6      # 夹紧力矩
+    hold_effort: 0.5       # 保持夹紧力矩
+    max_effort: 3.0        # 最大力矩限幅
+    
+    # 置零参数
+    zero_position: 0.0     # 置零后的位置参考值
+    zero_effort: -0.6       # 置零力矩
+    zero_timeout: 5.0      # 置零超时
+    zero_effort_min: 0.1   # 电机失能判定最小力矩
+    zero_stall_detect_frames: 200  # 置零堵转检测帧数
+    zero_position_tolerance: 0.001 # 置零位置容差
+    auto_zero_on_start: true
+    
+    # 夹紧检测参数
+    stall_position_tolerance: 0.001  # 夹紧/张开位置容差
+    stall_detect_frames: 200         # 夹紧/张开堵转检测帧数
+
+    left_gripper_joint_name: left_gripper_left_joint
+    right_gripper_joint_name: left_gripper_right_joint
+    
+    # 超时配置
+    time_out: 0.1
+
+right_gripper_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMLeadScrewGripperController
+    motor_name: right_gripper_joint
+    ratio: 15.0
+    debug_mode: false
+    
+    # Topic 配置
+    # open_command_topic: "~/open"
+    # close_command_topic: "~/close"
+    # effort_command_topic: "~/effort_command"
+    
+    # 力矩控制参数
+    open_effort: -0.6      # 张开力矩（带符号）
+    close_effort: 0.6      # 夹紧力矩
+    hold_effort: 0.05       # 保持夹紧力矩
+    max_effort: 3.0        # 最大力矩限幅
+    
+    # 置零参数
+    zero_position: 0.0     # 置零后的位置参考值
+    zero_effort: -0.6       # 置零力矩
+    zero_timeout: 5.0      # 置零超时
+    zero_effort_min: 0.1   # 电机失能判定最小力矩
+    zero_stall_detect_frames: 200  # 置零堵转检测帧数
+    zero_position_tolerance: 0.001 # 置零位置容差
+    auto_zero_on_start: true
+    
+    # 夹紧检测参数
+    stall_position_tolerance: 0.001  # 夹紧/张开位置容差
+    stall_detect_frames: 200         # 夹紧/张开堵转检测帧数
+
+    left_gripper_joint_name: right_gripper_left_joint
+    right_gripper_joint_name: right_gripper_right_joint
+    
+    # 超时配置
+    time_out: 0.1

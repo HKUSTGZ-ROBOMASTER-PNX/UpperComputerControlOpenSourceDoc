@@ -1,0 +1,12 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100
+    use_sim_time: false
+
+    param_fit_controller_external:
+      type: RM_hardware_interface/ParamFitController
+      params_file: config/param_fit_external.yaml
+
+test_system:
+  ros__parameters:
+    mock_sensor_commands: false

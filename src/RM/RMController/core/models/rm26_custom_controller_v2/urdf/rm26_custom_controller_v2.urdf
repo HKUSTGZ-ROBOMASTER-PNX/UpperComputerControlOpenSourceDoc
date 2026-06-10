@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="rm26_custom_controller_v2">
+  <link
+    name="control_base_link">
+    <inertial>
+      <origin
+        xyz="0.00110359129204016 -4.25916265516801E-05 0.00127821194403338"
+        rpy="0 0 0" />
+      <mass
+        value="0.600257820131958" />
+      <inertia
+        ixx="0.00112325176510817"
+        ixy="-1.87602743118715E-06"
+        ixz="1.16213826797598E-06"
+        iyy="0.00226288836137334"
+        iyz="4.14945819829747E-07"
+        izz="0.00335482941325866" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.250980392156863 0.250980392156863 0.250980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="control_j0_link">
+    <inertial>
+      <origin
+        xyz="0.0110176170703582 -0.000119324423392658 0.016886738476463"
+        rpy="0 0 0" />
+      <mass
+        value="0.052583572360904" />
+      <inertia
+        ixx="8.65203501606563E-06"
+        ixy="-2.25270587070262E-08"
+        ixz="2.94791580481785E-09"
+        iyy="1.05185576996694E-05"
+        iyz="7.02890242582356E-07"
+        izz="6.94556522952307E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j0_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j0_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="control_j0"
+    type="revolute">
+    <origin
+      xyz="0 -5E-05 0.071"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="control_base_link" />
+    <child
+      link="control_j0_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.15"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="control_j1_link">
+    <inertial>
+      <origin
+        xyz="-0.0465877886891903 -0.0810864715632473 -0.0205430469040795"
+        rpy="0 0 0" />
+      <mass
+        value="0.0739735035891584" />
+      <inertia
+        ixx="0.000145127183463637"
+        ixy="-8.27537166264231E-05"
+        ixz="-3.42995478465887E-07"
+        iyy="5.84939293126692E-05"
+        iyz="-5.86830271322262E-07"
+        izz="0.000202118733348228" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="control_j1"
+    type="revolute">
+    <origin
+      xyz="-0.0224 0 0.025614"
+      rpy="-1.5708 0 1.5708" />
+    <parent
+      link="control_j0_link" />
+    <child
+      link="control_j1_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.5"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="control_j2_link">
+    <inertial>
+      <origin
+        xyz="0.0404452269449281 -0.00351613265286241 0.00282432350278564"
+        rpy="0 0 0" />
+      <mass
+        value="0.0588684027564437" />
+      <inertia
+        ixx="1.32065737633589E-05"
+        ixy="2.31644915799178E-07"
+        ixz="-1.80965870283074E-11"
+        iyy="2.65312894525962E-05"
+        iyz="-3.44203454439253E-09"
+        izz="3.56199558361213E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="control_j2"
+    type="revolute">
+    <origin
+      xyz="-0.093283 -0.15168 0.0076"
+      rpy="0 0 0" />
+    <parent
+      link="control_j1_link" />
+    <child
+      link="control_j2_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.5"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="control_j3_link">
+    <inertial>
+      <origin
+        xyz="0.00111322151902951 -0.00200080438870387 0.0133054480476722"
+        rpy="0 0 0" />
+      <mass
+        value="0.0407194912234308" />
+      <inertia
+        ixx="7.84989952377163E-06"
+        ixy="-4.89348273483477E-10"
+        ixz="2.57784253710356E-08"
+        iyy="8.8034696733519E-06"
+        iyz="1.00395103275612E-08"
+        izz="3.97833070710552E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="control_j3"
+    type="revolute">
+    <origin
+      xyz="0.098224 5E-05 0.0185"
+      rpy="3.14 -1.5708 0" />
+    <parent
+      link="control_j2_link" />
+    <child
+      link="control_j3_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.15"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="control_j4_link">
+    <inertial>
+      <origin
+        xyz="0.0244657040218774 0.00651778586386531 0.0197302583110628"
+        rpy="0 0 0" />
+      <mass
+        value="0.0318217093594504" />
+      <inertia
+        ixx="7.61692371084909E-06"
+        ixy="4.7968183850357E-09"
+        ixz="9.42202781965561E-08"
+        iyy="3.53753443564497E-06"
+        iyz="-3.80779628773865E-09"
+        izz="7.33330612353046E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j4_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j4_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="control_j4"
+    type="revolute">
+    <origin
+      xyz="0.0405 -5E-05 0.0367"
+      rpy="0 -1.5708 3.14" />
+    <parent
+      link="control_j3_link" />
+    <child
+      link="control_j4_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.15"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="control_j5_link">
+    <inertial>
+      <origin
+        xyz="0.000254356025705005 -0.0530708589217224 0.00289434038800231"
+        rpy="0 0 0" />
+      <mass
+        value="0.0527404299712894" />
+      <inertia
+        ixx="2.36294293472182E-05"
+        ixy="-5.14216771756649E-08"
+        ixz="-5.64863340059758E-13"
+        iyy="6.90734333808608E-06"
+        iyz="1.33738967462817E-12"
+        izz="2.38653521561764E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j5_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_custom_controller_v2/meshes/control_j5_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="control_j5"
+    type="revolute">
+    <origin
+      xyz="0.06435 -5E-05 0.035"
+      rpy="0 -1.5708 3.14" />
+    <parent
+      link="control_j4_link" />
+    <child
+      link="control_j5_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.15"
+      upper="3.15"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

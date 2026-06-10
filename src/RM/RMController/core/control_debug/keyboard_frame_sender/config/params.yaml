@@ -1,0 +1,16 @@
+keyboard_frame_sender:
+  ros__parameters:
+    base_frame: "base_link"
+    target_frame: "target_frame"
+    final_frame: "final_frame"
+    translation_step: 0.01  # meters per key press
+    rotation_step: 0.05     # radians per key press
+    publish_rate: 50.0      # Hz
+    pose_topic: "/servo_node/pose_target_cmds"
+    # Initial pose
+    init_x: 0.30
+    init_y: 0.0
+    init_z: 0.30
+    init_roll: 1.57
+    init_pitch: 0.0
+    init_yaw: 1.57

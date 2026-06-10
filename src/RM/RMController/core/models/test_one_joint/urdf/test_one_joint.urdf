@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="test_one_joint">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.00412054814529064 0.0145471003405429 0.0206266498449664"
+        rpy="0 0 0" />
+      <mass
+        value="0.0359011065253041" />
+      <inertia
+        ixx="8.19095980610863E-06"
+        ixy="-1.83857192968037E-08"
+        ixz="-2.06162453281798E-06"
+        iyy="9.85963522572319E-06"
+        iyz="-9.06629370554275E-07"
+        izz="9.1766531250129E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_one_joint/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_one_joint/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Empty_Link">
+    <inertial>
+      <origin
+        xyz="-0.0890193445331736 0.0777708642927622 -0.006293268536557"
+        rpy="0 0 0" />
+      <mass
+        value="0.0814266060367016" />
+      <inertia
+        ixx="0.000152888525995305"
+        ixy="0.000162478492760475"
+        ixz="-2.24400616599786E-07"
+        iyy="0.00020782327036696"
+        iyz="1.90367432094175E-07"
+        izz="0.000357970844155434" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_one_joint/meshes/Empty_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 0.35" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_one_joint/meshes/Empty_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j1"
+    type="revolute">
+    <origin
+      xyz="0.0003633 0 0.030238"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Empty_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="3.14"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

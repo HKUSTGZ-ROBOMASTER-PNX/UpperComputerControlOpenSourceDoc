@@ -1,0 +1,10 @@
+<library path="rm_zero_speed_position_controller">
+  <class name="RM_hardware_interface/RMZeroSpeedPositionController"
+         type="RM_hardware_interface::RMZeroSpeedPositionController"
+         base_class_type="controller_interface::ChainableControllerInterface">
+  <description>
+    The zero-speed position controller provides position and speed control using a
+    custom PID implementation with zero-reset capability for the robot's joints.
+  </description>
+  </class>
+</library>

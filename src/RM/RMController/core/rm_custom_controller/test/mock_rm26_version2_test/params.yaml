@@ -1,0 +1,26 @@
+rm_custom_controller:
+  ros__parameters:
+    trajectory_publish_rate: 50.0
+    master_arm_state_topic: "custom_controller/joint_states"
+    slave_arm_state_topic: "/joint_states"
+    slave_arm_trajectory_topic: "/right_arm_control_group_controller/joint_trajectory"
+    slave_arm_description_param: ""
+    master_joint_names: 
+      - "control_j0"
+      - "control_j1"
+      - "control_j2"
+      - "control_j3"
+      - "control_j4"
+      - "control_j5"
+    slave_joint_names: 
+      - right_j0
+      - right_j1
+      - right_j2
+      - right_j3
+      - right_end_differential_controller/right_j4
+      - right_end_differential_controller/right_j5
+    # joint_limits_path: ""
+    publish_command_change_service: "~/publish_command"
+    auto_publish_command: true
+    master_state_timeout: 0.5
+    slave_state_timeout: 0.5

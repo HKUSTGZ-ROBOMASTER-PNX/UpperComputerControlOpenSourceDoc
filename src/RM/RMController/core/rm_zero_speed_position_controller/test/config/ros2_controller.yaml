@@ -1,0 +1,65 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+
+    test_zero_speed_position_controller:
+      type: RM_hardware_interface/RMZeroSpeedPositionController
+
+test_zero_speed_position_controller:
+  ros__parameters:
+    joint: joint_1
+    motor_name: joint_1
+    effort_command_name: effort
+    speed_state_name: velocity
+    position_state_name: position
+    effort_state_name: effort
+    motor_enable_effort_threshold: 0.1
+    reference_timeout: 0.1
+    chainable: false
+    control_mode: position_speed
+    command_topic: speed_position_command
+
+    # Position PID (conservative defaults)
+    pos_Kp: 10.0
+    pos_Ki: 2.0
+    pos_Kd: 0.0
+    pos_MaxOut: 15.0
+    pos_Integral_Limit: 2.0
+    pos_integral_segment_threshold: 1.0
+    pos_integral_segment_gain: 0.5
+
+    # Speed PID (conservative defaults)
+    vel_Kp: 7.0
+    vel_Ki: 0.5
+    vel_Kd: 0.0
+    vel_MaxOut: 8.0
+    vel_Integral_Limit: 1.0
+
+    # Friction
+    friction_coulomb: 0.0
+    friction_viscous: 0.0
+    friction_velocity_deadband: 0.001
+
+    # Feedforward
+    feedforward_torque: 0.0
+
+    # Position limits
+    pos_max: 6.283185307179586
+    pos_min: 0.0
+
+    # Zero params (disabled for testing)
+    auto_zero_on_start: false
+    zero_position: 0.0
+    zero_timeout: 5.0
+    zero_position_tolerance: 0.001
+    zero_effort_threshold: 0.5
+    zero_effort: 1.0
+    zero_stable_count: 50
+
+    # Topics
+    zero_topic: /test_zero_speed_position_controller/zero
+    force_zero_topic: /test_zero_speed_position_controller/force_zero
+    is_zero_topic: /test_zero_speed_position_controller/is_zero
+
+    # Debug
+    debug_mode: true

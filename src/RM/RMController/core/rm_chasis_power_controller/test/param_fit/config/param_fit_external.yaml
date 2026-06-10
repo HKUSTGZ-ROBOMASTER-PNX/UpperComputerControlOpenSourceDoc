@@ -1,0 +1,28 @@
+param_fit_controller_external:
+  ros__parameters:
+    motor_name: "motor_joint"
+    
+    # 初始参数值
+    initial_k1: 1.0e-5
+    initial_k2: 0.1
+    initial_alpha: 1.0e-3
+    
+    # 正弦波配置（不使用，因为input_mode=1）
+    sine_amplitude: 5.0
+    sine_frequency: 1.0
+    sine_offset: 0.0
+    
+    # RLS配置
+    rls_lambda: 0.99
+    rls_initial_p: 100.0
+    
+    # 发布配置
+    publish_period_ms: 50
+    
+    # 输入模式：0=正弦波，1=外部Topic
+    input_mode: 1
+    
+    # 外部输入Topic
+    torque_command_topic: "/test_torque_command"
+    
+    debug: true

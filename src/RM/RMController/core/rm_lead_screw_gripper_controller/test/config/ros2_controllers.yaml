@@ -1,0 +1,51 @@
+# This config file is used by ros2_control
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    gripper_controller:
+      type: RM_hardware_interface/RMLeadScrewGripperController
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+joint_state_broadcaster:
+  ros__parameters:
+    type: joint_state_broadcaster/JointStateBroadcaster
+
+gripper_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMLeadScrewGripperController
+    motor_name: motor
+    ratio: 15.0
+    debug_mode: true
+    
+    # Topic 配置
+    # open_command_topic: "~/open"
+    # close_command_topic: "~/close"
+    # effort_command_topic: "~/effort_command"
+    
+    # 力矩控制参数
+    open_effort: -0.7      # 张开力矩（带符号）
+    close_effort: 0.65      # 夹紧力矩
+    hold_effort: 0.05       # 保持夹紧力矩
+    max_effort: 3.0        # 最大力矩限幅
+    
+    # 置零参数
+    zero_position: -1.876     # 置零后的位置参考值
+    zero_effort: -0.7       # 置零力矩
+    zero_timeout: 5.0      # 置零超时
+    zero_effort_min: 0.1   # 电机失能判定最小力矩
+    zero_stall_detect_frames: 300  # 置零堵转检测帧数
+    zero_position_tolerance: 0.001 # 置零位置容差
+    auto_zero_on_start: true
+    
+    # 夹紧检测参数
+    stall_position_tolerance: 0.001  # 夹紧/张开位置容差
+    stall_detect_frames: 200         # 夹紧/张开堵转检测帧数
+
+    left_gripper_joint_name: left
+    right_gripper_joint_name: right
+    
+    # 超时配置
+    time_out: 0.1

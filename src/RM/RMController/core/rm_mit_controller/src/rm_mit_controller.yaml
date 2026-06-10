@@ -1,0 +1,238 @@
+rm_mit_controller:
+  chainable: {
+    type: bool,
+    default_value: false,
+    description: "是否启用级联控制器功能"
+  }
+
+  robot_description_topic: {
+    type: string,
+    default_value: "/robot_description",
+    description: "机器人描述话题名称"
+  }
+
+  time_out: {
+    type: double,
+    default_value: 0.1,
+    description: "等待命令的超时时间，单位秒，只在非链式控制模式下有效",
+    validation: {
+      gt_eq<>: 0.0
+    }
+  }
+
+  command_topic: {
+    type: string,
+    default_value: "",
+    description: "命令话题名称，如果为空，将会使用 /${controller_name}/command， commdand 话题类型为 rm_controller_interface/JointsTargetCommand"
+  }
+
+  cartesian_force_topic: {
+    type: string,
+    default_value: "~/cartesian_force_command",
+    description: "阻抗模式下笛卡尔力请求话题名称，话题类型为 rm_controller_interface/JointCartesianForceCommand。请求中的力会在回调中一次性变换并折算到 target_joint 的 child BODY frame 原点局部坐标后锁存到超时"
+  }
+
+  control_joint_line: {
+    type: string_array,
+    description: "要控制的机械臂的 [最下方关节,末端关节]名称"
+  }
+
+  control_joints: {
+    type: string_array,
+    default_value: [],
+    description: "要控制的机械臂的关节名称列表，如果为空，将会根据 control_joint_line 自动获取",
+  }
+
+  DeadBand : {
+    type: double_array,
+    default_value: [],
+    description: "死区，在到达死区后，速度的参考值将无论如何都被设为0，如果为空，将会被设置为 0.01，如果有值，则必须和被控制的关节数量相同",
+  }
+
+  kp : {
+    type: double_array,
+    default_value: [],
+    description: "位置比例增益，如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同",
+  }
+
+  kd : {
+    type: double_array,
+    default_value: [],
+    description: "速度比例增益，如果为空，将会被设置为 0.，如果有值，则必须和被控制的关节数量相同",
+  }
+
+  max_output : {
+    type: double_array,
+    default_value: [],
+    description: "最大输出限幅，如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同，此项对于mit支持电机无效",
+  }
+
+  max_effort_ff: {
+    type: double_array,
+    default_value: [],
+    description: "前馈力/力矩限幅，如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同，此项对于所有电机有效",
+  }
+
+  coulomb_friction: {
+    type: double_array,
+    default_value: [],
+    description: "库伦摩擦补偿，如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同",
+  }
+
+  coulomb_friction_tanh_smooth_alpha: {
+    type: double_array,
+    default_value: [1.0],
+    description: "库伦摩擦补偿的tanh平滑系数，值越大，平滑效果越弱，趋近于硬切换，如果为空，将会被设置为 1.0，如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置",
+  }
+
+  viscous_friction: {
+    type: double_array,
+    default_value: [],
+    description: "粘性摩擦补偿，如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同",
+  }
+
+  enable_velocity_compensation: {
+    type: bool_array,
+    default_value: [false],
+    description: "是否启用速度补偿，如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置",
+  }
+
+  gravity_tf:
+    enable: {
+      type: bool,
+      default_value: false,
+      description: "是否启用基于TF的重力方向修正。启用后，控制器会用 ground_frame 到 robot_frame 的姿态将地面坐标系中的重力方向投影到机械臂平面坐标系中",
+    }
+
+    ground_frame: {
+      type: string,
+      default_value: "",
+      description: "地面参考TF坐标系名称。在该坐标系中，重力方向固定取 -Z 轴",
+    }
+
+    robot_frame: {
+      type: string,
+      default_value: "",
+      description: "机械臂平面TF坐标系名称。重力修正后的向量会表达在该坐标系中，并直接写入 Pinocchio 模型重力",
+    }
+
+    update_period: {
+      type: double,
+      default_value: 0.02,
+      description: "后台刷新TF并缓存重力方向的周期，单位秒。该查询不在实时控制热路径中执行",
+      validation: {
+        gt<>: 0.0
+      }
+    }
+
+  param_topic: {
+    type: string,
+    default_value: "",
+    description: "参数话题名称，如果为空，将会使用 /${controller_name}/param/${joint_name}/**，如果有将会是 /${param_topic}/${joint_name}/**。用于动态调参，调整 kp/kd/dead_band/max_output，以及显式 safe restore、摩擦补偿和 DOB 参数"
+  }
+
+  init_control_model: {
+    type: string,
+    default_value: "IMPEDANCE",
+    description: "初始化控制模式，在 chainable 下也有效。GRAVITY 为纯模型补偿输出，IMPEDANCE 为带 ref_p/ref_v 跟踪的阻抗控制",
+    validation: {
+      one_of<>: [["GRAVITY", "IMPEDANCE"]]
+    }
+  }
+
+  control_model_change_service: {
+    type: string,
+    default_value: "",
+    description: "控制模式切换服务名称，如果为空，将会使用 /${controller_name}/change_control_model，service 类型为 rm_controller_interface/MITControllerModelChange，仅接受 GRAVITY 和 IMPEDANCE",
+  }
+
+  mit_motor_support: {
+    type: bool_array,
+    default_value: [false],
+    description: "是否为mit支持电机，如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置。
+      mit 支持电机意味着电机会暴露出5个接口，分别为 position_des, velocity_des, torque_ff, kp, kd，使用mit模式的关节只会生效 kp,kd以及摩擦力部分",
+  }
+
+  debug_mode: {
+    type: bool,
+    default_value: false,
+    description: "是否启用调试模式，启用后会publish更多的调试信息",
+  }
+
+  motor_enable_threshold: {
+    type: double_array,
+    default_value: [],
+    description: "电机失能判定阈值。控制器使用 abs(ref_effort - state_effort) > threshold 持续若干帧判断该关节失能；如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置。阈值小于等于 0 表示该关节不参与失能判定",
+  }
+
+  motor_disable_confirm_frames: {
+    type: int,
+    default_value: 10,
+    description: "电机失能判定所需的连续超阈值帧数。当 abs(ref_effort - state_effort) 持续超过 motor_enable_threshold 达到该帧数时，判定该关节失能",
+    validation: {
+      gt_eq<>: 1
+    }
+  }
+
+  safe_restore_mode:
+    enable: {
+      type: bool,
+      default_value: false,
+      description: "是否启用安全恢复模式。启用后，控制器会在检测到电机失能历史且 ref/state 位置差超过阈值时自动进入安全恢复模式。可通过 /${controller_name}/set_safe_restore_mode 服务动态切换，data=true 表示启用，false 表示禁用",
+    }
+
+    trigger_threshold: {
+      type: double_array,
+      default_value: [0.5],
+      description: "安全模式施密特触发器上阈值。当位置参考值和当前值的差值超过该阈值时，控制器将进入安全恢复模式。进入后，需位置误差回落到 restore_threshold 以下才会退出，形成迟滞窗口以抑制模式抖动。如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置，如果为0，则表示不设置",
+    }
+
+    restore_threshold: {
+      type: double_array,
+      default_value: [],
+      description: "安全模式施密特触发器下阈值。控制器已在安全恢复模式时，仅当所有关节位置误差均低于该阈值方可退出。如果为空，则退化为单阈值模式，即进入和退出均使用 trigger_threshold。单独设置时建议小于 trigger_threshold 以形成迟滞区（施密特特性）。如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置，如果为0，则表示不设置",
+    }
+
+    kp_ratio: {
+      type: double,
+      default_value: -1,
+      description: "安全模式下 kp 相较于主控制器 kp 的比率。如果其在 [0,1] 范围内则表示启用，小于 0 表示不启用，大于 1 直接报错。只在 on_config 时生效，用于快捷生成 kp；初始化完成后，运行期不再跟随主控制器 kp。启用后，safe restore 的 kp 会初始化为主控制器 kp * kp_ratio",
+    }
+
+    kd_ratio: {
+      type: double,
+      default_value: -1,
+      description: "安全模式下 kd 相较于主控制器 kd 的比率。如果其在 [0,1] 范围内则表示启用，小于 0 表示不启用，大于 1 直接报错。只在 on_config 时生效，用于快捷生成 kd；初始化完成后，运行期不再跟随主控制器 kd。启用后，safe restore 的 kd 会初始化为主控制器 kd * kd_ratio",
+    }
+
+    kp: {
+      type: double_array,
+      default_value: [],
+      description: "安全恢复模式下的位置比例增益，如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置",
+    }
+
+    kd: {
+      type: double_array,
+      default_value: [],
+      description: "安全恢复模式下的速度比例增益，如果为空，将会被设置为 0.0，如果有值，则必须和被控制的关节数量相同，或者只有一个值，表示所有关节都使用同样的设置",
+    }
+
+  dob_config:
+
+    enabled: {
+      type: bool,
+      default_value: false,
+      description: "是否启用DOB",
+    }
+
+    g_bw: {
+      type: double_array,
+      default_value: [50.0],
+      description: "低通滤波器带宽，如果为空，将会被设置为 50.0，如果有值，如果为单值，则表示所有关节都使用同样的设置，否则必须和被控制的关节数量相同",
+    }
+
+    dob_output_limit: {
+      type: double_array,
+      default_value: [],
+      description: "DOB输出限幅，如果为空，将会被设置为 0.0，如果有值，如果为单值，则表示所有关节都使用同样的设置，否则必须和被控制的关节数量相同",
+    }

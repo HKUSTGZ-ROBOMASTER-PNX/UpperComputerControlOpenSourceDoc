@@ -1,0 +1,10 @@
+<library path="rm_rack_pinions_onefixed_controller">
+    <class
+        name="RM_hardware_interface/RMRackPinionsOnefixedController"
+        type="RM_hardware_interface::RMRackPinionsOnefixedController"
+        base_class_type="controller_interface::ChainableControllerInterface">
+        <description>
+            Chainable controller for a one-fixed rack-pinion lifting mechanism.
+        </description>
+    </class>
+</library>

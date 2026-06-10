@@ -1,0 +1,8 @@
+<library path="rm_super_cap_interface"> <!-- library 标签指向你的共享库名称 -->
+  <class
+    name="RM_hardware_interface/RMSuperCap" 
+    base_class_type="RM_hardware_interface::CANDeviceInterface"
+    type="RM_hardware_interface::RMSuperCap">
+      <description>robotmaster 用于和超级电容设备CAN通信</description>
+  </class>
+</library>

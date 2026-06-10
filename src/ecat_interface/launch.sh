@@ -1,0 +1,1 @@
+sudo bash -c "source /opt/ros/jazzy/setup.bash; source /home/pnx/code/soem_interface/install/setup.bash; ros2 launch rm_ecat2can launch.py"

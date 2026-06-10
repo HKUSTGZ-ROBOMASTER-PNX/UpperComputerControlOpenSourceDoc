@@ -1,0 +1,36 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+    param_fit_controller_sine:
+      type: RM_hardware_interface/ParamFitController
+
+param_fit_controller_sine:
+  ros__parameters:
+    type: RM_hardware_interface/ParamFitController
+    motor_name: "fl_joint"
+    motor_power_state_name: "power_sensor/input_power"
+    
+    # 初始参数值
+    initial_k1: 1.0e-5
+    initial_k2: 0.1
+    initial_alpha: 1.0e-3
+    
+    # 正弦波配置
+    sine_amplitude: 1.0
+    sine_frequency: 0.5
+    sine_offset: 0.0
+    
+    # RLS配置
+    rls_lambda: 1.0
+    rls_initial_p: 100.0
+    
+    # 发布配置
+    publish_period_ms: 50
+    
+    # 输入模式：0=正弦波，1=外部Topic
+    input_mode: 0
+    
+    # 外部输入Topic（不使用，因为input_mode=0）
+    torque_command_topic: "~/torque_command"
+    
+    debug: true

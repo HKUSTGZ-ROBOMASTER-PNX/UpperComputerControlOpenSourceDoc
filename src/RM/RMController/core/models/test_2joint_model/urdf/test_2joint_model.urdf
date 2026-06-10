@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="test_2joint_model">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.100815009806331 -0.00209710497707714 0.00636858893603785"
+        rpy="0 0 0" />
+      <mass
+        value="0.246133279761542" />
+      <inertia
+        ixx="0.000654374665428808"
+        ixy="1.65708550332976E-09"
+        ixz="3.1998453801564E-07"
+        iyy="0.000673764422848301"
+        iyz="6.59048829566491E-06"
+        izz="0.00120502147919654" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_2joint_model/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.498039215686275 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_2joint_model/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="j1_Link">
+    <inertial>
+      <origin
+        xyz="0.127259373991431 0.00923910322143403 -0.00833082331250214"
+        rpy="0 0 0" />
+      <mass
+        value="0.0710863002340683" />
+      <inertia
+        ixx="8.09155185760195E-06"
+        ixy="-2.09202991308639E-05"
+        ixz="4.42929604557821E-06"
+        iyy="0.000261251171763782"
+        iyz="3.466029102381E-07"
+        izz="0.000264382193298587" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_2joint_model/meshes/j1_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.498039215686275 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_2joint_model/meshes/j1_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j1"
+    type="revolute">
+    <origin
+      xyz="0.1 0.0265 0.03"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="j1_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1415926535897"
+      upper="3.1415926535897"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="j2_Link">
+    <inertial>
+      <origin
+        xyz="-0.105668543606068 0.0391685698988028 -0.00895605379978973"
+        rpy="0 0 0" />
+      <mass
+        value="0.0875457645022568" />
+      <inertia
+        ixx="4.14699032035493E-05"
+        ixy="8.69475660710845E-05"
+        ixz="-2.40308136778185E-06"
+        iyy="0.000257625487757508"
+        iyz="8.35359944897271E-07"
+        izz="0.000292868616680414" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_2joint_model/meshes/j2_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.498039215686275 0.498039215686275 0.498039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://test_2joint_model/meshes/j2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="j2"
+    type="revolute">
+    <origin
+      xyz="0.19191 0.015 -0.048"
+      rpy="-3.1416 0 0" />
+    <parent
+      link="j1_Link" />
+    <child
+      link="j2_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.1415926535897"
+      upper="3.1415926535897"
+      effort="0"
+      velocity="0" />
+  </joint>
+</robot>

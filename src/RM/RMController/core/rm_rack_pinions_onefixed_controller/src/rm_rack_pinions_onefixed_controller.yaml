@@ -1,0 +1,267 @@
+rm_rack_pinions_onefixed_controller:
+  chainable:
+    type: bool
+    default_value: false
+    description: "Whether the controller consumes the exported '<controller>/<pinion>/effort' reference interface instead of the non-chainable rise/down command topics."
+
+  debug_mode:
+    type: bool
+    default_value: false
+    description: "Whether to publish the controller's debug topics under '~/debug/*'."
+
+  motor:
+    type: string
+    default_value: "motor"
+    description: "Motor joint name used to infer the default raw hardware interfaces '{motor}/position', '{motor}/velocity', and '{motor}/effort'."
+
+  pinion_name:
+    type: string
+    default_value: "pinion"
+    description: "Exported sliding-pinion name used for '<controller>/<pinion>/{position,velocity,effort}' state interfaces. If the controller is configured with chainable=false, the same name is also used as the runtime tuning topic prefix '<controller>/<pinion>/*'."
+
+  motor_state_position:
+    type: string
+    default_value: ""
+    description: "Raw motor-side position state interface. If empty, defaults to '{motor}/position'. This value is treated as the motor angular position used by the unwrap counter."
+
+  motor_state_velocity:
+    type: string
+    default_value: ""
+    description: "Raw motor-side velocity state interface. If empty, defaults to '{motor}/velocity'."
+
+  motor_state_effort:
+    type: string
+    default_value: ""
+    description: "Raw motor-side effort state interface. If empty, defaults to '{motor}/effort'. This measured motor-side effort is used for zeroing checks and motor-disable detection."
+
+  motor_command_effort:
+    type: string
+    default_value: ""
+    description: "Raw motor-side effort command interface. If empty, defaults to '{motor}/effort'. The controller writes the final saturated motor effort command to this interface."
+
+  pinion_radius:
+    type: double
+    default_value: 0.01
+    description: "Effective pinion radius in meters. The controller uses it in the conversions s_pinion = 2 * r * theta, v_pinion = 2 * r * dtheta_dt, e_pinion = e_motor / (2 * r), and e_motor_command = e_pinion_command * 2 * r."
+    validation:
+      gt<>: 0.0
+
+  maximum_rotational_range:
+    type: double
+    default_value: 6.283185307179586476925286766559
+    description: "Motor-side angular wrap period used by the unwrap counter, in the same units as the raw motor position interface (typically radians)."
+    validation:
+      gt<>: 0.0
+
+  max_pinion_travel:
+    type: double
+    default_value: 0.2
+    description: "Maximum allowed sliding-pinion travel in meters. When travel safety is enabled, the valid pinion position interval is [zero_pinion_position, zero_pinion_position + max_pinion_travel]."
+    validation:
+      gt<>: 0.0
+
+  zero_pinion_position:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion position in meters assigned after a successful zeroing procedure. This value is also the lower travel-safety boundary."
+
+  auto_zero_on_start:
+    type: bool
+    default_value: false
+    description: "Whether to start the zeroing procedure automatically when the controller is configured."
+
+  zeroing_motor_effort:
+    type: double
+    default_value: -0.2
+    description: "Raw motor-side effort command used during zeroing, applied with its configured sign and written directly to the motor command interface after motor-side saturation."
+
+  zero_timeout:
+    type: double
+    default_value: 5.0
+    description: "Zeroing timeout in seconds. If the zeroing procedure remains in ZEROING longer than this value, the controller reports ZERO_FAILED and outputs zero."
+    validation:
+      gt<>: 0.0
+
+  zero_position_tolerance:
+    type: double
+    default_value: 0.001
+    description: "Zeroing stability threshold on the raw motor-side position delta per control cycle, in the same units as the motor position interface. A sample is position-stable when abs(current_motor_position - previous_motor_position) is below this threshold after wrap handling."
+    validation:
+      gt_eq<>: 0.0
+
+  zero_effort_threshold:
+    type: double
+    default_value: 0.5
+    description: "Positive motor-side effort-difference threshold used in two places: zeroing treats a sample as effort-stable when abs(motor_state_effort - finalized_zeroing_motor_command) < zero_effort_threshold, and motion stages with disable detection treat the motor as disabled when abs(pre_motor_command_effort - motor_state_effort) > zero_effort_threshold for disable_detect_frames consecutive cycles."
+    validation:
+      gt<>: 0.0
+
+  zero_stable_count:
+    type: int
+    default_value: 50
+    description: "Number of consecutive control cycles that must satisfy the zeroing position and effort stability predicates before zeroing succeeds."
+    validation:
+      gt<>: 0
+
+  zero_topic:
+    type: string
+    default_value: "~/zero"
+    description: "std_msgs/msg/Bool trigger topic for zeroing. A received 'true' starts the normal zeroing procedure."
+
+  force_zero_topic:
+    type: string
+    default_value: "~/force_zero"
+    description: "std_msgs/msg/Bool trigger topic for force-zero. A received 'true' resets the unwrap counter immediately and sets the current pinion position to zero_pinion_position."
+
+  rise_topic:
+    type: string
+    default_value: "~/rise"
+    description: "std_msgs/msg/Bool command topic created only when the controller is configured with chainable=false. It is edge-triggered on false -> true, and a received rising edge starts a RISING_PID motion session."
+
+  down_topic:
+    type: string
+    default_value: "~/down"
+    description: "std_msgs/msg/Bool command topic created only when the controller is configured with chainable=false. It is edge-triggered on false -> true, and a received rising edge starts a DOWN_PID motion session."
+
+  is_zero_topic:
+    type: string
+    default_value: "~/is_zero"
+    description: "std_msgs/msg/Int8 status topic publishing RackZeroState values: -1 ZERO_FAILED, 0 ZEROING, 1 ZEROED, 2 UNZEROED."
+
+  state_topic:
+    type: string
+    default_value: "~/state"
+    description: "std_msgs/msg/Int8 status topic publishing MotionMode values: 0 STOPPED, 1 HOLDING, 2 RISING, 3 DOWNING, 4 DIRECT_EFFORT, 5 ZEROING, 6 ERROR."
+
+  rise_to_holding_frames:
+    type: int
+    default_value: 50
+    description: "Number of consecutive control cycles to stay in RISING_PID before switching automatically to HOLDING."
+    validation:
+      gt<>: 0
+
+  rise_target_pinion_velocity:
+    type: double
+    default_value: -0.05
+    description: "Sliding-pinion target velocity in m/s used by RISING_PID. The configured sign is used directly as the PID target."
+
+  down_target_pinion_velocity:
+    type: double
+    default_value: 0.05
+    description: "Sliding-pinion target velocity in m/s used by DOWN_PID and DOWN_SUPPORT_PID. The configured sign is used directly as the PID target."
+
+  rise_timeout:
+    type: double
+    default_value: 0.0
+    description: "RISING_PID timeout in seconds. If <= 0 the timeout is disabled. If > 0 and the controller stays in RISING_PID longer than this value, it immediately switches to HOLDING."
+
+  down_timeout:
+    type: double
+    default_value: 0.0
+    description: "DOWN motion timeout in seconds. If <= 0 the timeout is disabled. If > 0, timing starts when entering DOWN_PID and continues through DOWN_SUPPORT_PID without resetting; timeout forces an immediate switch to HOLDING. DOWN_SUPPORT_HOLD does not use down_timeout."
+
+  disable_detect_frames:
+    type: int
+    default_value: 3
+    description: "Number of consecutive control cycles required to confirm motor disable during RISING_PID, DOWN_PID, DOWN_SUPPORT_PID, and DOWN_SUPPORT_HOLD. Disable is detected when abs(pre_motor_command_effort - motor_state_effort) stays above zero_effort_threshold for this many cycles."
+    validation:
+      gt<>: 0
+
+  friction_co:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion-domain viscous friction feedforward coefficient. During PID motion stages, the viscous friction term is friction_co * pinion_state_velocity and contributes to the total pinion command before pinion saturation."
+
+  static_friction:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion-domain static friction feedforward magnitude. During PID motion stages, the static friction term is static_friction * sign(target_pinion_velocity); it is zero when abs(target_pinion_velocity) <= 1e-6."
+
+  gravity_pinion_effort_ff:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion-domain gravity feedforward effort added to every non-chainable zeroed-motion/holding output selected by the normal non-chainable state machine, including HOLDING. It is not added during active zeroing."
+
+  support_pinion_effort_ff:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion-domain support feedforward effort added only after the first down blockage, i.e. in DOWN_SUPPORT_PID and DOWN_SUPPORT_HOLD."
+
+  block_velocity_tolerance:
+    type: double
+    default_value: 0.001
+    description: "Sliding-pinion low-speed blockage threshold in m/s. A DOWN_PID or DOWN_SUPPORT_PID or RASING_PID sample is considered low-speed when abs(pinion_state_velocity) < block_velocity_tolerance."
+    validation:
+      gt_eq<>: 0.0
+
+  down_block_detect_frames:
+    type: int
+    default_value: 50
+    description: "Number of consecutive low-speed control cycles required to detect a down blockage. The counter is evaluated only after the motor-disable check passes."
+    validation:
+      gt<>: 0
+
+  speed_pid_kp:
+    type: double
+    default_value: 50.0
+    description: "Sliding-pinion-domain velocity PID proportional gain. The PID error is target_pinion_velocity - pinion_state_velocity."
+
+  speed_pid_ki:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion-domain velocity PID integral gain applied to the internal integral_state."
+
+  speed_pid_kd:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion-domain velocity PID derivative gain. It is applied either to d(error)/dt or -d(measured)/dt depending on speed_pid_derivative_on_measurement."
+
+  speed_pid_dead_band:
+    type: double
+    default_value: 0.0
+    description: "Velocity PID dead-band threshold in m/s. When abs(error) is below this value, the PID error is forced to zero before the P/I/D terms are computed."
+    validation:
+      gt_eq<>: 0.0
+
+  speed_pid_integral_limit:
+    type: double
+    default_value: 0.0
+    description: "Absolute clamp applied to the PID's internal integral_state. If <= 0, the integral_state clamp is disabled."
+    validation:
+      gt_eq<>: 0.0
+
+  speed_pid_max_output:
+    type: double
+    default_value: 0.0
+    description: "Absolute clamp applied only to the PID correction term before feedforward terms are added. If <= 0, PID output saturation is disabled."
+    validation:
+      gt_eq<>: 0.0
+
+  speed_pid_derivative_on_measurement:
+    type: bool
+    default_value: false
+    description: "Initial derivative mode for the velocity PID. false uses kd * d(error)/dt; true uses -kd * d(measured)/dt. The runtime tuning topic '<controller>/<pinion>/derivative_on_measurement' is std_msgs/msg/Float32 and treats nonzero as true."
+
+  holding_pinion_effort:
+    type: double
+    default_value: 0.0
+    description: "Sliding-pinion-domain holding effort added in HOLDING together with gravity_pinion_effort_ff."
+
+  max_abs_pinion_effort:
+    type: double
+    default_value: 0.0
+    description: "Absolute clamp applied to the sliding-pinion-domain command before travel-limit rewriting. If <= 0, pinion-side saturation is disabled."
+    validation:
+      gt_eq<>: 0.0
+
+  max_abs_motor_effort:
+    type: double
+    default_value: 0.0
+    description: "Absolute clamp applied to the raw motor-side command after pinion->motor conversion and after any travel-limit rewrite. If <= 0, motor-side saturation is disabled."
+    validation:
+      gt_eq<>: 0.0
+
+  disable_travel_safety:
+    type: bool
+    default_value: false
+    description: "Whether to disable travel safety. When false, the command pipeline is pinion clamp -> travel limit rewrite within [zero_pinion_position, zero_pinion_position + max_pinion_travel] -> pinion-to-motor conversion -> motor clamp."

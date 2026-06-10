@@ -1,0 +1,21 @@
+# Default initial positions for rm26_version3_engineering_model's ros2_control fake system
+
+initial_positions:
+  fl_joint: 0.0
+  fr_joint: 0.0
+  rl_joint: 0.0
+  rr_joint: 0.0
+  left_support_motor: 0.0
+  right_support_motor: 0.0
+  left_support_joint: 0.0
+  right_support_joint: 0.0
+  j0: 0.0
+  j1: 0.0
+  j2: 0.0
+  j3: 0.0
+  j4: 0.0
+  end_differential_controller/j5: 0.0
+  end_differential_controller/j6: 0.0
+  end_joint: 0.0
+  gripper_controller/end_left_joint: 0.0
+  gripper_controller/end_right_joint: 0.0

@@ -1,0 +1,26 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    C610_1_velocity_effort_controller:
+      type: RM_hardware_interface/RMSpeedEffortController
+
+C610_1_velocity_effort_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMSpeedEffortController
+    joint: [C610_1]
+    chainable: [false]
+    command_topic: speed
+    reference_timeout: 0.3
+    Kp: [0.05]
+    Ki: [0.0]
+    Kd: [0.0]
+    MaxOut: [1.0]
+    DeadBand: [0.01]
+    IntegralLimit: [4.0]
+    CoefA: [0.0]
+    CoefB: [0.0]
+    front_feed: [0.0]
+    static_friction: [0.0]
+    friction_co: [0.0]
+    debug_mode: true

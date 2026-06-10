@@ -1,0 +1,425 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="left_j4_joint_motor_link"/>
+    <joint name="left_j4_joint_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="left_j4_joint_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+    <link name="left_j5_joint_motor_link"/>
+    <joint name="left_j5_joint_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="left_j5_joint_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+    <link name="right_j4_joint_motor_link"/>
+    <joint name="right_j4_joint_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="right_j4_joint_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+    <link name="right_j5_joint_motor_link"/>
+    <joint name="right_j5_joint_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="right_j5_joint_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+
+    <ros2_control name="chasis_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can0</param>
+            <param name="enable_topic">/enable_chasis</param>
+            <param name="send_peer_times">1</param>
+            <param name="debug">false</param>
+        </hardware>
+
+        <joint name="fl_joint">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C620</param>
+            <param name="reduction_ratio">19.0</param>
+
+        </joint>
+
+        <joint name="fr_joint">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">3</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+            <param name="reduction_ratio">19.0</param>
+
+        </joint>
+
+        <joint name="rl_joint">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">2</param>
+            <param name="motor_type">C620</param>
+            <param name="reduction_ratio">19.0</param>
+        </joint>
+
+        <joint name="rr_joint">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">4</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+            <param name="reduction_ratio">19.0</param>
+        </joint>
+
+        <sensor name="power_sensor">
+
+            <param name="type">RM_hardware_interface/RMSuperCap</param>
+
+            <param name="can_id">0xB4</param>
+            <param name="send_can_id">0xC5</param>
+            <param name="power_limit">45</param>
+            <param name="debug">true</param>
+
+        </sensor>
+
+    </ros2_control>
+
+    <ros2_control name="left_j0j3_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can2</param>
+            <param name="enable_topic">/enable_arm</param>
+            <param name="zero_topic">zero_left</param>
+            <param name="debug">false</param>
+            <!-- <param name="velocity_lpf_cutoff_hz">30.0</param> -->
+            <!-- <param name="send_peer_times">2</param> -->
+        </hardware>
+
+        <joint name="left_j0_joint">
+            <!-- <param name="type">DM4310</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">1</param>
+            <param name="MST_ID">0x01</param>
+            <param name="reverse">true</param>
+            <param name="synchronousbelt_ratio">1.5</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="left_j1_joint">
+            <!-- <param name="type">DM8009</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">2</param>
+            <param name="MST_ID">0x02</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">15</param>
+            <param name="min_velocity">-15</param>
+            <param name="max_torque">30</param>
+            <param name="min_torque">-30</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="left_j2_joint">
+            <!-- <param name="type">DM4340</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">3</param>
+            <param name="MST_ID">0x03</param>
+            <param name="reverse">true</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">15</param>
+            <param name="min_velocity">-15</param>
+            <param name="max_torque">28</param>
+            <param name="min_torque">-28</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="left_j3_joint">
+            <!-- <param name="type">DM4310</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">4</param>
+            <param name="MST_ID">0x04</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+    </ros2_control>
+
+
+    <ros2_control name="right_j0j3_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can1</param>
+            <param name="enable_topic">/enable_arm</param>
+            <param name="zero_topic">zero_right</param>
+            <param name="debug">false</param>
+            <!-- <param name="velocity_lpf_cutoff_hz">30.0</param> -->
+            <!-- <param name="send_peer_times">2</param> -->
+        </hardware>
+
+        <joint name="right_j0_joint">
+            <!-- <param name="type">DM4310</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">1</param>
+            <param name="MST_ID">0x01</param>
+            <param name="reverse">false</param>
+            <param name="synchronousbelt_ratio">1.5</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+            
+        </joint>
+
+        <joint name="right_j1_joint">
+            <!-- <param name="type">DM8009</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">2</param>
+            <param name="MST_ID">0x02</param>
+            <param name="reverse">true</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">15</param>
+            <param name="min_velocity">-15</param>
+            <param name="max_torque">30</param>
+            <param name="min_torque">-30</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+        <joint name="right_j2_joint">
+            <!-- <param name="type">DM4340</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">3</param>
+            <param name="MST_ID">0x03</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">15</param>
+            <param name="min_velocity">-15</param>
+            <param name="max_torque">28</param>
+            <param name="min_torque">-28</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="right_j3_joint">
+            <!-- <param name="type">DM4310</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">4</param>
+            <param name="MST_ID">0x04</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+    </ros2_control>
+
+    <ros2_control name="left_right_j5j6end_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can3</param>
+            <param name="enable_topic">/enable_arm</param>
+            <param name="zero_topic">zero_end</param>
+            <param name="debug">false</param>
+        </hardware>
+
+        <joint name="left_j4_joint_motor">
+
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">4</param>
+            <param name="MST_ID">0x14</param>
+            <param name="reverse">true</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="left_j5_joint_motor">
+
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">3</param>
+            <param name="MST_ID">0x13</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">5</param>
+            <param name="min_torque">-5</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="right_j4_joint_motor">
+
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">2</param>
+            <param name="MST_ID">0x12</param>
+            <param name="reverse">true</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+        <joint name="right_j5_joint_motor">
+    
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">1</param>
+            <param name="MST_ID">0x11</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">5</param>
+            <param name="min_torque">-5</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+        <joint name="right_gripper_joint">
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">5</param>
+            <param name="MST_ID">0x15</param>
+            <param name="reverse">false</param>
+            <param name="send_peer_times">5</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">8</param>
+            <param name="min_velocity">-8</param>
+            <param name="max_torque">5</param>
+            <param name="min_torque">-5</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+        <joint name="left_gripper_joint">
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">7</param>
+            <param name="MST_ID">0x17</param>
+            <param name="reverse">false</param>
+            <param name="send_peer_times">5</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">10</param>
+            <param name="min_velocity">-10</param>
+            <param name="max_torque">5</param>
+            <param name="min_torque">-5</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+    </ros2_control>
+
+
+</robot>

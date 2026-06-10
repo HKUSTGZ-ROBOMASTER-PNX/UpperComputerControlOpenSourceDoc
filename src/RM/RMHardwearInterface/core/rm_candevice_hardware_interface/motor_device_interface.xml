@@ -1,0 +1,14 @@
+<library path="motor_device_interface"> <!-- library 标签指向你的共享库名称 -->
+  <class
+    name="RM_hardware_interface/DJIMotor" 
+    base_class_type="RM_hardware_interface::CANDeviceInterface"
+    type="RM_hardware_interface::DJIMotor">
+      <description>robotmaster 用于DJI电机设备CAN通信</description>
+  </class>
+  <class
+    name="RM_hardware_interface/DMMotor" 
+    base_class_type="RM_hardware_interface::CANDeviceInterface"
+    type="RM_hardware_interface::DMMotor">
+      <description>robotmaster 用于DM电机设备CAN通信</description>
+  </class>
+</library>

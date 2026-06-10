@@ -1,0 +1,74 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_MixtureMotorHardwearInterface</plugin>
+            <param name="can_port">can0</param>
+            <param name="enable_topic">/enable_chasis</param>
+            <param name="zero_topic">zero</param>
+        </hardware>
+
+        <joint name="wheel_fl_joint">
+
+            <param name="type">DJI</param>
+
+            <param name="can_id">4</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">false</param>
+
+        </joint>
+
+        <joint name="wheel_fr_joint">
+
+            <param name="type">DJI</param>
+            <param name="can_id">3</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+
+        </joint>
+
+        <joint name="wheel_rl_joint">
+
+            <param name="type">DJI</param>
+            <param name="can_id">1</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">false</param>
+
+        </joint>
+
+        <joint name="wheel_rr_joint">
+
+            <param name="type">DJI</param>
+            <param name="can_id">2</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+
+        </joint>
+
+    </ros2_control>
+
+
+    <ros2_control name="power_sensor_interface" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can3</param>
+            <param name="enable_topic">enable_topic</param>
+            <param name="zero_topic">zero</param>
+            <param name="debug">true</param>
+        </hardware>
+
+        <sensor name="power_sensor">
+
+            <param name="type">RM_hardware_interface/RMSuperCap</param>
+
+            <param name="can_id">0xB4</param>
+            <param name="send_can_id">0xC5</param>
+            <param name="power_limit">45</param>
+            <param name="debug">true</param>
+
+        </sensor>
+
+
+    </ros2_control>
+</robot>

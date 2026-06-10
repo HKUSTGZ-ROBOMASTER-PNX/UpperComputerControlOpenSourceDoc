@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<library path="rm26_image_pitch_controller">
+  <class
+    name="RM_hardware_interface/RMRemotePitchController"
+    type="RM_hardware_interface::RMRemotePitchController"
+    base_class_type="controller_interface::ControllerInterface">
+    <description>
+      RMRemotePitchController controller for RM robots
+    </description>
+  </class>
+</library>

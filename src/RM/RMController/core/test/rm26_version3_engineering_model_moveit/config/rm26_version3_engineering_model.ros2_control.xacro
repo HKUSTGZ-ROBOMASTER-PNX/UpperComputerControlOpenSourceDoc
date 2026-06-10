@@ -1,0 +1,343 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <link name="j5_joint_motor_link"/>
+    <joint name="j5_joint_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="j5_joint_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+    <link name="j6_joint_motor_link"/>
+    <joint name="j6_joint_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="j6_joint_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+
+    <link name="left_support_motor_link"/>
+    <joint name="left_support_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="left_support_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+    <link name="right_support_motor_link"/>
+    <joint name="right_support_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="right_support_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+
+    <link name="image_pitch_motor_link"/>
+    <joint name="image_pitch_motor" type="revolute">
+        <parent
+        link="base_link" />
+        <child
+        link="image_pitch_motor_link" />
+        <limit
+        lower="-3.14159265358979"
+        upper="3.14159265358979"
+        effort="0"
+        velocity="0" />
+    </joint>
+
+    <ros2_control name="chasis_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can0</param>
+            <param name="enable_topic">/enable_chasis</param>
+            <param name="send_peer_times">1</param>
+            <param name="debug">false</param>
+        </hardware>
+
+        <joint name="fl_joint">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C620</param>
+            <param name="reduction_ratio">19.0</param>
+
+        </joint>
+
+        <joint name="fr_joint">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">3</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+            <param name="reduction_ratio">19.0</param>
+
+        </joint>
+
+        <joint name="rl_joint">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">2</param>
+            <param name="motor_type">C620</param>
+            <param name="reduction_ratio">19.0</param>
+        </joint>
+
+        <joint name="rr_joint">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">4</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+            <param name="reduction_ratio">19.0</param>
+        </joint>
+
+        <sensor name="power_sensor">
+
+            <param name="type">RM_hardware_interface/RMSuperCap</param>
+
+            <param name="can_id">0xB4</param>
+            <param name="send_can_id">0xC5</param>
+            <param name="power_limit">45</param>
+            <param name="debug">true</param>
+
+        </sensor>
+
+    </ros2_control>
+
+    <ros2_control name="supporter_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can1</param>
+            <param name="enable_topic">/enable_arm</param>
+            <param name="send_peer_times">1</param>
+            <param name="debug">false</param>
+        </hardware>
+
+        <!-- <joint name="left_support_motor">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">1</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+            <param name="reduction_ratio">19.0</param>
+        </joint> -->
+
+        <!-- <joint name="right_support_motor">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">4</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">false</param>
+            <param name="reduction_ratio">19.0</param>
+        </joint> -->
+
+        <joint name="image_pitch_motor">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+            <param name="can_id">5</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">true</param>
+            <!-- <param name="reduction_ratio">19.0</param> -->
+        </joint>
+
+    </ros2_control>
+
+    <ros2_control name="j0j3_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can2</param>
+            <param name="enable_topic">/enable_arm</param>
+            <param name="zero_topic">zero_j0j3</param>
+            <param name="debug">true</param>
+            <!-- <param name="velocity_lpf_cutoff_hz">30.0</param> -->
+            <!-- <param name="send_peer_times">2</param> -->
+        </hardware>
+
+        <joint name="j0">
+            <!-- <param name="type">DM4310</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">1</param>
+            <param name="MST_ID">0x11</param>
+            <param name="reverse">false</param>
+            <param name="synchronousbelt_ratio">1.0</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">28</param>
+            <param name="min_torque">-28</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="j1">
+            <!-- <param name="type">DM8009</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">2</param>
+            <param name="MST_ID">0x12</param>
+            <param name="reverse">true</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">30</param>
+            <param name="min_torque">-30</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="j2">
+            <!-- <param name="type">DM4340</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">3</param>
+            <param name="MST_ID">0x13</param>
+            <param name="reverse">true</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">28</param>
+            <param name="min_torque">-28</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="j3">
+            <!-- <param name="type">DM4310</param> -->
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">4</param>
+            <param name="MST_ID">0x14</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">28</param>
+            <param name="min_torque">-28</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+    </ros2_control>
+
+    <ros2_control name="j4j6end_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can3</param>
+            <param name="enable_topic">/enable_arm</param>
+            <param name="zero_topic">zero_j4j6</param>
+            <param name="debug">true</param>
+        </hardware>
+
+        <joint name="j4">
+
+            <param name="type">DM</param>
+            <param name="control_model">MIT</param>
+            <param name="can_id">4</param>
+            <param name="MST_ID">0x14</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">28</param>
+            <param name="min_torque">-28</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="j5_joint_motor">
+
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">1</param>
+            <param name="MST_ID">0x11</param>
+            <param name="reverse">true</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+        </joint>
+
+        <joint name="j6_joint_motor">
+    
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">2</param>
+            <param name="MST_ID">0x12</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+        <joint name="end_joint">
+            <param name="type">DM</param>
+            <param name="control_model">E</param>
+            <param name="can_id">5</param>
+            <param name="MST_ID">0x15</param>
+            <param name="reverse">false</param>
+            <param name="send_peer_times">5</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.5664</param>
+            <param name="min_position">-12.5664</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+            <param name="max_kp">500</param>
+            <param name="max_kd">5</param>
+
+        </joint>
+
+    </ros2_control>
+
+
+</robot>

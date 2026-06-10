@@ -1,0 +1,107 @@
+param_fit_controller:
+  motor_name: {
+    type: string,
+    description: "被拟合的电机名称",
+  }
+
+  motor_position_state_name: {
+    type: string,
+    default_value: "",
+    description: "电机位置state接口名，为空则自动推断为 motor_name/position",
+  }
+
+  motor_velocity_state_name: {
+    type: string,
+    default_value: "",
+    description: "电机速度state接口名，为空则自动推断为 motor_name/velocity",
+  }
+
+  motor_effort_state_name: {
+    type: string,
+    default_value: "",
+    description: "电机力矩state接口名，为空则自动推断为 motor_name/effort",
+  }
+
+  motor_power_state_name: {
+    type: string,
+    default_value: "",
+    description: "电机功率state接口名，为空则自动推断为 motor_name/power",
+  }
+
+  motor_effort_command_name: {
+    type: string,
+    default_value: "",
+    description: "电机力矩command接口名，为空则自动推断为 motor_name/effort",
+  }
+
+  initial_k1: {
+    type: double,
+    default_value: 1.0e-5,
+    description: "初始k1参数值（速度二次项系数）",
+  }
+
+  initial_k2: {
+    type: double,
+    default_value: 0.1,
+    description: "初始k2参数值（力矩二次项系数）",
+  }
+
+  initial_alpha: {
+    type: double,
+    default_value: 1.0e-3,
+    description: "初始α参数值（静态功率）",
+  }
+
+  rls_lambda: {
+    type: double,
+    default_value: 0.99,
+    description: "RLS遗忘因子，用于适应时变系统",
+  }
+
+  rls_initial_p: {
+    type: double,
+    default_value: 100.0,
+    description: "RLS初始协方差矩阵对角线值",
+  }
+
+  chainable: {
+    type: bool,
+    default_value: false,
+    description: "是否作为链式控制器使用",
+  }
+
+  export_ref_name: {
+    type: string,
+    default_value: "effort",
+    description: "导出力矩接口名称。默认为effort",
+  }
+
+  input_mode: {
+    type: int,
+    default_value: 0,
+    description: "输入模式: 0=正弦波生成，1=外部Topic订阅",
+  }
+
+  sine_amplitude: {
+    type: double,
+    default_value: 5.0,
+    description: "正弦波幅度（牛顿·米，仅在input_mode=0时使用）",
+  }
+
+  sine_frequency: {
+    type: double,
+    default_value: 1.0,
+    description: "正弦波频率（赫兹，仅在input_mode=0时使用）",
+  }
+
+  sine_offset: {
+    type: double,
+    default_value: 0.0,
+    description: "正弦波偏移（牛顿·米，仅在input_mode=0时使用）",
+  }
+
+  torque_command_topic_name: {
+    type: string,
+    default_value: "torque_command",
+    description: "外部力矩命令Topic名称（仅在input_mode=1时使用）",
+  }

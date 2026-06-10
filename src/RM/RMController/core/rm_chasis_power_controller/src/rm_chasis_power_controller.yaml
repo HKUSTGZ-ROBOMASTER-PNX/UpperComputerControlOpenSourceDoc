@@ -1,0 +1,63 @@
+rm_chasis_power_controller:
+  motor_names: {
+    type: string_array,
+    description: "电机名称列表",
+  }
+
+  motor_velocity_state_names: {
+    type: string_array,
+    default_value: [],
+    description: "电机速度 state 接口名称列表，如果为空则使用 motor_name/velocity 进行推断，否则必须与 motor_names 列表长度相同",
+  }
+
+  motor_effort_command_names: {
+    type: string_array,
+    default_value: [],
+    description: "电机力矩/电流 command 接口名称列表，如果为空则使用 motor_name/effort 进行推断，否则必须与 motor_names 列表长度相同",
+  }
+
+  k1: {
+    type: double_array,
+    description: "用于转速二次项的系数，与 motor_names 列表长度相同或者为 1",
+  }
+
+  k2: {
+    type: double_array,
+    description: "用于电流二次项的系数，与 motor_names 列表长度相同或者为 1",
+  }
+
+  alpha: {
+    type: double_array,
+    description: "静态功率，与 motor_names 列表长度相同或者为 1",
+  }
+    
+
+  motor_export_effort_name: {
+    type: string,
+    default_value: "effort",
+    description: "导出总功率的接口名称，最终的导出的控制接口为 <controller_name>/motor_name/<motor_export_effort_name>",
+  }
+
+  real_power_state_name: {
+    type: string,
+    default_value: "",
+    description: "真实功率 state 接口名称，为空则没有",
+  }
+
+  power_limit_topic_name: {
+    type: string,
+    default_value: "power_limit",
+    description: "订阅功率限制的主题名称",
+  }
+
+  power_limit_max: {
+    type: double,
+    default_value: 100000.0,
+    description: "功率限制的最大值，单位瓦特",
+  }
+
+  debug_mode: {
+    type: bool,
+    default_value: false,
+    description: "调试模式，启用后会pub更多信息",
+  }

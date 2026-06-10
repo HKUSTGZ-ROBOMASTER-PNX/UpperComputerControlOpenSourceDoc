@@ -4,7 +4,7 @@
 
 ## 1. ecat2can 的作用
 
-`ecat_interface-main/core/application/rm_ecat2can` 负责 EtherCAT 与 CAN 的桥接：
+`src/ecat_interface/core/application/rm_ecat2can` 负责 EtherCAT 与 CAN 的桥接：
 
 ```text
 ros2_control hardware -> SocketCAN can0..can7 -> rm_ecat2can -> EtherCAT PDO -> EtherCAT-CAN 从站 -> 物理 CAN

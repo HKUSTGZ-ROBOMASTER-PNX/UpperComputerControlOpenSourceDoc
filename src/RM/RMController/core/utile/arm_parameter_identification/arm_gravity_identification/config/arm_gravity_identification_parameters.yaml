@@ -1,0 +1,448 @@
+arm_gravity_identification:
+
+  input_csv_path:
+    {
+      type: string,
+      default_value: "/tmp/arm_static_samples.csv",
+      read_only: true,
+      description: "Single input CSV file containing static JointState samples. Used when input_csv_paths is ['__none__'].",
+    }
+
+  input_csv_paths:
+    {
+      type: string_array,
+      default_value: ["__none__"],
+      read_only: true,
+      description: "Multiple input CSV files. When set, these files are concatenated and take precedence over input_csv_path.",
+      validation: {
+        unique<>: null,
+      },
+    }
+
+  input_urdf_path:
+    {
+      type: string,
+      default_value: "/tmp/robot.urdf",
+      read_only: true,
+      description: "Input URDF path.",
+    }
+
+  output_urdf_path:
+    {
+      type: string,
+      default_value: "/tmp/identified_gravity.urdf",
+      read_only: true,
+      description: "Output URDF path with fitted gravity-equivalent inertial parameters.",
+    }
+
+  time_column:
+    {
+      type: string,
+      default_value: "time_sec",
+      read_only: true,
+      description: "CSV time column used for static window segmentation.",
+    }
+
+  stamp_column:
+    {
+      type: string,
+      default_value: "stamp_sec",
+      read_only: true,
+      description: "CSV stamp column.",
+    }
+
+  position_suffix:
+    {
+      type: string,
+      default_value: "/position",
+      read_only: true,
+      description: "CSV suffix for joint position columns.",
+    }
+
+  velocity_suffix:
+    {
+      type: string,
+      default_value: "/velocity",
+      read_only: true,
+      description: "CSV suffix for joint velocity columns.",
+    }
+
+  effort_suffix:
+    {
+      type: string,
+      default_value: "/effort",
+      read_only: true,
+      description: "CSV suffix for joint effort columns.",
+    }
+
+  active_joint_names:
+    {
+      type: string_array,
+      default_value: ["__required__"],
+      read_only: true,
+      description: "Ordered active revolute joints read from the CSV and fitted against.",
+      validation: {
+        unique<>: null,
+      },
+    }
+
+  frozen_joint_names:
+    {
+      type: string_array,
+      default_value: ["__none__"],
+      read_only: true,
+      description: "Non-active joints kept at fixed positions in the full Pinocchio model.",
+      validation: {
+        unique<>: null,
+      },
+    }
+
+  frozen_joint_positions:
+    {
+      type: double_array,
+      default_value: [0.0],
+      read_only: true,
+      description: "Fixed positions for frozen_joint_names, in the same order.",
+    }
+
+  optimized_link_names:
+    {
+      type: string_array,
+      default_value: ["__required__"],
+      read_only: true,
+      description: "Explicit link names whose mass and/or COM are optimized.",
+      validation: {
+        unique<>: null,
+      },
+    }
+
+  gravity_vector:
+    {
+      type: double_array_fixed_3,
+      default_value: [0.0, 0.0, -9.81],
+      read_only: true,
+      description: "Gravity linear acceleration in the Pinocchio model frame.",
+    }
+
+  static_filter_enabled:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Filter samples by active joint velocity before fitting.",
+    }
+
+  velocity_abs_threshold:
+    {
+      type: double,
+      default_value: 0.02,
+      read_only: true,
+      description: "Absolute active joint velocity threshold for static samples in rad/s.",
+      validation: {
+        gt<>: 0.0,
+      },
+    }
+
+  static_window_enabled:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Aggregate consecutive static rows into posture-level samples.",
+    }
+
+  static_window_min_duration_sec:
+    {
+      type: double,
+      default_value: 0.3,
+      read_only: true,
+      description: "Minimum static window duration before trimming.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  static_window_trim_start_sec:
+    {
+      type: double,
+      default_value: 0.2,
+      read_only: true,
+      description: "Seconds trimmed from the beginning of each static window.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  static_window_trim_end_sec:
+    {
+      type: double,
+      default_value: 0.0,
+      read_only: true,
+      description: "Seconds trimmed from the end of each static window.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  static_window_max_gap_sec:
+    {
+      type: double,
+      default_value: 0.0,
+      read_only: true,
+      description: "Maximum time gap inside one static window. 0.0 estimates it from sampling intervals.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  static_window_aggregate:
+    {
+      type: string,
+      default_value: "median",
+      read_only: true,
+      description: "Static window aggregation method.",
+      validation: {
+        one_of<>: [["median", "mean"]],
+      },
+    }
+
+  min_static_sample_count:
+    {
+      type: int,
+      default_value: 4,
+      read_only: true,
+      description: "Minimum posture-level samples required to run optimization.",
+      validation: {
+        gt<>: 0,
+      },
+    }
+
+  loss:
+    {
+      type: string,
+      default_value: "soft_l1",
+      read_only: true,
+      description: "scipy.optimize.least_squares robust loss.",
+      validation: {
+        one_of<>: [["linear", "soft_l1", "huber", "cauchy", "arctan"]],
+      },
+    }
+
+  f_scale:
+    {
+      type: double,
+      default_value: 1.0,
+      read_only: true,
+      description: "Robust loss f_scale.",
+      validation: {
+        gt<>: 0.0,
+      },
+    }
+
+  max_nfev:
+    {
+      type: int,
+      default_value: 300,
+      read_only: true,
+      description: "Maximum optimizer function evaluations.",
+      validation: {
+        gt<>: 0,
+      },
+    }
+
+  ftol:
+    {
+      type: double,
+      default_value: 1.0e-8,
+      read_only: true,
+      description: "Optimizer ftol.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  xtol:
+    {
+      type: double,
+      default_value: 1.0e-8,
+      read_only: true,
+      description: "Optimizer xtol.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  gtol:
+    {
+      type: double,
+      default_value: 1.0e-8,
+      read_only: true,
+      description: "Optimizer gtol.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  torque_scale_auto:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Use per-joint effort standard deviation as torque residual scale.",
+    }
+
+  min_torque_scale:
+    {
+      type: double,
+      default_value: 0.2,
+      read_only: true,
+      description: "Minimum torque residual scale in N*m.",
+      validation: {
+        gt<>: 0.0,
+      },
+    }
+
+  torque_scale:
+    {
+      type: double_array,
+      default_value: [1.0],
+      read_only: true,
+      description: "Manual torque residual scale. Used when torque_scale_auto is false.",
+    }
+
+  torque_bias_enabled:
+    {
+      type: bool,
+      default_value: true,
+      read_only: true,
+      description: "Estimate constant active joint torque bias during fitting.",
+    }
+
+  torque_bias_bound_abs:
+    {
+      type: double,
+      default_value: 1.0,
+      read_only: true,
+      description: "Absolute bound for each estimated torque bias in N*m.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  torque_bias_sigma:
+    {
+      type: double,
+      default_value: 0.5,
+      read_only: true,
+      description: "Regularization sigma for torque bias.",
+      validation: {
+        gt<>: 0.0,
+      },
+    }
+
+  lambda_mass:
+    {
+      type: double,
+      default_value: 2.0,
+      read_only: true,
+      description: "Mass prior residual weight.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  lambda_com:
+    {
+      type: double,
+      default_value: 2.0,
+      read_only: true,
+      description: "COM prior residual weight.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  lambda_bias:
+    {
+      type: double,
+      default_value: 0.2,
+      read_only: true,
+      description: "Torque bias prior residual weight.",
+      validation: {
+        gt_eq<>: 0.0,
+      },
+    }
+
+  __map_optimized_link_names:
+    optimize_mass:
+      {
+        type: bool,
+        default_value: true,
+        read_only: true,
+        description: "Optimize this link mass.",
+      }
+
+    optimize_com:
+      {
+        type: bool,
+        default_value: true,
+        read_only: true,
+        description: "Optimize this link COM.",
+      }
+
+    mass_lower_ratio:
+      {
+        type: double,
+        default_value: 0.7,
+        read_only: true,
+        description: "Lower mass bound as m / m0.",
+        validation: {
+          gt<>: 0.0,
+        },
+      }
+
+    mass_upper_ratio:
+      {
+        type: double,
+        default_value: 1.3,
+        read_only: true,
+        description: "Upper mass bound as m / m0.",
+        validation: {
+          gt<>: 0.0,
+        },
+      }
+
+    com_delta_lower_xyz:
+      {
+        type: double_array_fixed_3,
+        default_value: [-0.03, -0.03, -0.03],
+        read_only: true,
+        description: "Lower COM delta bound in link frame, in meters.",
+      }
+
+    com_delta_upper_xyz:
+      {
+        type: double_array_fixed_3,
+        default_value: [0.03, 0.03, 0.03],
+        read_only: true,
+        description: "Upper COM delta bound in link frame, in meters.",
+      }
+
+    sigma_mass_rel:
+      {
+        type: double,
+        default_value: 0.2,
+        read_only: true,
+        description: "Mass prior sigma as a relative ratio.",
+        validation: {
+          gt<>: 0.0,
+        },
+      }
+
+    sigma_com_xyz:
+      {
+        type: double_array_fixed_3,
+        default_value: [0.02, 0.02, 0.02],
+        read_only: true,
+        description: "COM prior sigma in meters.",
+      }

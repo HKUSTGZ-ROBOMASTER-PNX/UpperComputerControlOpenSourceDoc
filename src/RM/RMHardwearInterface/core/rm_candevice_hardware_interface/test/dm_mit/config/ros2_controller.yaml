@@ -1,0 +1,13 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+    test_effort_controller:
+      type: "forward_command_controller/ForwardCommandController"
+    test_speed_controller:
+      type: "forward_command_controller/ForwardCommandController"
+
+test_speed_controller:
+  ros__parameters:
+    joints: 
+      - joint_1
+    interface_name: "torque_ff"

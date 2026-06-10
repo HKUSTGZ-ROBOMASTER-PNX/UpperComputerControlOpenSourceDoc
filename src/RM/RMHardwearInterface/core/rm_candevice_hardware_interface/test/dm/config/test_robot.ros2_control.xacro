@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can3</param>
+            <param name="enable_topic">enable_topic</param>
+            <param name="zero_topic">zero</param>
+            <param name="debug">true</param>
+        </hardware>
+
+
+        <joint name="joint_1">
+
+            <param name="type">RM_hardware_interface/DMMotor</param>
+
+            <param name="control_model">V</param>
+            <param name="can_id">1</param>
+            <param name="MST_ID">0x01</param>
+            <param name="reverse">false</param>
+
+            <!-- 设置数值上下界 -->
+            <param name="max_position">12.56637</param>
+            <param name="min_position">-12.56637</param>
+            <param name="max_velocity">30</param>
+            <param name="min_velocity">-30</param>
+            <param name="max_torque">10</param>
+            <param name="min_torque">-10</param>
+        </joint>
+
+
+    </ros2_control>
+</robot>

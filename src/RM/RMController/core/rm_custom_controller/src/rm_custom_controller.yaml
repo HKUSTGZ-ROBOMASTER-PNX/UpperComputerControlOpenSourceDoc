@@ -1,0 +1,121 @@
+rm_custom_controller:
+
+  trajectory_publish_rate:
+    {
+      type: double,
+      default_value: 50.0,
+      description: "轨迹发布频率（Hz），用于控制器发布轨迹点的频率",
+    }
+
+  master_arm_state_topic:
+    {
+      type: string,
+      description: "主动机械臂状态话题名称，用于接收主动机械臂的状态信息，类型为 sensor_msgs/msg/JointState",
+    }
+  
+  slave_arm_state_topic:
+    {
+      type: string,
+      description: "从动机械臂状态话题名称，用于发布从动机械臂的状态信息，类型为 sensor_msgs/msg/JointState",
+    }
+
+  slave_arm_description_param:
+    {
+      type: string,
+      description: "从动机械臂的 URDF 参数名称，用于获取从动机械臂的模型信息",
+    }
+  
+  master_joint_names:
+    {
+      type: string_array,
+      description: "主动机械臂的关节名称列表，于从动机械臂的关节名称一一对应",
+    }
+  
+  slave_joint_names:
+    {
+      type: string_array,
+      description: "从动机械臂的关节名称列表，于主动机械臂的关节名称一一对应",
+    }
+
+  slave_arm_trajectory_topic:
+    {
+      type: string,
+      description: "从动机械臂轨迹话题名称，用于发布从动机械臂的轨迹，类型为 trajectory_msgs/msg/JointTrajectory",
+    }
+
+  joint_limits_path:
+    {
+      type: string,
+      default_value: "",
+      description: "关节限位配置文件路径，用于加载从动机械臂各关节的速度和加速度限制，格式和 moveit 的一样",
+    }
+  
+  slave_joints_max_pos:
+    {
+      type: double_array,
+      default_value: [],
+      description: "从动机械臂各关节的最大位置列表，为空则不设置",
+    }
+
+  slave_joints_min_pos:
+    {
+      type: double_array,
+      default_value: [],
+      description: "从动机械臂各关节的最小位置列表，为空则不设置",
+    }
+
+  master_joint_init_pos:
+    {
+      type: double_array,
+      default_value: [],
+      description: "主动机械臂各关节的初始位置列表，为空则使用 0.0",
+    }
+
+  gap_thresholds:
+    {
+      type: double_array,
+      default_value: [],
+      description: "主从轨迹差距阈值：空则填充0.01；长度1则广播；长度等于关节数则逐关节设置，超限时不发布轨迹",
+    }
+
+  mutation_thresholds:
+    {
+      type: double_array,
+      default_value: [],
+      description: "突变阈值：空则不适用突变检测；长度1则广播；长度等于关节数则逐关节设置，超限时发布平滑轨迹",
+    }
+  
+  publish_command_change_service:
+    {
+      type: string,
+      default_value: "~/publish_command",
+      description: "服务/话题名称，用于切换是否发布从动机械臂的命令。可通过服务(std_srvs/srv/SetBool)或话题(std_msgs/msg/Bool)调用",
+    }
+  
+  auto_publish_command:
+    {
+      type: bool,
+      default_value: true,
+      description: "是否自动发布从动机械臂的命令，若为 false，则需要通过服务手动切换",
+    }
+
+  master_state_timeout:
+    {
+      type: double,
+      default_value: 0.5,
+      description: "主机械臂状态超时时间（秒），超时仅打印警告",
+    }
+
+  slave_state_timeout:
+    {
+      type: double,
+      default_value: 0.5,
+      description: "从机械臂状态超时时间（秒），超时仅打印警告",
+    }
+
+  max_latency:
+    {
+      type: double,
+      default_value: 0.1,
+      description: "允许的最大时延（秒），用于轨迹生成时的时间轴限制",
+    }

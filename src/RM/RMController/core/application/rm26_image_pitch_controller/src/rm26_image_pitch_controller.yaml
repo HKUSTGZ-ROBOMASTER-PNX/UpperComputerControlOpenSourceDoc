@@ -1,0 +1,29 @@
+rm26_image_pitch_controller:
+  pitch_motor:
+    type: string
+    description: "云台俯仰电机关节名称"
+  
+  target_velocity:
+    type: double
+    description: "云台俯仰电机目标速度"
+    default_value: 2.0
+  
+  channel_pitch_angle_scale:
+    type: double
+    description: "云台俯仰角度控制缩放系数，将遥控器通道或者鼠标键鼠归一化后乘上这个值+云台当前角度即为云台目标角度"
+    default_value: 1.0
+
+  keyboard_pitch_angle_scale:
+    type: double
+    description: "云台俯仰角度控制缩放系数，将遥控器通道或者鼠标键鼠归一化后乘上这个值+云台当前角度即为云台目标角度"
+    default_value: 5.0
+
+  timeout:
+    type: double
+    description: "遥控器信号超时时间，单位为秒"
+    default_value: 0.5
+
+  remote_control_topic:
+    type: string
+    description: "遥控器消息订阅话题名称"
+    default_value: "/rm_manager/remote_control"

@@ -1,0 +1,10 @@
+# Default initial positions for rm26_version1_engineering_model's ros2_control fake system
+
+initial_positions:
+  end_differential_controller/pitch_joint: 0
+  end_differential_controller/roll_joint: 0
+  j1: 0
+  j2: 0
+  j3: 0
+  j4: 0
+  j5: 0

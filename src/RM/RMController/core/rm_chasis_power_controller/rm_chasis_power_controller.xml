@@ -1,0 +1,12 @@
+<library path="rm_chasis_power_controller">
+  <class name="RM_hardware_interface/RMChasisPowerController"
+         type="RM_hardware_interface::RMChasisPowerController" base_class_type="controller_interface::ChainableControllerInterface">
+  <description>
+    The power controller for the chassis.</description>
+  </class>
+  <class name="RM_hardware_interface/ParamFitController"
+         type="RM_hardware_interface::ParamFitController" base_class_type="controller_interface::ChainableControllerInterface">
+  <description>
+    Online parameter fitting controller for motor power model.</description>
+  </class>
+</library>

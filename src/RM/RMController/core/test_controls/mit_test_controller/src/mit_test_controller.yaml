@@ -1,0 +1,29 @@
+mit_test_controller:
+  DeadBand : {
+    type: double,
+    default_value: 0.01,
+    description: "死区，在到达死区后，速度的参考值将无论如何都被设为0",
+  }
+
+  joint_name: {
+    type: string,
+    description: "要控制的关节名称"
+  }
+
+  chainable: {
+    type: bool,
+    default_value: false,
+    description: "是否启用级联控制器功能"
+  }
+
+  robot_description_topic: {
+    type: string,
+    default_value: "/robot_description",
+    description: "机器人描述话题名称"
+  }
+
+  time_out: {
+    type: double,
+    default_value: 0.1,
+    description: "等待命令的超时时间，单位秒"
+  }

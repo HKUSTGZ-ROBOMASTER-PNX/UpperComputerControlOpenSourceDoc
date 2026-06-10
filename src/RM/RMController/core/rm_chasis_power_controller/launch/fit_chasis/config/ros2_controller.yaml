@@ -1,0 +1,44 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+    param_fit_controller_sine:
+      type: RM_hardware_interface/ParamFitController
+    velocity_controller:
+      type: RM_hardware_interface/RMSpeedEffortController
+
+param_fit_controller_sine:
+  ros__parameters:
+    type: RM_hardware_interface/ParamFitController
+    motor_name: "fl_joint"
+    motor_power_state_name: "power_sensor/input_power"
+    chainable: true
+    
+    # 初始参数值
+    initial_k1: 1.0e-5
+    initial_k2: 2.8
+    initial_alpha: 5.0
+    
+    # RLS配置
+    rls_lambda: 1.0
+    rls_initial_p: 100.0
+    
+    # 发布配置
+    publish_period_ms: 50
+    debug: true
+
+
+velocity_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMSpeedEffortController
+    joint: [fl_joint]
+    chainable: [false]
+    effort_command_name: [param_fit_controller_sine/fl_joint/effort]
+    command_topic: speed
+    reference_timeout: 0.1
+    Kp: [0.5]
+    Ki: [0.0]
+    Kd: [0.0]
+    MaxOut: [3.5]
+    DeadBand: [0.01]
+    IntegralLimit: [1.0]
+    debug_mode: true

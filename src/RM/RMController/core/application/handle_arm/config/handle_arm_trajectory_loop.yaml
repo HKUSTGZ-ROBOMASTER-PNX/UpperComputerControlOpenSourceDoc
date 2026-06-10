@@ -1,0 +1,11 @@
+handle_arm_trajectory_loop:
+  ros__parameters:
+    trajectory_file: "/home/pnx/code/RMController/core/application/handle_arm/config/trajectory.yaml"
+    trajectory_topic: "/arm_control_group_controller/joint_trajectory"
+    trigger_topic: "/remote_controller/button/KEYR"
+    joint_state_topic: "/joint_states"
+
+    trajectory_completion_extra_wait_sec: 0.0
+    interpolation_time_interval_sec: 0.1
+    interpolation_max_joint_step_rad: 0.3
+    joint_state_timeout_sec: 0.2

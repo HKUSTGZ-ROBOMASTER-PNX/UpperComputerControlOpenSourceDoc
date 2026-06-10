@@ -1,0 +1,46 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000
+
+    rack_controller:
+      type: RM_hardware_interface/RMRackPinionsOnefixedController
+
+rack_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMRackPinionsOnefixedController
+    motor: motor
+    pinion_name: pinion
+    chainable: false
+    debug_mode: true
+    pinion_radius: 0.01
+    maximum_rotational_range: 6.283185307179586476925286766559
+    max_pinion_travel: 0.20
+    zero_pinion_position: 0.0
+    auto_zero_on_start: false
+    zeroing_motor_effort: -0.2
+    zero_timeout: 5.0
+    zero_position_tolerance: 0.001
+    zero_effort_threshold: 0.5
+    zero_stable_count: 50
+    rise_to_holding_frames: 50
+    rise_target_pinion_velocity: -0.05
+    rise_timeout: 0.0
+    down_target_pinion_velocity: 0.05
+    down_timeout: 0.0
+    disable_detect_frames: 3
+    friction_co: 0.0
+    static_friction: 0.0
+    gravity_pinion_effort_ff: 0.0
+    support_pinion_effort_ff: 0.0
+    down_block_velocity_tolerance: 0.001
+    down_block_detect_frames: 50
+    speed_pid_kp: 50.0
+    speed_pid_ki: 0.0
+    speed_pid_kd: 0.0
+    speed_pid_dead_band: 0.0
+    speed_pid_integral_limit: 0.0
+    speed_pid_max_output: 0.0
+    speed_pid_derivative_on_measurement: false
+    holding_pinion_effort: 0.0
+    max_abs_pinion_effort: 20.0
+    max_abs_motor_effort: 1.0

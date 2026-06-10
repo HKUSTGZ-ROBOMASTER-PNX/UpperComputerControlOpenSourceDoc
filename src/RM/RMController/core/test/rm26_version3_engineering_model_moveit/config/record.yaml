@@ -1,0 +1,14 @@
+trajectory_recorder:
+  ros__parameters:
+    joint_state_topic: "/joint_states"
+    joint_names:
+      - j0
+      - j1
+      - j2
+      - j3
+      - j4
+      - end_differential_controller/j5
+      - end_differential_controller/j6
+    output_yaml_path: "/tmp/arm_recorded_trajectory.yaml"
+    record_velocity_if_available: true
+    min_sample_interval_sec: 0.1

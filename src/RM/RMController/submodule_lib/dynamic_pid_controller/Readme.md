@@ -1,0 +1,3 @@
+# dynamic_pid_controller
+
+用于动态调参的pid实现，主要用于MIT前馈配合

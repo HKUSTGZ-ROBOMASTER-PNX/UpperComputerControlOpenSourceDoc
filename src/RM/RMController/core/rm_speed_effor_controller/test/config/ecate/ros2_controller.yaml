@@ -1,0 +1,21 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    speed_controller:
+      type: RM_hardware_interface/RMSpeedEffortController
+
+speed_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMSpeedEffortController
+    joint: [C610_1, C610_2, C610_3, C610_4]
+    chainable: [false]
+    command_topic: speed
+    reference_timeout: 0.1
+    Kp: [0.5, 0.5, 0.5, 0.5]
+    Ki: [0.0, 0.0, 0.0, 0.0]
+    Kd: [0.0, 0.0, 0.0, 0.0]
+    MaxOut: [1.0, 1.0, 1.0, 1.0]
+    DeadBand: [0.01, 0.01, 0.01, 0.01]
+    IntegralLimit: [1.0, 1.0, 1.0, 1.0]
+    debug_mode: false

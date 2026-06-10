@@ -1,0 +1,34 @@
+rm_custom_ik_controller_node:
+    ros__parameters:
+        base_frame: "left_j0_link"
+        target_frame: "left_ee_target"
+        move_group_name: "left_arm_group"
+        tip_link: "left_ee_link"
+        joint_state_topic: "/joint_states"
+        trajectory_topic: "/left_arm_control_group_controller/joint_trajectory"
+        publish_loop_toggle_service: "~/set_enable_publish_loop"
+        auto_start: true
+        robot_description_param: "robot_description"
+
+        trajectory_mode: "single_point"
+
+        publish_rate: 20.0
+        trajectory_duration: 0.3
+
+        ik_timeout: 0.005
+        ik_attempts: 2
+
+        tf_lookup_timeout: 0.01
+
+        joint_delta_threshold: 0.001
+        target_pose_position_threshold: 0.0005
+        target_pose_orientation_threshold: 0.005
+        suppress_duplicate_target_stamp: false
+        disable_redundant_target_check: true
+        enable_random_ik_seed_retry: false
+        enable_jump_protection: false
+        jump_protection_max_delta: 0.2
+        jump_protection_toggle_topic: "~/enable_jump_protection"
+
+        moveit_init_retry_initial: 1.0
+        moveit_init_retry_max: 5.0

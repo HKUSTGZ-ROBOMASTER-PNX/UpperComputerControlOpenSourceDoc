@@ -1,0 +1,8 @@
+<library path="rm_half_differential_effort_controller">
+    <class name="RM_hardware_interface/RMHalfDifferentialEffortController"
+           type="RM_hardware_interface::RMHalfDifferentialEffortController" base_class_type="controller_interface::ChainableControllerInterface">
+        <description>
+            The half differential effort controller transforms effort commands for roll and pitch joints through a half differential mechanism.
+        </description>
+    </class>
+</library>

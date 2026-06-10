@@ -1,0 +1,9 @@
+rm_ecat2can_master2:
+  ros__parameters:
+    thread_priority: 40
+    bus_name: "enx6c1ff71dfc7e"
+    slave_names: ["Slave1"]
+    communicate_rate: 1000
+    Slave1:
+      can_ports: ["can4", "can5", "can6", "can7"]
+      channels: [0, 1, 2, 3]

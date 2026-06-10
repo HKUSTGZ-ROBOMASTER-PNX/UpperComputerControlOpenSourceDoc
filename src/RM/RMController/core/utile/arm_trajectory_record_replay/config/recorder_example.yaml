@@ -1,0 +1,27 @@
+right_trajectory_recorder:
+  ros__parameters:
+    joint_state_topic: "/joint_states"
+    joint_names:
+      - right_j0_joint
+      - right_j1_joint
+      - right_j2_joint
+      - right_j3_joint
+      - right_end_differential_controller/right_j4_joint
+      - right_end_differential_controller/right_j5_joint
+    output_yaml_path: "/tmp/right_arm_recorded_trajectory.yaml"
+    record_velocity_if_available: true
+    min_sample_interval_sec: 0.01
+
+left_trajectory_recorder:
+  ros__parameters:
+    joint_state_topic: "/joint_states"
+    joint_names:
+      - left_j0_joint
+      - left_j1_joint
+      - left_j2_joint
+      - left_j3_joint
+      - left_end_differential_controller/left_j4_joint
+      - left_end_differential_controller/left_j5_joint
+    output_yaml_path: "/tmp/left_arm_recorded_trajectory.yaml"
+    record_velocity_if_available: true
+    min_sample_interval_sec: 0.01

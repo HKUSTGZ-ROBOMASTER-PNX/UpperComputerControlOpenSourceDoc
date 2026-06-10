@@ -1,0 +1,1753 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="rm26_version2_engineering_model">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.118200176742074 -8.60621301879139E-06 -0.0012734092087608"
+        rpy="0 0 0" />
+      <mass
+        value="2.13297121133623" />
+      <inertia
+        ixx="0.00352522755538728"
+        ixy="-6.63815781218391E-08"
+        ixz="9.90495249785072E-06"
+        iyy="0.00940831038405068"
+        iyz="-5.03648761034259E-08"
+        izz="0.010549288492558" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.752941176470588 0.752941176470588 0.752941176470588 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="fl_link">
+    <inertial>
+      <origin
+        xyz="3.68948065504471E-06 6.92266759828516E-06 -0.0333380151150501"
+        rpy="0 0 0" />
+      <mass
+        value="0.440705129166753" />
+      <inertia
+        ixx="0.000707325940464897"
+        ixy="6.80241804485402E-08"
+        ixz="2.70431257181616E-09"
+        iyy="0.000707403533021478"
+        iyz="-3.39240921332622E-09"
+        izz="0.00130698046895377" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/fl_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/fl_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fl_joint"
+    type="continuous">
+    <origin
+      xyz="0.052033 0.2587 -0.099611"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="fl_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="fr_link">
+    <inertial>
+      <origin
+        xyz="-7.06870196459652E-07 9.94342672101453E-07 -0.0360012791516685"
+        rpy="0 0 0" />
+      <mass
+        value="0.378934859856821" />
+      <inertia
+        ixx="0.000643511104695207"
+        ixy="-1.46811215416819E-09"
+        ixz="4.30685862045859E-09"
+        iyy="0.000643521304226293"
+        iyz="5.27801357672762E-10"
+        izz="0.00117937606045398" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/fr_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/fr_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fr_joint"
+    type="continuous">
+    <origin
+      xyz="0.052033 -0.2582 -0.099611"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="fr_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rl_link">
+    <inertial>
+      <origin
+        xyz="7.06873210437609E-07 -9.94341442808744E-07 -0.036001279168235"
+        rpy="0 0 0" />
+      <mass
+        value="0.378934859686561" />
+      <inertia
+        ixx="0.000643511104403695"
+        ixy="-1.46803325622879E-09"
+        ixz="-4.30715428407276E-09"
+        iyy="0.000643521304393907"
+        iyz="-5.27881538933522E-10"
+        izz="0.00117937606050623" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/rl_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/rl_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rl_joint"
+    type="continuous">
+    <origin
+      xyz="-0.32203 0.2587 -0.099611"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="rl_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rr_link">
+    <inertial>
+      <origin
+        xyz="-4.77450620123276E-07 -1.12309244796986E-06 -0.0360012792379518"
+        rpy="0 0 0" />
+      <mass
+        value="0.378934862582512" />
+      <inertia
+        ixx="0.000643517200525274"
+        ixy="5.20954164828332E-09"
+        ixz="-2.70658665356209E-09"
+        iyy="0.000643515218033429"
+        iyz="3.39221539216169E-09"
+        izz="0.00117937606963272" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/rr_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/rr_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rr_joint"
+    type="continuous">
+    <origin
+      xyz="-0.32203 -0.2582 -0.099611"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="rr_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_energy_save_link">
+    <inertial>
+      <origin
+        xyz="2.18575157973078E-15 -0.00852203162695636 -0.0773740081824691"
+        rpy="0 0 0" />
+      <mass
+        value="0.171237326482315" />
+      <inertia
+        ixx="0.000183602666880581"
+        ixy="-9.5405552835619E-21"
+        ixz="-3.12903064957621E-20"
+        iyy="0.000143771096935094"
+        iyz="-1.18105615116023E-05"
+        izz="6.23814733177326E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_energy_save_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_energy_save_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_energy_save_joint"
+    type="fixed">
+    <origin
+      xyz="0.07 0.2225 0.0885"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_energy_save_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="right_energy_save_link">
+    <inertial>
+      <origin
+        xyz="0.000218157267083741 -0.00681791443100163 -0.0892567415087752"
+        rpy="0 0 0" />
+      <mass
+        value="0.223111224385587" />
+      <inertia
+        ixx="0.00020389974697705"
+        ixy="5.60914105890149E-07"
+        ixz="6.80327659085743E-07"
+        iyy="0.000160818293714644"
+        iyz="-1.07530160425359E-05"
+        izz="8.11690993495754E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_energy_save_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_energy_save_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_energy_save_joint"
+    type="fixed">
+    <origin
+      xyz="0.07 -0.2225 0.0885"
+      rpy="1.5708 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_energy_save_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="left_support_motor_link">
+    <inertial>
+      <origin
+        xyz="0 2.77555756156289E-17 -0.00153005333667434"
+        rpy="0 0 0" />
+      <mass
+        value="0.00444298906548388" />
+      <inertia
+        ixx="2.29533985247184E-07"
+        ixy="4.90734591919736E-24"
+        ixz="-2.07074187648526E-23"
+        iyy="2.29533985247184E-07"
+        iyz="-1.69492945072168E-24"
+        izz="4.52055441682049E-07" />
+    </inertial>
+  </link>
+  <joint
+    name="left_support_motor_joint"
+    type="continuous">
+    <origin
+      xyz="-0.42737 0.286 0.12002"
+      rpy="-1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_support_motor_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.1416"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_support_motor_link">
+    <inertial>
+      <origin
+        xyz="0 0 -0.00153005333667422"
+        rpy="0 0 0" />
+      <mass
+        value="0.00444298906548388" />
+      <inertia
+        ixx="2.29533985247184E-07"
+        ixy="2.72630328844394E-23"
+        ixz="-2.09083790382029E-23"
+        iyy="2.29533985247184E-07"
+        iyz="4.82266247530897E-23"
+        izz="4.52055441682049E-07" />
+    </inertial>
+  </link>
+  <joint
+    name="right_support_motor_joint"
+    type="continuous">
+    <origin
+      xyz="-0.42945 -0.286 0.12002"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_support_motor_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.1416"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_support_link">
+    <inertial>
+      <origin
+        xyz="-0.0130894245041737 0.0146752774970449 -0.0959848470103995"
+        rpy="0 0 0" />
+      <mass
+        value="0.131542736062687" />
+      <inertia
+        ixx="0.000281014435607407"
+        ixy="-2.17970672274036E-10"
+        ixz="1.41133340758803E-08"
+        iyy="0.000276527891001844"
+        iyz="8.18713000210807E-06"
+        izz="5.2607860380386E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_support_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_support_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_support_controller/left_support_joint"
+    type="prismatic">
+    <origin
+      xyz="-0.47187 0.287 0.069"
+      rpy="3.1416 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_support_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0.5"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_support_link">
+    <inertial>
+      <origin
+        xyz="-0.00800272088638398 -0.0114148332461741 -0.0860436088226495"
+        rpy="0 0 0" />
+      <mass
+        value="0.0710200182381447" />
+      <inertia
+        ixx="0.000160341727281782"
+        ixy="-1.45217714820332E-22"
+        ixz="-1.05803576303821E-20"
+        iyy="0.000156045377109371"
+        iyz="-8.18709557808539E-06"
+        izz="4.63614566220518E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_support_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_support_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_support_controller/right_support_joint"
+    type="prismatic">
+    <origin
+      xyz="-0.47395 -0.287 0.069"
+      rpy="3.1416 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_support_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0.5"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_arm_base_link">
+    <inertial>
+      <origin
+        xyz="0.0012357 0.0062188 -0.01"
+        rpy="0 0 0" />
+      <mass
+        value="0.19557" />
+      <inertia
+        ixx="0.00037009"
+        ixy="1.4121E-05"
+        ixz="6.9267E-20"
+        iyy="0.00035224"
+        iyz="-6.0636E-20"
+        izz="0.00071907" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_arm_base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.84706 0.84706 0.84706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_arm_base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_arm_base_joint"
+    type="fixed">
+    <origin
+      xyz="-0.065 0.09 0.014"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="left_arm_base_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="left_j0_link">
+    <inertial>
+      <origin
+        xyz="-8.15E-06 -0.010251 0.057442"
+        rpy="0 0 0" />
+      <mass
+        value="0.66726" />
+      <inertia
+        ixx="0.0018443"
+        ixy="2.6E-07"
+        ixz="4E-08"
+        iyy="0.001566"
+        iyz="-0.00017342"
+        izz="0.0013946" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j0_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j0_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_j0_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="left_arm_base_link" />
+    <child
+      link="left_j0_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_j1_link">
+    <inertial>
+      <origin
+        xyz="-0.23164457 -0.16295889 -0.03939158"
+        rpy="0 0 0" />
+      <mass
+        value="0.60526813" />
+      <inertia
+        ixx="0.00314303"
+        ixy="0.00407843"
+        ixz="7.046E-05"
+        iyy="0.00606026"
+        iyz="4.998E-05"
+        izz="0.0089684" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_j1_joint"
+    type="revolute">
+    <origin
+      xyz="0 0.059 0.076"
+      rpy="-1.5708 -0.075 0" />
+    <parent
+      link="left_j0_link" />
+    <child
+      link="left_j1_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.2"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_j2_link">
+    <inertial>
+      <origin
+        xyz="0.07327445 0.0025947 0.03004182"
+        rpy="0 0 0" />
+      <mass
+        value="0.64183247" />
+      <inertia
+        ixx="0.00062307"
+        ixy="0.00010912"
+        ixz="5.69E-06"
+        iyy="0.0016804"
+        iyz="6.1E-07"
+        izz="0.00176317" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_j2_joint"
+    type="revolute">
+    <origin
+      xyz="-0.29039 -0.2042 -0.00665"
+      rpy="0 0 0" />
+    <parent
+      link="left_j1_link" />
+    <child
+      link="left_j2_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.2"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_j3_link">
+    <inertial>
+      <origin
+        xyz="-0.00924195 -0.00019942 -0.06764929"
+        rpy="0 0 0" />
+      <mass
+        value="0.90445052" />
+      <inertia
+        ixx="0.00121418"
+        ixy="-1.046E-05"
+        ixz="0.00036103"
+        iyy="0.00234417"
+        iyz="3.77E-06"
+        izz="0.00170297" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 3.14159265358979" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 3.14159265358979" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_j3_joint"
+    type="revolute">
+    <origin
+      xyz="0.17513 0.010438 0.03"
+      rpy="3.0698 1.5708 0" />
+    <parent
+      link="left_j2_link" />
+    <child
+      link="left_j3_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_j4_link">
+    <inertial>
+      <origin
+        xyz="0.02271295 -0.00164682 -0.06876905"
+        rpy="0 0 0" />
+      <mass
+        value="0.13256685" />
+      <inertia
+        ixx="0.00010875"
+        ixy="1.21E-06"
+        ixz="3.89E-06"
+        iyy="9.154E-05"
+        iyz="-2.8E-07"
+        izz="6.141E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j4_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j4_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_end_differential_controller/left_j4_joint"
+    type="revolute">
+    <origin
+      xyz="-0.068 0 -0.1131"
+      rpy="1.5708 1.499 -1.5708" />
+    <parent
+      link="left_j3_link" />
+    <child
+      link="left_j4_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_j5_link">
+    <inertial>
+      <origin
+        xyz="-2.603E-05 -5.532E-05 -0.08433762"
+        rpy="0 0 0" />
+      <mass
+        value="0.33589441" />
+      <inertia
+        ixx="0.00022959"
+        ixy="-8E-08"
+        ixz="2.2E-07"
+        iyy="0.00025505"
+        iyz="1.4E-07"
+        izz="0.0001821" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j5_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_j5_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_end_differential_controller/left_j5_joint"
+    type="revolute">
+    <origin
+      xyz="0.012337 -0.00088729 -0.06916"
+      rpy="3.0698 1.5708 -0.15" />
+    <parent
+      link="left_j4_link" />
+    <child
+      link="left_j5_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_gripper_link">
+    <inertial>
+      <origin
+        xyz="3.4147E-05 -2.9226E-05 0.018451"
+        rpy="0 0 0" />
+      <mass
+        value="0.0049747" />
+      <inertia
+        ixx="4.5535E-07"
+        ixy="1.684E-11"
+        ixz="4.5027E-10"
+        iyy="4.5533E-07"
+        iyz="1.5839E-09"
+        izz="1.8931E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_gripper_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79608 0.82353 0.93725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_gripper_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_gripper_joint"
+    type="continuous">
+    <origin
+      xyz="0 0 -0.089631"
+      rpy="3.1416 0 0" />
+    <parent
+      link="left_j5_link" />
+    <child
+      link="left_gripper_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_gripper_right_link">
+    <inertial>
+      <origin
+        xyz="0.034068 0.033359 -0.03958"
+        rpy="0 0 0" />
+      <mass
+        value="0.038722" />
+      <inertia
+        ixx="1.2887E-05"
+        ixy="-7.2548E-06"
+        ixz="-1.0402E-07"
+        iyy="1.9111E-05"
+        iyz="-9.3732E-08"
+        izz="1.8316E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_gripper_left_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.84706 0.84706 0.84706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_gripper_left_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_gripper_controller/left_gripper_right_joint"
+    type="revolute">
+    <origin
+      xyz="0.015498 -0.0377 -0.11363"
+      rpy="1.5708 0 0" />
+    <parent
+      link="left_j5_link" />
+    <child
+      link="left_gripper_right_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.1"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_gripper_left_link">
+    <inertial>
+      <origin
+        xyz="-0.034067 0.033359 -0.040953"
+        rpy="0 0 0" />
+      <mass
+        value="0.038722" />
+      <inertia
+        ixx="1.2886E-05"
+        ixy="7.2541E-06"
+        ixz="-1.0399E-07"
+        iyy="1.9112E-05"
+        iyz="9.3771E-08"
+        izz="1.8316E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_gripper_right_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.84706 0.84706 0.84706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/left_gripper_right_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="left_gripper_controller/left_gripper_left_joint"
+    type="revolute">
+    <origin
+      xyz="-0.015502 -0.0377 -0.11363"
+      rpy="1.5708 0 0" />
+    <parent
+      link="left_j5_link" />
+    <child
+      link="left_gripper_left_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.1"
+      upper="3.1416"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="left_ee_link">
+  </link>
+  <joint
+    name="left_ee_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 -0.12263"
+      rpy="3.1416 0 0" />
+    <parent
+      link="left_j5_link" />
+    <child
+      link="left_ee_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="right_arm_base_link">
+    <inertial>
+      <origin
+        xyz="-2.27482846840155E-05 0.0087584556800363 -0.0110000000000009"
+        rpy="0 0 0" />
+      <mass
+        value="0.391149028202108" />
+      <inertia
+        ixx="0.000722327876229285"
+        ixy="4.37069000783219E-19"
+        ixz="1.0247452007067E-21"
+        iyy="0.000722327876229285"
+        iyz="2.16429449578772E-20"
+        izz="0.00143813660198853" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_arm_base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.847058823529412 0.847058823529412 0.847058823529412 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_arm_base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_arm_base_joint"
+    type="fixed">
+    <origin
+      xyz="-0.065 -0.105 0.015"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="right_arm_base_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="right_j0_link">
+    <inertial>
+      <origin
+        xyz="7.23E-06 0.00939751 0.05320355"
+        rpy="0 0 0" />
+      <mass
+        value="0.74459143" />
+      <inertia
+        ixx="0.00204563"
+        ixy="-1.427E-05"
+        ixz="-2E-08"
+        iyy="0.00177299"
+        iyz="0.00019441"
+        izz="0.00161223" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j0_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j0_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_j0_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0"
+      rpy="0 0 0" />
+    <parent
+      link="right_arm_base_link" />
+    <child
+      link="right_j0_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_j1_link">
+    <inertial>
+      <origin
+        xyz="-0.24293073 0.14560035 -0.03939158"
+        rpy="0 0 0" />
+      <mass
+        value="0.60526813" />
+      <inertia
+        ixx="0.00255507"
+        ixy="-0.00381742"
+        ixz="7.427E-05"
+        iyy="0.00664822"
+        iyz="-4.412E-05"
+        izz="0.0089684" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_j1_joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.059 0.076"
+      rpy="1.5708 0 0" />
+    <parent
+      link="right_j0_link" />
+    <child
+      link="right_j1_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.2"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_j2_link">
+    <inertial>
+      <origin
+        xyz="0.07703645 0.000258 0.03002747"
+        rpy="0 0 0" />
+      <mass
+        value="0.69272185" />
+      <inertia
+        ixx="0.00058831"
+        ixy="-8.96E-06"
+        ixz="4.07E-06"
+        iyy="0.00200169"
+        iyz="3.7E-07"
+        izz="0.0020126" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_j2_joint"
+    type="revolute">
+    <origin
+      xyz="-0.30446 0.18257 -0.00665"
+      rpy="0 0 0" />
+    <parent
+      link="right_j1_link" />
+    <child
+      link="right_j2_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.2"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_j3_link">
+    <inertial>
+      <origin
+        xyz="0.00931127 -3.911E-05 -0.06769541"
+        rpy="0 0 0" />
+      <mass
+        value="0.89771683" />
+      <inertia
+        ixx="0.00120614"
+        ixy="-8.47E-06"
+        ixz="-0.00036065"
+        iyy="0.00233392"
+        iyz="-5.09E-06"
+        izz="0.001687" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_j3_joint"
+    type="revolute">
+    <origin
+      xyz="0.1755 0.00013068 0.03"
+      rpy="3.1407 1.5708 0" />
+    <parent
+      link="right_j2_link" />
+    <child
+      link="right_j3_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_j4_link">
+    <inertial>
+      <origin
+        xyz="0.02277254 -3.371E-05 -0.06876905"
+        rpy="0 0 0" />
+      <mass
+        value="0.13256685" />
+      <inertia
+        ixx="0.00010884"
+        ixy="-2E-08"
+        ixz="3.9E-06"
+        iyy="9.145E-05"
+        iyz="0"
+        izz="6.141E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j4_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j4_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_end_differential_controller/right_j4_joint"
+    type="revolute">
+    <origin
+      xyz="0.068 0 -0.1131"
+      rpy="1.5708 1.5699 1.5708" />
+    <parent
+      link="right_j3_link" />
+    <child
+      link="right_j4_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_j5_link">
+    <inertial>
+      <origin
+        xyz="2.702E-05 5.745E-05 -0.08401372"
+        rpy="0 0 0" />
+      <mass
+        value="0.40340978" />
+      <inertia
+        ixx="0.00022602"
+        ixy="-8E-08"
+        ixz="-2.2E-07"
+        iyy="0.00024637"
+        iyz="-1.5E-07"
+        izz="0.00017188" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j5_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_j5_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_end_differential_controller/right_j5_joint"
+    type="revolute">
+    <origin
+      xyz="0.012369 -1.1109E-05 -0.06916"
+      rpy="3.1407 1.5708 0" />
+    <parent
+      link="right_j4_link" />
+    <child
+      link="right_j5_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_gripper_link">
+    <inertial>
+      <origin
+        xyz="-3.4156E-05 2.924E-05 0.018451"
+        rpy="0 0 0" />
+      <mass
+        value="0.0049747" />
+      <inertia
+        ixx="4.5535E-07"
+        ixy="1.6514E-11"
+        ixz="-4.5005E-10"
+        iyy="4.5533E-07"
+        iyz="-1.5842E-09"
+        izz="1.8931E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_gripper_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79608 0.82353 0.93725 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_gripper_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_gripper_joint"
+    type="revolute">
+    <origin
+      xyz="0 0 -0.089631"
+      rpy="-3.1416 0 0" />
+    <parent
+      link="right_j5_link" />
+    <child
+      link="right_gripper_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.14159265358979"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_gripper_right_link">
+    <inertial>
+      <origin
+        xyz="0.034067 0.033359 -0.034047"
+        rpy="0 0 0" />
+      <mass
+        value="0.038722" />
+      <inertia
+        ixx="1.2886E-05"
+        ixy="-7.2541E-06"
+        ixz="-1.0399E-07"
+        iyy="1.9112E-05"
+        iyz="-9.3771E-08"
+        izz="1.8316E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_gripper_left_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.84706 0.84706 0.84706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_gripper_left_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_gripper_controller/right_gripper_right_joint"
+    type="revolute">
+    <origin
+      xyz="0.015502 -0.0373 -0.11363"
+      rpy="1.5708 0 0" />
+    <parent
+      link="right_j5_link" />
+    <child
+      link="right_gripper_right_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.2"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_gripper_left_link">
+    <inertial>
+      <origin
+        xyz="-0.034068 0.033359 -0.03542"
+        rpy="0 0 0" />
+      <mass
+        value="0.038722" />
+      <inertia
+        ixx="1.2887E-05"
+        ixy="7.2548E-06"
+        ixz="-1.0402E-07"
+        iyy="1.9111E-05"
+        iyz="9.3732E-08"
+        izz="1.8316E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_gripper_right_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.84706 0.84706 0.84706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rm26_version2_engineering_model/meshes/right_gripper_right_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="right_gripper_controller/right_gripper_left_joint"
+    type="revolute">
+    <origin
+      xyz="-0.015498 -0.0373 -0.11363"
+      rpy="1.5708 0 0" />
+    <parent
+      link="right_j5_link" />
+    <child
+      link="right_gripper_left_link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-0.2"
+      upper="3.14159265358979"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="right_ee_link">
+  </link>
+  <joint
+    name="right_ee_joing"
+    type="fixed">
+    <origin
+      xyz="0 0 -0.12263"
+      rpy="-3.1407 0 0" />
+    <parent
+      link="right_j5_link" />
+    <child
+      link="right_ee_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

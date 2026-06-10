@@ -1,0 +1,32 @@
+# This config file is used by ros2_control
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    rm_mit_controller:
+      type: RM_hardware_interface/RMMitController
+
+joint_state_broadcaster:
+  ros__parameters:
+    type: joint_state_broadcaster/JointStateBroadcaster
+
+rm_mit_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMMitController
+    chainable: false
+    DeadBand: [0.01, 0.01]
+    control_joint_line: ["j1", "j2"]
+    kp: [0.5, 0.5]
+    kd: [0.0, 0.0]
+    ki: [0.00, 0.00]
+    integral_limit: [0.5, 0.5]
+    max_output: [2.0, 2.0]
+    gravity_tf:
+      enable: false
+      ground_frame: "map"
+      robot_frame: "base_link"
+      update_period: 0.02
+    time_out: 0.1

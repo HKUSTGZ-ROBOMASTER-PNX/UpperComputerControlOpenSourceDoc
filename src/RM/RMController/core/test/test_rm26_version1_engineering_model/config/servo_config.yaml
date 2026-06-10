@@ -1,0 +1,110 @@
+################################ GENERAL CONFIG ################################
+
+thread_priority: 90
+publish_period: 0.01
+
+max_expected_latency: 0.1
+
+move_group_name: arm_group
+
+end_effector_frame: j7_Link
+
+init_command_type: POSE
+
+############################# INCOMING COMMAND SETTINGS ########################
+
+## Topic names
+
+# 末端执行器在笛卡尔空间的速度命令话题 xyzrpy
+cartesian_command_in_topic: ~/delta_twist_cmds  # Topic for incoming Cartesian twist commands
+# 关节空间的速度命令话题，控制机械臂各关节的速度
+joint_command_in_topic: ~/delta_joint_cmds  # Topic for incoming joint angle commands
+
+# 末端执行器位姿命令话题
+pose_command_in_topic: ~/pose_target_cmds
+
+# 输入指令的单位类型。unitless 指令范围在 [-1:1] 之间，如同来自游戏手柄；speed_units 指令单位为 m/s 和 rad/s。
+command_in_type: "speed_units"
+
+scale:
+  # 比例因子，将输入指令转换为实际速度
+  # 对于笛卡尔空间指令，线速度的单位为 m/s，角速度的单位为 rad/s
+  # 对于关节空间指令，单位为 rad/s
+
+
+  # 如果是 speed_units 就会在输入值里面除以这个数值
+  # 如果是 unitless 就会直接乘以这个数值
+
+  linear: 1.0
+  angular: 1.0
+  joint: 1.0
+
+is_primary_planning_scene_monitor: false
+
+# 看门狗时间
+incoming_command_timeout: 0.1
+
+# twist 指令的参考系 true 末端执行器坐标系 false 基座坐标系
+apply_twist_commands_about_ee_frame: true
+
+# 位置跟踪tolerance
+pose_tracking:
+  linear: 0.0001  # meters
+  angular: 0.001  # radians
+
+############################## OUTGOING COMMAND SETTINGS #######################
+
+joint_topic: /joint_states  # Get joint states from this topic
+status_topic: ~/status  # Publish status to this topic
+command_out_topic: /arm_control_group_controller/joint_trajectory  # Publish outgoing commands here
+command_out_type: trajectory_msgs/JointTrajectory  # Type of outgoing command
+
+publish_joint_positions: true
+publish_joint_velocities: true
+publish_joint_accelerations: false
+
+############################## PLANNING SCENE MONITOR ##########################
+
+# 从 ros2 mvoeit config 中获取
+
+############################### SMOOTHING PLUGIN ###############################
+
+use_smoothing: true
+
+smoothing_filter_plugin_name: "online_signal_smoothing::ButterworthFilterPlugin"
+
+############################# COLLISION MONITOR ################################
+
+check_collisions: false
+
+# Start decelerating when a self-collision is this far [m]
+self_collision_proximity_threshold: 0.0005
+
+# Start decelerating when a collision is this far [m]
+scene_collision_proximity_threshold: 0.0005
+
+collision_check_rate: 10.0
+
+############################# SINGULARITY CHECKING #############################
+
+lower_singularity_threshold: 100.0  # Start decelerating when the condition number hits this (close to singularity)
+hard_stop_singularity_threshold: 300.0  # Stop when the condition number hits this
+leaving_singularity_threshold_multiplier: 2.0  # Multiply the hard stop limit by this when leaving singularity (see https://github.com/moveit/moveit2/pull/620)
+
+# The test vector towards singularity is scaled by this factor during singularity check
+singularity_step_scale: 0.01
+
+############################### JOINT LIMITING #################################
+
+# true 只要机械臂的任何一个关节触碰到了其位置极限（软限位），MoveIt Servo 会立即停止所有关节的运动。
+# false 只有达到极限的那个特定关节会停止运动，而其他未达极限的关节会继续响应你的指令移动。
+halt_all_joints_in_joint_mode: true
+
+# 在笛卡尔控制模式下，如果为 true，当任意关节达到极限时停止所有关节；否则仅停止达到极限的那一个关节。
+halt_all_joints_in_cartesian_mode: true
+
+# 添加到关节位置边界的缓冲区（单位与对应的关节变量相同）。大小可以为 1（应用于所有关节），也可以与活动关节组的自由度数量相同。如果移动速度较快，请增大这些值。
+joint_limit_margins: [0.0] # 这个讲的太不清楚了！！！就是弧度
+
+# 当伺服系统覆盖速度时（例如，接近奇异点时）的缩放因子。
+override_velocity_scaling_factor: 0.1

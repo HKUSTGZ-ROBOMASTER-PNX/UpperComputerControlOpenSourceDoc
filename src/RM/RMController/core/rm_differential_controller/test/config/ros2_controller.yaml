@@ -1,0 +1,82 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz
+
+    motor_left_position_controller:
+      type: RM_hardware_interface/RMPositionSpeedController
+
+    motor_right_position_controller:
+      type: RM_hardware_interface/RMPositionSpeedController
+
+    end_differential_controller:
+      type: RM_hardware_interface/RMDifferentialController
+
+end_differential_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMDifferentialController
+    motor_left: motor_left
+    motor_right: motor_right
+    chainable: false
+
+    motor_left_command_position: motor_left_position_controller/motor_left/position
+    motor_right_command_position: motor_right_position_controller/motor_right/position
+    motor_left_command_velocity: motor_left_position_controller/motor_left/velocity
+    motor_right_command_velocity: motor_right_position_controller/motor_right/velocity
+
+    gear_ratio: 0.5
+
+    pitch_joint: pitch_joint
+    roll_joint: roll_joint
+
+    zero_delta_position: 0.6
+    zero_velocity: 3.0
+    maximum_rotational_range: 6.283185307179586476925286766559
+    effort_enable_threshold: 0.5
+    zero_timeout: 10.0
+    # stable_velocity_command: 1.0
+
+
+
+motor_left_position_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMPositionSpeedController
+    joint: motor_left
+    effort_command_name: effort
+    speed_state_name: velocity
+    position_state_name: position
+    effort_state_name: effort
+    reference_timeout: 0.1
+    chainable: true
+    command_topic: speed_position_command
+
+    pos_Kp: 4.0
+    pos_Ki: 2.0
+    pos_Intergral_Limit: 1.0
+    pos_MaxOut: 4.0
+
+    vel_Kp: 2.0
+    vel_Ki: 0.1
+    vel_Intergral_Limit: 1.0
+    vel_MaxOut: 2.5
+
+motor_right_position_controller:
+  ros__parameters:
+    type: RM_hardware_interface/RMPositionSpeedController
+    joint: motor_right
+    effort_command_name: effort
+    speed_state_name: velocity
+    position_state_name: position
+    effort_state_name: effort
+    reference_timeout: 0.1
+    chainable: true
+    command_topic: speed_position_command
+
+    pos_Kp: 4.0
+    pos_Ki: 2.0
+    pos_Intergral_Limit: 1.0
+    pos_MaxOut: 4.0
+
+    vel_Kp: 2.0
+    vel_Ki: 0.1
+    vel_Intergral_Limit: 1.0
+    vel_MaxOut: 2.5

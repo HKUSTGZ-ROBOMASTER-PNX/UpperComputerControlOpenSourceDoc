@@ -1,0 +1,266 @@
+rm_zero_speed_position_controller:
+  joint: {
+    type: string,
+    default_value: "",
+    read_only: true,
+    description: "被控制的关节名称",
+  }
+
+  motor_name: {
+    type: string,
+    default_value: "",
+    read_only: true,
+    description: "电机名称，用于接口命名和topic前缀",
+  }
+
+  effort_command_name: {
+    type: string,
+    default_value: "effort",
+    read_only: true,
+    description: "力矩命令接口名",
+  }
+
+  speed_state_name: {
+    type: string,
+    default_value: "velocity",
+    read_only: true,
+    description: "速度状态接口名",
+  }
+
+  position_state_name: {
+    type: string,
+    default_value: "position",
+    read_only: true,
+    description: "位置状态接口名",
+  }
+
+  effort_state_name: {
+    type: string,
+    default_value: "effort",
+    read_only: true,
+    description: "力矩状态接口名",
+  }
+
+  motor_enable_effort_threshold: {
+    type: double,
+    default_value: 0.1,
+    description: "电机使能判断阈值，|effort| 低于此值认为电机未使能",
+    validation: { bounds<>: [0.0, 100.0] },
+  }
+
+  reference_timeout: {
+    type: double,
+    default_value: 0.1,
+    description: "看门狗超时时间s，超时后命令置零",
+  }
+
+  chainable: {
+    type: bool,
+    default_value: false,
+    description: "是否启动级联控制",
+  }
+
+  command_topic: {
+    type: string,
+    default_value: "speed_position",
+    description: "订阅的速度位置命令话题",
+  }
+
+  control_mode: {
+    type: string,
+    default_value: "position_speed",
+    description: "控制模式: position_speed(双环) 或 only_speed(纯速度)",
+  }
+
+  pos_Kp: {
+    type: double,
+    default_value: 0.0,
+    description: "位置环比例增益",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  pos_Ki: {
+    type: double,
+    default_value: 0.0,
+    description: "位置环积分增益",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  pos_Kd: {
+    type: double,
+    default_value: 0.0,
+    description: "位置环微分增益",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  pos_MaxOut: {
+    type: double,
+    default_value: 0.0,
+    description: "位置环输出限幅",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  pos_Integral_Limit: {
+    type: double,
+    default_value: 0.0,
+    description: "位置环积分限幅",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  pos_integral_segment_threshold: {
+    type: double,
+    default_value: 1.0,
+    description: "位置环分段积分误差阈值，超过此值使用分段增益",
+    validation: {bounds<>: [0.0, 100.0]},
+  }
+
+  pos_integral_segment_gain: {
+    type: double,
+    default_value: 0.5,
+    description: "位置环分段积分增益因子，|error|超过阈值时积分乘以此值",
+    validation: {bounds<>: [0.0, 1.0]},
+  }
+
+  vel_Kp: {
+    type: double,
+    default_value: 0.0,
+    description: "速度环比例增益",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  vel_Ki: {
+    type: double,
+    default_value: 0.0,
+    description: "速度环积分增益",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  vel_Kd: {
+    type: double,
+    default_value: 0.0,
+    description: "速度环微分增益",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  vel_MaxOut: {
+    type: double,
+    default_value: 0.0,
+    description: "速度环输出限幅",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  vel_Integral_Limit: {
+    type: double,
+    default_value: 0.0,
+    description: "速度环积分限幅",
+    validation: {bounds<>: [0.0, 1000.0]},
+  }
+
+  friction_coulomb: {
+    type: double,
+    default_value: 0.0,
+    description: "库伦摩擦系数",
+    validation: {bounds<>: [0.0, 100.0]},
+  }
+
+  friction_viscous: {
+    type: double,
+    default_value: 0.0,
+    description: "粘滞摩擦系数（与速度正相关）",
+    validation: {bounds<>: [0.0, 100.0]},
+  }
+
+  friction_velocity_deadband: {
+    type: double,
+    default_value: 0.001,
+    description: "摩擦零速死区阈值，|velocity|小于此值时输出0",
+    validation: {bounds<>: [0.0, 0.1]},
+  }
+
+  feedforward_torque: {
+    type: double,
+    default_value: 0.0,
+    description: "前馈力矩，直接叠加到PID输出",
+  }
+
+  pos_max: {
+    type: double,
+    default_value: 6.283185307179586,
+    description: "位置最大值",
+  }
+
+  pos_min: {
+    type: double,
+    default_value: 0.0,
+    description: "位置最小值",
+  }
+
+  zero_topic: {
+    type: string,
+    default_value: "",
+    description: "订阅的标零触发话题（std_msgs/msg/Bool），收到 true 开始标零流程",
+  }
+  force_zero_topic: {
+    type: string,
+    default_value: "",
+    description: "订阅的强制标零话题（std_msgs/msg/Bool），收到 true 时把当前角度视作零位并写入偏置",
+  }
+
+  is_zero_topic: {
+    type: string,
+    default_value: "",
+    description: "发布标零状态(Int8:-1=fail,0=in_progress,1=ok)的topic",
+  }
+
+  zero_position: {
+    type: double,
+    default_value: 0.0,
+    description: "标零成功后参考位置(rad)",
+  }
+
+  zero_timeout: {
+    type: double,
+    default_value: 5.0,
+    description: "标零单次尝试超时时间s",
+    validation: {bounds<>: [0.1, 60.0]},
+  }
+
+  zero_position_tolerance: {
+    type: double,
+    default_value: 0.001,
+    description: "标零位置容差(rad)",
+    validation: {bounds<>: [0.0, 0.1]},
+  }
+
+  zero_velocity_threshold: {
+    type: double,
+    default_value: 0.5,
+    description: "标零速度阈值，|velocity|小于此值认为稳定",
+    validation: {bounds<>: [0.0, 10.0]},
+  }
+
+  zero_effort: {
+    type: double,
+    default_value: 1.0,
+    description: "标零力矩，驱动电机旋转至机械限位进行堵转标零",
+    # validation: {bounds<>: [0.0, 100.0]},
+  }
+
+  zero_stable_count: {
+    type: int,
+    default_value: 50,
+    description: "标零位置稳定计数，累计N次读数均在容差内认为标零成功",
+    validation: {bounds<>: [1, 10000]},
+  }
+
+  auto_zero_on_start: {
+    type: bool,
+    default_value: true,
+    description: "启动时是否自动执行标零",
+  }
+
+  debug_mode: {
+    type: bool,
+    default_value: false,
+    description: "调试模式，打开后pub ref/state",
+  }

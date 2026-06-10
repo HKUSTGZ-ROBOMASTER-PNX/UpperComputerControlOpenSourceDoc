@@ -1,0 +1,8 @@
+<library path="rm_bool_trigger_service_caller_component">
+    <class
+        name="rm_bool_trigger_service_caller/RmBoolTriggerServiceCaller"
+        type="rm_bool_trigger_service_caller::RmBoolTriggerServiceCaller"
+        base_class_type="rclcpp_components::NodeFactory">
+        <description>Calls a std_srvs/Trigger service when a subscribed Bool topic receives true.</description>
+    </class>
+</library>

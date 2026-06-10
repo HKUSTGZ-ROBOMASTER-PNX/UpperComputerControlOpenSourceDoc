@@ -1,0 +1,80 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="j0j3_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can7</param>
+            <param name="enable_topic">/enable_custom</param>
+            <param name="zero_topic">/zero_custom</param>
+        </hardware>
+
+        <joint name="control_j0">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C610</param>
+            <param name="offset">-3.14</param>
+            <param name="no_skip">true</param>
+        </joint>
+
+        <joint name="control_j1">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">2</param>
+            <param name="motor_type">C610</param>
+            <param name="offset">-3.14</param>
+            <param name="no_skip">true</param>
+        </joint>
+
+        <joint name="control_j2">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">3</param>
+            <param name="motor_type">C610</param>
+            <param name="offset">3.14</param>
+            <param name="reverse">true</param>
+            <param name="no_skip">true</param>
+        </joint>
+
+        <joint name="control_j3">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">4</param>
+            <param name="motor_type">C610</param>
+            <param name="offset">-3.14</param>
+            <param name="no_skip">true</param>
+        </joint>
+
+    </ros2_control>
+
+    <ros2_control name="j4j5_hardware" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can5</param>
+            <param name="enable_topic">/enable_custom</param>
+            <param name="zero_topic">/zero_custom</param>
+        </hardware>
+
+        <joint name="control_j4">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C610</param>
+            <param name="offset">3.14</param>
+            <param name="reverse">true</param>
+            <param name="no_skip">true</param>
+        </joint>
+
+        <joint name="control_j5">
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">2</param>
+            <param name="motor_type">C610</param>
+            <param name="offset">-3.14</param>
+            <param name="no_skip">true</param>
+        </joint>
+
+    </ros2_control>
+
+</robot>

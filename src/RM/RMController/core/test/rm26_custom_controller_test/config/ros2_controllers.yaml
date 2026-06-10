@@ -1,0 +1,13 @@
+custom_controller:
+
+  controller_manager:
+    ros__parameters:
+      update_rate: 30  # Hz
+
+      joint_state_broadcaster:
+        type: joint_state_broadcaster/JointStateBroadcaster
+
+  joint_state_broadcaster:
+    ros__parameters:
+      type: joint_state_broadcaster/JointStateBroadcaster
+      frame_id: control_base_link

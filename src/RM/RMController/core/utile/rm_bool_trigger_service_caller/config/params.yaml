@@ -1,0 +1,7 @@
+/**:
+    ros__parameters:
+        input_topic: "/example_trigger_input"
+        service_name: "/example_trigger_service"
+        subscription_queue_size: 10
+        wait_for_service_timeout_sec: 2.0
+        service_response_timeout_sec: 5.0

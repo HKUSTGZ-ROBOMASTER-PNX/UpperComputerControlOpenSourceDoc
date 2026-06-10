@@ -1,0 +1,20 @@
+rm_ecat2can_slave:
+  can_ports: {
+    type: string_array,
+    read_only: true,
+    description: "和channals配合使用，指定每个CAN总线使用的物理接口名称。 \
+                  例如：['can0', 'can1']"
+  }
+
+  channels: {
+    type: int_array,
+    read_only: true,
+    description: "指定每个CAN总线的通道号。 \
+                  例如：对于两个CAN总线，可以使用[0, 1]表示第一个和第二个通道。"
+  }
+
+  # max_message_size: {
+  #   type: int,
+  #   default_value: 17,
+  #   description: "指定每次通信最多多少个CAN消息。"
+  # }

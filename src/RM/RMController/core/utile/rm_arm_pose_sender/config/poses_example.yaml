@@ -1,0 +1,71 @@
+right_arm_pose_sender:
+  ros__parameters:
+    # 关节名称（必须与控制器一致）
+    joint_names: 
+      - right_j0
+      - right_j1
+      - right_j2
+      - right_j3
+      - right_end_differential_controller/right_j4
+      - right_end_differential_controller/right_j5
+    
+    # 预设姿态（pose_name: [q1, q2, q3, q4, q5, q6]）
+    # 所有角度单位为弧度
+    poses:
+      names: ["home", "pass_fluctuate"]
+
+      # 零位姿态
+      home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      
+      # 准备姿态
+      pass_fluctuate: [0.0, 0.3, 0.0, 0.0, 0.0, 0.0]
+    
+    # 轨迹执行时长（秒）
+    duration: 2.0
+    
+    # 频率限制（Hz）- 0 表示无限制
+    # 设置为 1.0 表示每秒最多触发一次
+    rate_limit: 1.0
+    
+    # 话题前缀（触发话题格式：<topic_prefix>/<pose_name>/trigger）
+    # topic_prefix: "~"
+    
+    # 命令发布话题
+    command_topic: "/right_arm_control_group_controller/joint_trajectory"
+
+left_arm_pose_sender:
+  ros__parameters:
+    # 关节名称（必须与控制器一致）
+    joint_names: 
+      - left_j0
+      - left_j1
+      - left_j2
+      - left_j3
+      - left_end_differential_controller/left_j4
+      - left_end_differential_controller/left_j5
+    
+    # 预设姿态（pose_name: [q1, q2, q3, q4, q5, q6]）
+    # 所有角度单位为弧度
+    poses:
+
+      names: ["home", "pass_fluctuate"]
+      # 零位姿态
+      home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      
+      # 准备姿态
+      pass_fluctuate: [0.0, 0.3, 0.0, 0.0, 0.0, 0.0]
+    
+    # 轨迹执行时长（秒）
+    duration: 2.0
+    
+    # 频率限制（Hz）- 0 表示无限制
+    # 设置为 1.0 表示每秒最多触发一次
+    rate_limit: 1.0
+    
+    # 话题前缀（触发话题格式：<topic_prefix>/<pose_name>/trigger）
+    # topic_prefix: "/"
+    
+    # 命令发布话题
+    command_topic: "/left_arm_control_group_controller/joint_trajectory"
+
+# ros2 topic pub --once arm_pose/pass_fluctuate/trigger std_msgs/msg/Bool "{data: true}"

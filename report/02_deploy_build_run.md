@@ -65,14 +65,19 @@ rosdep update
 
 ## 3. 工作区组织
 
-建议使用两个独立 colcon workspace：`ecat_interface-main` 单独编译，RM 控制框架单独编译。这样可以把底层通信桥接服务和整车上位机控制框架分开部署，也避免 `ecat_interface-main` 与 `RMHardwearInterface` 中重复的 `candriver` 包名互相影响。
+建议使用两个独立 colcon workspace：`ecat_interface` 单独编译，RM 控制框架单独编译。这样可以把底层通信桥接服务和整车上位机控制框架分开部署，也避免 `ecat_interface` 与 `RMHardwearInterface` 中重复的 `candriver` 包名互相影响。
+
+下面假设当前开源仓库已经克隆到本机，并把仓库内 `src/` 路径记为 `RM26_SOURCE_ROOT`：
+
+```bash
+export RM26_SOURCE_ROOT=/path/to/rm26_upper_control_opensource_report/src
+```
 
 工作区 1 只放 ecat_interface：
 
 ```bash
 mkdir -p ~/rm26_ecat_ws/src
-cd ~/rm26_ecat_ws/src
-unzip /path/to/ecat_interface-main.zip
+ln -s "$RM26_SOURCE_ROOT/ecat_interface" ~/rm26_ecat_ws/src/ecat_interface
 ```
 
 目录结构：
@@ -80,21 +85,16 @@ unzip /path/to/ecat_interface-main.zip
 ```text
 ~/rm26_ecat_ws/
   src/
-    ecat_interface-main/
+    ecat_interface/
 ```
 
 工作区 2 放 RM 上位机控制框架：
 
 ```bash
 mkdir -p ~/rm26_upper_ws/src/RM
-cd ~/rm26_upper_ws/src/RM
-unzip /path/to/RMHardwearInterface-20260609-opensource.zip
-unzip /path/to/RMController-20260609-opensource.zip
-unzip /path/to/RMManager-20260609-opensource.zip
-
-mv RMHardwearInterface-20260609-opensource RMHardwearInterface
-mv RMController-20260609-opensource RMController
-mv RMManager-20260609-opensource RMManager
+ln -s "$RM26_SOURCE_ROOT/RM/RMHardwearInterface" ~/rm26_upper_ws/src/RM/RMHardwearInterface
+ln -s "$RM26_SOURCE_ROOT/RM/RMController" ~/rm26_upper_ws/src/RM/RMController
+ln -s "$RM26_SOURCE_ROOT/RM/RMManager" ~/rm26_upper_ws/src/RM/RMManager
 ```
 
 目录结构：
@@ -108,9 +108,9 @@ mv RMManager-20260609-opensource RMManager
       RMManager/
 ```
 
-这些目录内部都已经是 ROS 2 package 集合，colcon 可以递归发现包。
+这些目录内部都已经是 ROS 2 package 集合，colcon 可以递归发现包。若不希望工作区通过符号链接引用仓库源码，可以把上面的 `ln -s` 换成 `cp -a` 做一份独立副本。
 
-`ecat_interface-main` 是为了适配战队后续 ecat2can 硬件开源而提供的通信桥接层。当前没有 EtherCAT-CAN 硬件时，可以先使用 Sland CAN、slcan 或原生 SocketCAN 设备替代；后续 ecat2can 硬件开源后，再把工作区 1 作为独立通信服务接入整车，尽请期待。
+`ecat_interface` 是为了适配战队后续 ecat2can 硬件开源而提供的通信桥接层。当前没有 EtherCAT-CAN 硬件时，可以先使用 Sland CAN、slcan 或原生 SocketCAN 设备替代；后续 ecat2can 硬件开源后，再把工作区 1 作为独立通信服务接入整车，尽请期待。
 
 ## 4. 安装依赖并构建
 

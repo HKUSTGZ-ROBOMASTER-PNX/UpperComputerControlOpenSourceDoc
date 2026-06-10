@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can0</param>
+            <param name="enable_topic">enable_topic</param>
+            <param name="zero_topic">zero</param>
+            <param name="debug">true</param>
+        </hardware>
+
+
+        <joint name="joint_1">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">false</param>
+
+        </joint>
+
+        <joint name="joint_2">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">2</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">false</param>
+
+        </joint>
+
+        <joint name="joint_3">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">5</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">false</param>
+
+            <param name="reduction_ratio">36</param>
+
+        </joint>
+
+        <joint name="joint_4">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">6</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">false</param>
+
+            <param name="reduction_ratio">36</param>
+
+        </joint>
+
+
+    </ros2_control>
+</robot>

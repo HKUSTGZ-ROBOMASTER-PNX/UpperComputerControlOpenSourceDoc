@@ -1,0 +1,168 @@
+rm26_auto_up_bench:
+    trigger_service_name:
+        {
+            type: string,
+            default_value: "~/trigger",
+            description: "Trigger service name for starting the auto up bench pipeline",
+        }
+
+    action_name:
+        {
+            type: string,
+            default_value: "~/execute",
+            description: "Action name for starting and tracking the auto up bench pipeline",
+        }
+
+    arm_support_service_name:
+        {
+            type: string,
+            default_value: "~/arm_support",
+            description: "External Trigger service used to command arm support before climbing",
+        }
+
+    arm_support_wait_for_service_timeout_sec:
+        {
+            type: double,
+            default_value: 2.0,
+            description: "Maximum time to wait for the arm support service to appear",
+        }
+
+    arm_support_response_timeout_sec:
+        {
+            type: double,
+            default_value: 5.0,
+            description: "Maximum time to wait for the arm support service response",
+        }
+
+    get_chassis_control_source_list_service_name:
+        {
+            type: string,
+            default_value: "/remote_controller/get_chassis_control_source_list",
+            description: "Service used to query the available chassis control source list",
+        }
+
+    get_current_chassis_control_source_service_name:
+        {
+            type: string,
+            default_value: "/remote_controller/get_current_chassis_control_source",
+            description: "Service used to query the current chassis control source",
+        }
+
+    set_current_chassis_control_source_service_name:
+        {
+            type: string,
+            default_value: "/remote_controller/set_current_chassis_control_source",
+            description: "Service used to switch the current chassis control source",
+        }
+
+    chassis_control_source_wait_for_service_timeout_sec:
+        {
+            type: double,
+            default_value: 2.0,
+            description: "Maximum time to wait for chassis control source services to appear",
+        }
+
+    chassis_control_source_response_timeout_sec:
+        {
+            type: double,
+            default_value: 5.0,
+            description: "Maximum time to wait for chassis control source service responses",
+        }
+
+    wait_after_arm_support_sec:
+        {
+            type: double,
+            default_value: 0.0,
+            description: "Wait time after arm support succeeds and before the first chassis motion",
+        }
+
+    chassis_twist_topic:
+        {
+            type: string,
+            default_value: "~/chassis_twist",
+            description: "Topic used to publish geometry_msgs/TwistStamped chassis commands and the target chassis control source name",
+        }
+
+    chassis_twist_frame_id:
+        {
+            type: string,
+            default_value: "base_link",
+            description: "frame_id used in geometry_msgs/TwistStamped chassis commands",
+        }
+
+    twist_publish_rate_hz:
+        {
+            type: double,
+            default_value: 20.0,
+            description: "Publish rate for the two timed Twist motion stages",
+        }
+
+    first_motion_twist:
+        {
+            type: double_array,
+            default_value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            description: "First chassis motion TwistStamped.twist [lx, ly, lz, ax, ay, az]",
+        }
+
+    first_motion_duration_sec:
+        {
+            type: double,
+            default_value: 0.0,
+            description: "Duration of the first chassis motion stage",
+        }
+
+    arm_raise_topic:
+        {
+            type: string,
+            default_value: "/arm_pose_sender/pass_step/trigger",
+            description: "Bool topic that receives true once to trigger arm raise after the first chassis motion",
+        }
+
+    wait_after_arm_raise_sec:
+        {
+            type: double,
+            default_value: 0.0,
+            description: "Wait time after triggering arm raise and before enabling rear support",
+        }
+
+    rear_support_enable_topics:
+        {
+            type: string_array,
+            default_value: ["~/rear_support_enable"],
+            description: "Bool topics that receive true once to enable rear support",
+        }
+
+    wait_after_rear_support_enable_sec:
+        {
+            type: double,
+            default_value: 0.0,
+            description: "Wait time after enabling rear support and before the second chassis motion",
+        }
+
+    second_motion_twist:
+        {
+            type: double_array,
+            default_value: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            description: "Second chassis motion TwistStamped.twist [lx, ly, lz, ax, ay, az]",
+        }
+
+    second_motion_duration_sec:
+        {
+            type: double,
+            default_value: 0.0,
+            description: "Duration of the second chassis motion stage",
+        }
+
+    rear_support_retract_topics:
+        {
+            type: string_array,
+            default_value: ["~/rear_support_retract"],
+            description: "Bool topics that receive true once to retract rear support",
+        }
+
+    arm_home_topic:
+        {
+            type: string,
+            default_value: "/arm_pose_sender/home/trigger",
+            description: "Bool topic that receives true once to trigger arm return-home after rear support retract",
+        }

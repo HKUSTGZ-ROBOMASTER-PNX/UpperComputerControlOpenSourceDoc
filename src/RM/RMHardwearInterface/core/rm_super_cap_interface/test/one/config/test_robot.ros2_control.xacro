@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_CanDeviceHardwareInterface</plugin>
+            <param name="can_port">can3</param>
+            <param name="enable_topic">enable_topic</param>
+            <param name="zero_topic">zero</param>
+            <param name="debug">true</param>
+        </hardware>
+
+
+        <joint name="joint_1">
+
+            <param name="type">RM_hardware_interface/DJIMotor</param>
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">false</param>
+
+        </joint>
+
+        <sensor name="power_sensor">
+
+            <param name="type">RM_hardware_interface/RMSuperCap</param>
+
+            <param name="can_id">0xB4</param>
+            <param name="send_can_id">0xC5</param>
+            <param name="power_limit">45</param>
+            <param name="debug">true</param>
+
+        </sensor>
+
+
+    </ros2_control>
+</robot>

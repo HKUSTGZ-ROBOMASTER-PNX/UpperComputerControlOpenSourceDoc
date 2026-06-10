@@ -1,0 +1,27 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: rm26_version3_engineering_model
+    relative_path: urdf/rm26_version3_engineering_model.urdf
+  srdf:
+    relative_path: config/rm26_version3_engineering_model.srdf
+  package_settings:
+    author_name: lqx
+    author_email: 183842220@qq.com
+    generated_timestamp: 1766653997
+  control_xacro:
+    command:
+      - position
+      - velocity
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+      - velocity
+    state:
+      - position
+      - velocity

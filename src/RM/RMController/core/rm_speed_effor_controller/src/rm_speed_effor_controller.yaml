@@ -1,0 +1,126 @@
+rm_speed_effor_controller:
+  reference_timeout: {
+    type: double,
+    default_value: 0.0,
+    description: "看门狗，在指定时间内没有收到消息就直接将命令置零单位是s",
+  }
+
+  joint: {
+    type: string_array,
+    read_only: true,
+    description: "被控制的关节名称",
+  }
+
+  effort_command_name: {
+    type: string_array,
+    default_value: [],
+    description: "力矩接口的名字，如果为空则使用 joint_name/effort自动推导 ，否则必须和 joint 一一对应",
+  }
+
+  speed_state_name: {
+    type: string_array,
+    default_value: [],
+    description: "速度接口的名字，如果为空则使用 joint_name/velocity自动推导 ，否则必须和 joint 一一对应",
+  }
+
+  effort_state_name: {
+    type: string_array,
+    default_value: [],
+    description: "力矩接口的名字，如果为空则使用 joint_name/effort自动推导 ，否则必须和 joint 一一对应",
+  }
+
+  chainable: {
+    type: bool_array,
+    default_value: [],
+    description: "是否打开级联控制，如果是则将会结束监听话题，并且不再订阅命令，某个关节是否打开级联控制由对应位置的值决定，默认为false。如果为空则对所有关节使用false，如果是只有一个值则对所有关节使用同样的值",
+  }
+
+  command_topic: {
+    type: string,
+    default_value: "",
+    description: "订阅的速度命令话题，command类型为 std_msgs/Float32MultiArray，顺序和 joint 一一对应。如果没有，就使用 ${controller_name}/speed_command 作为默认值。同时会创建 ${command_topic}/joint_name 话题用于接受当前命令的速度值，类型为 std_msgs/Float32 优先级高于 command_topic",
+  }
+
+  Kp : {
+    type: double_array,
+    default_value: [],
+    description: "比例增益，如果为空则对所有关节使用0.0",
+  }
+
+  Ki : {
+    type: double_array,
+    default_value: [],
+    description: "积分增益，如果为空则对所有关节使用0.0",
+  }
+
+  Kd : {
+    type: double_array,
+    default_value: [],
+    description: "微分增益，如果为空则对所有关节使用0.0",
+  }
+
+  MaxOut : {
+    type: double_array,
+    default_value: [],
+    description: "输出限幅，如果为空则对所有关节使用0.0",
+  }
+
+  DeadBand : {
+    type: double_array,
+    default_value: [],
+    description: "死区",
+  }
+
+  IntegralLimit : {
+    type: double_array,
+    default_value: [],
+    description: "积分限幅，如果为空则对所有关节使用0.0",
+  }
+
+  CoefA : {
+    type: double_array,
+    default_value: [],
+    description: "变速积分限幅A 当积分误差大于该值时，积分清零，如果 error_limit_B >= error_limit_A 则表示不启用该功能",
+  }
+
+  CoefB : {
+    type: double_array,
+    default_value: [],
+    description: "变速积分限幅B 当积分误差小于该值时，积分按正常速度累加，如果 error_limit_B >= error_limit_A 则表示不启用该功能",
+  }
+
+  front_feed : {
+    type: double_array,
+    default_value: [],
+    description: "前馈增益，会按照PID方向加上对应的值，默认为0.0",
+  }
+
+  static_friction: {
+    type: double_array,
+    default_value: [],
+    description: "静摩擦力补偿，在速度为0.0时不会生效",
+  }
+
+  friction_co: {
+    type: double_array,
+    default_value: [],
+    description: "旋转摩擦系数，会按照速度方向加上对应的值，默认为0.0，使用的公式为 friction_co * sign(velocity) ，配合 static_friction 可以实现摩擦力补偿",
+  }
+
+  velocity_state_cutoff_hz: {
+    type: double_array,
+    default_value: [],
+    description: "速度状态一阶低通滤波截止频率，单位Hz。为空时对所有关节使用0.0；小于等于0.0表示旁路不过滤；单个值会扩展到所有关节",
+  }
+
+  derivative_only_on_measurement: {
+    type: bool_array,
+    default_value: [],
+    description: "微分项是否只作用在测量值上，如果为空则对所有关节使用false",
+  }
+
+  debug_mode: {
+    type: bool,
+    default_value: false,
+    description: "是否开启调试模式，开启后会发布调试话题",
+  }

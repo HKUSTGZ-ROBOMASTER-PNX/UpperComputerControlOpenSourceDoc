@@ -1,0 +1,16 @@
+build/
+.vscode/
+.idea/
+log/
+install/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.swp
+*.swo
+*~
+*.ikcache
+rosbag*
+.sisyphus/

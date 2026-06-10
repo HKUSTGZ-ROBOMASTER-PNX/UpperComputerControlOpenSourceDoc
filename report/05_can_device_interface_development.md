@@ -5,7 +5,7 @@
 ## 1. 基类位置
 
 ```text
-RMHardwearInterface-20260609-opensource/
+src/RM/RMHardwearInterface/
   core/rm_candevice_hardware_interface/include/
     rm_candevice_hardware_interface/can_device_interface.hpp
 ```

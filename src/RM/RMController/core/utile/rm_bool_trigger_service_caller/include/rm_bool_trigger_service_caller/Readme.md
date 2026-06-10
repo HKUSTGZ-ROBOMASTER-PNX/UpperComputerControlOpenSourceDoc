@@ -1,0 +1,3 @@
+# rm_bool_trigger_service_caller
+
+只会在下降沿触发

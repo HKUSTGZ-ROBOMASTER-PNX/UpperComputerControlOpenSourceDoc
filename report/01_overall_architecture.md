@@ -37,10 +37,10 @@ SocketCAN can0..canN  (当前 CAN 设备接入方式)
 
 | 仓库 | 在整车中的角色 | 与其他仓库的连接方式 |
 | --- | --- | --- |
-| `RMController-20260609-opensource` | 整车 launch、机器人模型、ros2_control controller、机械臂/底盘应用节点 | 通过 `control.launch.py` 组织全系统；在 URDF/xacro 中引用硬件插件；在 controller YAML 中配置控制链；通过 ROS topic/service/action 接收 `RMManager` 提供的裁判/遥控输入 |
-| `RMHardwearInterface-20260609-opensource` | ros2_control 硬件抽象与 CAN 设备抽象 | 被 `RMController` 的 `<ros2_control>` 配置加载；向 controller 暴露 state/command interface；向下把这些接口映射到当前 CAN 设备使用的 Linux SocketCAN 口 |
-| `RMManager-20260609-opensource` | 裁判系统、图传链路、遥控器、UI 通信 | 被 `RMController` 的整车 launch 拉起；把串口数据转为 ROS topic；接收 UI/自定义消息后写回裁判系统或图传链路 |
-| `ecat_interface-main` | EtherCAT-CAN 桥接与 vcan 管理 | 不直接参与 ros2_control 插件加载；它在运行时提供或桥接 `can0..canN` 这类 SocketCAN 接口，供 `RMHardwearInterface` 读写 |
+| `src/RM/RMController` | 整车 launch、机器人模型、ros2_control controller、机械臂/底盘应用节点 | 通过 `control.launch.py` 组织全系统；在 URDF/xacro 中引用硬件插件；在 controller YAML 中配置控制链；通过 ROS topic/service/action 接收 `RMManager` 提供的裁判/遥控输入 |
+| `src/RM/RMHardwearInterface` | ros2_control 硬件抽象与 CAN 设备抽象 | 被 `RMController` 的 `<ros2_control>` 配置加载；向 controller 暴露 state/command interface；向下把这些接口映射到当前 CAN 设备使用的 Linux SocketCAN 口 |
+| `src/RM/RMManager` | 裁判系统、图传链路、遥控器、UI 通信 | 被 `RMController` 的整车 launch 拉起；把串口数据转为 ROS topic；接收 UI/自定义消息后写回裁判系统或图传链路 |
+| `src/ecat_interface` | EtherCAT-CAN 桥接与 vcan 管理 | 不直接参与 ros2_control 插件加载；它在运行时提供或桥接 `can0..canN` 这类 SocketCAN 接口，供 `RMHardwearInterface` 读写 |
 
 整车主入口在 `RMController` 中：
 
@@ -52,7 +52,7 @@ RMController/control.launch.py
         +--> 通过 robot_description 加载 RMHardwearInterface 仓库中的硬件插件
 ```
 
-因此，`RMController` 是运行编排中心，但它不直接碰 CAN 帧；`RMHardwearInterface` 是 ros2_control 与设备通信之间的适配层，但它不关心裁判系统；`RMManager` 提供比赛系统和遥控输入，但不直接拥有硬件资源；`ecat_interface-main` 位于更底层，只负责让 `can0..canN` 最终连到真实 CAN 总线。
+因此，`RMController` 是运行编排中心，但它不直接碰 CAN 帧；`RMHardwearInterface` 是 ros2_control 与设备通信之间的适配层，但它不关心裁判系统；`RMManager` 提供比赛系统和遥控输入，但不直接拥有硬件资源；`ecat_interface` 位于更底层，只负责让 `can0..canN` 最终连到真实 CAN 总线。
 
 仓库之间最关键的两条运行时边界是：
 
@@ -65,12 +65,12 @@ RMController 的 robot_description/controller 配置
   -- pluginlib + ros2_control state/command/reference interface -->
 RMHardwearInterface
   -- SocketCAN can0..canN -->
-ecat_interface-main / Sland CAN / 原生 SocketCAN 设备
+ecat_interface / Sland CAN / 原生 SocketCAN 设备
   -- 物理 CAN -->
 电机、IMU、超级电容等 CAN 设备
 ```
 
-`ecat_interface-main` 和 Sland CAN 是同一位置的两种替代路径：整车控制框架只看到 `can_port`，例如 v3 模型中把底盘、云台/辅助机构、机械臂不同 CAN 段分别配置到 `can0`、`can1`、`can2`、`can3`。这些接口可以来自 ecat2can 创建/桥接的 vcan，也可以来自 Sland CAN 这类 USB2CAN 设备注册出的 SocketCAN 口。对于上层 controller 来说，通信链路的变化不应改变它声明和使用的 joint/sensor/gpio interface。
+`ecat_interface` 和 Sland CAN 是同一位置的两种替代路径：整车控制框架只看到 `can_port`，例如 v3 模型中把底盘、云台/辅助机构、机械臂不同 CAN 段分别配置到 `can0`、`can1`、`can2`、`can3`。这些接口可以来自 ecat2can 创建/桥接的 vcan，也可以来自 Sland CAN 这类 USB2CAN 设备注册出的 SocketCAN 口。对于上层 controller 来说，通信链路的变化不应改变它声明和使用的 joint/sensor/gpio interface。
 
 ## 3. 控制周期
 

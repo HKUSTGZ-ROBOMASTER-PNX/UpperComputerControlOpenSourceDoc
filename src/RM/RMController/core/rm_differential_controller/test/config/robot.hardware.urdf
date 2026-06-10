@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_DJIMotorHardwareInterface</plugin>
+            <param name="can_port">can2</param>
+            <param name="enable_topic">enable_arm</param>
+        </hardware>
+
+        <joint name="motor_left">
+
+            <param name="can_id">3</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">false</param>
+
+            <command_interface name="effort"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+            <state_interface name="effort"/>
+            <param name="reduction_ratio">36</param>
+
+        </joint>
+
+        <joint name="motor_right">
+
+            <param name="can_id">1</param>
+            <param name="motor_type">C610</param>
+            <param name="reverse">false</param>
+
+            <command_interface name="effort"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+            <state_interface name="effort"/>
+            <param name="reduction_ratio">36</param>
+
+        </joint>
+
+    </ros2_control>
+
+    <!-- <ros2_control name="differential_controller_hardwareinterface_test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/DifferentialControllerHardwareInterface</plugin>
+            <param name="source_roll_joint">roll_joint</param>
+            <param name="source_pitch_joint">pitch_joint</param>
+
+            <param name="target_roll_joint">roll_joint</param>
+            <param name="target_pitch_joint">pitch_joint</param>
+
+            <param name="controller_name">test_differential_controller</param>
+        </hardware>
+
+    </ros2_control> -->
+
+</robot>

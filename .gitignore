@@ -4,11 +4,12 @@ _source/
 _remote_verify/
 review/tmp/
 
-build/
-install/
-log/
+/build/
+/install/
+/log/
+*.log
+/src/ecat_interface/script/log/
 
 .colcon/
 __pycache__/
 *.pyc
-

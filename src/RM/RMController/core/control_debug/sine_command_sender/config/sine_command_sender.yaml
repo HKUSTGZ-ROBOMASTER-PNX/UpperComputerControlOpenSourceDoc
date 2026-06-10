@@ -1,0 +1,13 @@
+# 正弦命令发送器配置文件
+sine_command_sender:
+  ros__parameters:
+    # 正弦波参数
+    amplitude: 10.0          # 振幅
+    frequency: 1.5          # 频率 (Hz)
+    offset: 0.0             # 偏移值 (直流分量)
+    phase: 0.0              # 相位 (rad)
+
+    # 发送参数
+    publish_frequency: 100.0  # 发送频率 (Hz)
+    topic_name: "/speed/fl_joint" # 发送的主题名
+    message_type: "float32"    # 消息类型 (float32 或 float64)

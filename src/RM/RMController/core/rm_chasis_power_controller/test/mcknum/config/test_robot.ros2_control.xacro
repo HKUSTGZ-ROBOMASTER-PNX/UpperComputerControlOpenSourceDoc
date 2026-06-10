@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="test_robot_control" type="system">
+        <hardware>
+            <plugin>RM_hardware_interface/RM_MixtureMotorHardwearInterface</plugin>
+            <param name="can_port">can0</param>
+            <param name="enable_topic">/enable_chasis</param>
+            <param name="zero_topic">zero</param>
+        </hardware>
+
+        <joint name="wheel_fl_joint">
+
+            <param name="type">DJI</param>
+
+            <param name="can_id">4</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">false</param>
+
+        </joint>
+
+        <joint name="wheel_fr_joint">
+
+            <param name="type">DJI</param>
+            <param name="can_id">3</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+
+        </joint>
+
+        <joint name="wheel_rl_joint">
+
+            <param name="type">DJI</param>
+            <param name="can_id">1</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">false</param>
+
+        </joint>
+
+        <joint name="wheel_rr_joint">
+
+            <param name="type">DJI</param>
+            <param name="can_id">2</param>
+            <param name="motor_type">C620</param>
+            <param name="reverse">true</param>
+
+        </joint>
+
+    </ros2_control>
+</robot>

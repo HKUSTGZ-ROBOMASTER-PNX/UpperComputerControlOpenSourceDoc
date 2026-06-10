@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rm_engineering_model">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import rm26_version1_engineering_model urdf file -->
+    <xacro:include filename="$(find rm26_version1_engineering_model)/urdf/rm26_version1_engineering_model.urdf" />
+
+    <xacro:if value="${'$(arg use_mock_hardware)' == 'true'}">
+        <xacro:include filename="rm26_version1_engineering_model.ros2_control.mock.xacro" />
+    </xacro:if>
+    <xacro:unless value="${'$(arg use_mock_hardware)' == 'true'}">
+        <xacro:include filename="rm26_version1_engineering_model.ros2_control.xacro" />
+    </xacro:unless>
+
+</robot>

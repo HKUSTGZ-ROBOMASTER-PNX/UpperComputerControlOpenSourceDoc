@@ -1,0 +1,100 @@
+controller_manager:
+    ros__parameters:
+        update_rate: 1000  # Hz
+
+        roll_position_controller:
+            type: RM_hardware_interface/RMPositionSpeedController
+
+        pitch_position_controller:
+            type: RM_hardware_interface/RMPositionSpeedController
+
+        half_differential_controller:
+            type: RM_hardware_interface/RMHalfDifferentialEffortController
+
+half_differential_controller:
+    ros__parameters:
+        roll_motor: roll_motor
+        pitch_motor: pitch_motor
+        chainable: true
+        debug_mode: true
+        roll_motor_state_velocity_low_pass_coefficient: 1.0
+        pitch_motor_state_velocity_low_pass_coefficient: 1.0
+
+        k_roll: 2.0
+        k_pitch: 1.0
+        k_pitch_roll_radius: 1.0
+
+        roll_joint: roll_joint
+        roll_joint_inverse: false
+        pitch_joint: pitch_joint
+        pitch_joint_inverse: false
+
+        roll_joint_torque_transfer_coefficient: 1.0
+        pitch_joint_torque_transfer_coefficient: 1.0
+
+        zero_effort_roll_motor: -0.2
+        zero_effort_pitch_motor: 1.0
+
+        zero_enable_check_enabled: true
+        zero_roll_motor_enable_effort_threshold: 0.01
+        zero_pitch_motor_enable_effort_threshold: 0.01
+
+        maximum_rotational_range: 6.283185307179586476925286766559
+        zero_timeout: 5.0
+        zero_position_tolerance: 0.001
+        zero_effort_threshold: 0.5
+        zero_stable_count: 500
+        auto_zero_on_start: true
+
+        zero_roll_position: 0.0
+        zero_pitch_position: 1.5707963267948966192313216916
+
+        time_out: 0.5
+        max_roll_motor_effort_command: 0.0
+        max_pitch_motor_effort_command: 0.0
+
+roll_position_controller:
+    ros__parameters:
+        type: RM_hardware_interface/RMPositionSpeedController
+        joint: half_differential_controller/roll_joint
+        effort_command_name: effort
+        speed_state_name: velocity
+        position_state_name: position
+        effort_state_name: effort
+        reference_timeout: 1.0
+        chainable: false
+        debug_mode: true
+        command_topic: ~/speed_position_command
+
+        pos_Kp: 6.0
+        pos_Ki: 0.0
+        pos_Intergral_Limit: 0.0
+        pos_MaxOut: 10.0
+
+        vel_Kp: 6.0
+        vel_Ki: 0.1
+        vel_Intergral_Limit: 1.0
+        vel_MaxOut: 10.0
+
+pitch_position_controller:
+    ros__parameters:
+        type: RM_hardware_interface/RMPositionSpeedController
+        joint: half_differential_controller/pitch_joint
+        effort_command_name: effort
+        speed_state_name: velocity
+        position_state_name: position
+        effort_state_name: effort
+        reference_timeout: 1.0
+        chainable: false
+        debug_mode: true
+        command_topic: ~/speed_position_command
+
+        pos_Kp: 6.0
+        pos_Ki: 0.0
+        pos_Intergral_Limit: 0.0
+        pos_MaxOut: 10.0
+
+        vel_Kp: 6.0
+        vel_Ki: 0.1
+        vel_Intergral_Limit: 1.0
+        vel_MaxOut: 10.0

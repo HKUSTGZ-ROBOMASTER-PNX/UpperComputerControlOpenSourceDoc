@@ -1,0 +1,130 @@
+remote_controller:
+  ros__parameters:
+    max_x: 3.0
+    max_y: 3.0
+    max_z: 3.0
+    keyboard_mousex_scale: -0.02
+    delta_x: 2.2
+    delta_y: 2.2
+    # delta_z: 0.5
+    bridge_topics: ["/rm_custom_controller_state/chassis_cmd_vel", "/up_bech/cmd_vel"]
+
+    control_source_switch_list: ["REMOTE_CHANNEL", "KEYBOARD_MOUSE"]
+
+    control_source_switch_keys: ["Q", "KEYL"]
+
+
+rm_manager:
+  ros__parameters:
+    # referee_port: ""
+    referee_port: "/dev/ttyRef"
+    image_port: "/dev/ttyImage"
+    disable_image_port_message_count_monitoring: false
+    disable_referee_port_message_count_monitoring: false
+
+gripper_open_close_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/STOP"
+    press_edge_action_topics: ["/gripper_controller/toggle"]
+    press_edge_action_types: ["bool"]
+    press_edge_action_bool_values: [true]
+    press_edge_action_float_values: [0.2] # no use
+
+keyboard_gripper_open_close_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/R"
+    press_edge_action_topics: ["/gripper_controller/toggle"]
+    press_edge_action_types: ["bool"]
+    press_edge_action_bool_values: [true]
+    press_edge_action_float_values: [0.2] # no use
+
+# supporter_zero_trigger:
+#   ros__parameters:qq
+#     input_topic: "/remote_controller/button/KEYR"
+#     press_edge_action_topics: ["/supporter/zero"]
+#     press_edge_action_types: ["bool"]
+#     press_edge_action_bool_values: [true]
+#     press_edge_action_float_values: [0.2] # no use
+
+
+# supporter_control_trigger:
+#   ros__parameters:
+#     input_topic: "/remote_controller/button/KEYR"
+#     press_edge_action_topics: ["/supporter/down", "/supporter/rise"]
+#     press_edge_action_types: ["bool", "bool"]
+#     press_edge_action_bool_values: [true, true]
+#     press_edge_action_float_values: [0.2, 0.4] # no
+    
+
+arm_pose_sender:
+  ros__parameters:
+    # 关节名称（必须与控制器一致）
+    joint_names: 
+      - j0
+      - j1
+      - j2
+      - j3
+      - j4
+      - end_differential_controller/j5
+      - end_differential_controller/j6
+    
+    # 预设姿态（pose_name: [q1, q2, q3, q4, q5, q6]）
+    # 所有角度单位为弧度
+    poses:
+
+      names: ["home", "pass_fluctuate", "pass_step", "see_tech_core", "hide_armour"]
+      # 零位姿态
+      home: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      
+      # 准备姿态
+      pass_fluctuate: [0.0, 1.2, 0.5, 0.0, 0.2, 0.0, 0.0]
+
+      pass_step: [0.0, 1.2, 0.5, 0.0, 0.2, 0.0, 0.0]
+
+      see_tech_core: [0.0, 0.4, 0.0, 0.0, -0.2, -0.3, 0.0]
+
+      hide_armour: [-0.14899063110351562, 1.3673763275146484, 0.10105323791503906, -0.54246425628662109, -0.051581382751464844, -0.015942259630884692, -1.3992061614990234]
+
+    # 频率限制（Hz）- 0 表示无限制
+    # 设置为 1.0 表示每秒最多触发一次
+    rate_limit: 1.0
+
+    duration: 1.0
+    
+    # 话题前缀（触发话题格式：<topic_prefix>/<pose_name>/trigger）
+    # topic_prefix: "/"
+    
+    # 命令发布话题
+    command_topic: "/arm_control_group_controller/joint_trajectory"
+
+arm_pose_pass_fluctuate_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/KEYB"
+    press_edge_action_topics: ["/arm_pose_sender/pass_fluctuate/trigger", "/arm_pose_sender/home/trigger"]
+    press_edge_action_types: ["bool", "bool"]
+    press_edge_action_bool_values: [true, true]
+    press_edge_action_float_values: [0.2, 0.4] # no use
+
+pass_fluctuate_pose_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/F"
+    press_edge_action_topics: ["/arm_pose_sender/pass_fluctuate/trigger"]
+    press_edge_action_types: ["bool"]
+    press_edge_action_bool_values: [true]
+    press_edge_action_float_values: [0.2] # no use
+
+home_pose_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/G"
+    press_edge_action_topics: ["/arm_pose_sender/home/trigger"]
+    press_edge_action_types: ["bool"]
+    press_edge_action_bool_values: [true]
+    press_edge_action_float_values: [0.2] # no use
+
+hide_armour_trigger:
+  ros__parameters:
+    input_topic: "/remote_controller/button/Z"
+    press_edge_action_topics: ["/arm_pose_sender/hide_armour/trigger"]
+    press_edge_action_types: ["bool"]
+    press_edge_action_bool_values: [true]
+    press_edge_action_float_values: [0.2] # no use

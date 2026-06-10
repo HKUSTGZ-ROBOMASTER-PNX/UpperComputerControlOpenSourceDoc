@@ -1,0 +1,8 @@
+<library path="rm_imu_g431_icm42688">
+  <class
+    name="RM_hardware_interface/RM_IMU_G431ICM42688"
+    base_class_type="RM_hardware_interface::CANDeviceInterface"
+    type="RM_hardware_interface::RM_IMU_G431ICM42688">
+      <description>robotmaster 用于 G431 ICM42688 IMU 的 CAN 通信插件</description>
+  </class>
+</library>

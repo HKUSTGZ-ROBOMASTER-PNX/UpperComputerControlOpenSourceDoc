@@ -1,0 +1,137 @@
+left_arm_servo:
+  ros__parameters:
+    moveit_servo:
+    ################################ GENERAL CONFIG ################################
+      thread_priority: 40
+      publish_period: 0.01
+      max_expected_latency: 0.1
+      move_group_name: left_arm_group
+      active_subgroup: "" # no use
+
+    ############################# INCOMING COMMAND SETTINGS ########################
+      pose_command_in_topic: "/custom_control/left_arm/pose_command"
+
+      cartesian_command_in_topic : "/custom_control/left_arm/cartesian_command" # no use
+      joint_command_in_topic : "/custom_control/left_arm/joint_command" # no use
+
+      command_in_type: "unitless" # no use
+
+      scale: # no use
+        linear: 0.5
+        rotational: 1.0
+        joint: 1.0
+
+      incoming_command_timeout: 0.1
+
+    ################################ TWIST SETTINGS #################################
+      apply_twist_commands_about_ee_frame: false # no use
+
+    ############################ POSE TRACKING SETTINGS #############################
+      pose_tracking:
+        linear_tolerance: 0.01 # m
+        angular_tolerance: 0.01 # radians
+
+    ############################## OUTGOING COMMAND SETTINGS #######################
+      status_topic: "~/status"
+      command_out_topic: "/left_arm_control_group_controller/joint_trajectory"
+      command_out_type: "trajectory_msgs/JointTrajectory"
+      publish_joint_positions: true
+      publish_joint_velocities: true
+      publish_joint_accelerations: false
+
+    ############################## PLANNING SCENE MONITOR ##########################
+      monitored_planning_scene_topic: "/planning_scene"
+      joint_topic: "/joint_states"
+      check_octomap_collisions: false # 是否监听更新的碰撞信息来进行检查
+      is_primary_planning_scene_monitor: false
+
+    ############################### SMOOTHING PLUGIN ###############################
+      use_smoothing: true
+      smoothing_filter_plugin_name: "online_signal_smoothing::ButterworthFilterPlugin"
+
+    ############################# COLLISION MONITOR ################################
+      check_collisions: true
+      self_collision_proximity_threshold: 0.01
+      scene_collision_proximity_threshold: 0.02
+      collision_check_rate: 10.0
+
+    ############################# SINGULARITY CHECKING #############################
+      lower_singularity_threshold: 2500.0
+      hard_stop_singularity_threshold: 1000000.0
+      leaving_singularity_threshold_multiplier: 2.0
+      singularity_step_scale: 0.01
+
+    ############################### JOINT LIMITING #################################
+      halt_all_joints_in_joint_mode: true # Halt all joints in joint mode, else halt only the joints at their limit
+      halt_all_joints_in_cartesian_mode: true # Halt all joints in cartesian mode, else halt only the joints at their limit
+      joint_limit_margins: [0.01]
+      override_velocity_scaling_factor: 1.0 # ?
+
+right_arm_servo:
+  ros__parameters:
+    moveit_servo:
+    ################################ GENERAL CONFIG ################################
+      thread_priority: 40
+      publish_period: 0.01
+      max_expected_latency: 0.1
+      move_group_name: right_arm_group
+      active_subgroup: "" # no use
+
+    ############################# INCOMING COMMAND SETTINGS ########################
+      pose_command_in_topic: "/custom_control/right_arm/pose_command"
+
+      cartesian_command_in_topic : "/custom_control/right_arm/cartesian_command" # no use
+      joint_command_in_topic : "/custom_control/right_arm/joint_command" # no use
+
+      command_in_type: "unitless" # no use
+
+      scale: # no use
+        linear: 0.5
+        rotational: 1.0
+        joint: 1.0
+
+      incoming_command_timeout: 0.1
+
+    ################################ TWIST SETTINGS #################################
+      apply_twist_commands_about_ee_frame: false # no use
+
+    ############################ POSE TRACKING SETTINGS #############################
+      pose_tracking:
+        linear_tolerance: 0.01 # m
+        angular_tolerance: 0.01 # radians
+
+    ############################## OUTGOING COMMAND SETTINGS #######################
+      status_topic: "~/status"
+      command_out_topic: "/right_arm_control_group_controller/joint_trajectory"
+      command_out_type: "trajectory_msgs/JointTrajectory"
+      publish_joint_positions: true
+      publish_joint_velocities: true
+      publish_joint_accelerations: false
+
+    ############################## PLANNING SCENE MONITOR ##########################
+      monitored_planning_scene_topic: "/planning_scene"
+      joint_topic: "/joint_states"
+      check_octomap_collisions: false # 是否监听更新的碰撞信息来进行检查
+      is_primary_planning_scene_monitor: false
+
+    ############################### SMOOTHING PLUGIN ###############################
+      use_smoothing: true
+      smoothing_filter_plugin_name: "online_signal_smoothing::ButterworthFilterPlugin"
+
+    ############################# COLLISION MONITOR ################################
+      check_collisions: true
+      self_collision_proximity_threshold: 0.01
+      scene_collision_proximity_threshold: 0.02
+      collision_check_rate: 10.0
+
+    ############################# SINGULARITY CHECKING #############################
+      lower_singularity_threshold: 2500.0
+      hard_stop_singularity_threshold: 10000.0
+      leaving_singularity_threshold_multiplier: 2.0
+      singularity_step_scale: 0.01
+
+    ############################### JOINT LIMITING #################################
+      halt_all_joints_in_joint_mode: true # Halt all joints in joint mode, else halt only the joints at their limit
+      halt_all_joints_in_cartesian_mode: true # Halt all joints in cartesian mode, else halt only the joints at their limit
+      joint_limit_margins: [0.01]
+      override_velocity_scaling_factor: 0.0 # ?

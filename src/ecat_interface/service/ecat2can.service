@@ -1,0 +1,17 @@
+[Unit]
+Description=ECAT2CAN Service
+After=network.target vcan_manager.service
+Requires=vcan_manager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/ecat2can.launch.sh
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

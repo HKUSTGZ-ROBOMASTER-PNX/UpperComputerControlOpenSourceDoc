@@ -1,0 +1,44 @@
+auto_up_bench:
+    ros__parameters:
+        trigger_service_name: "~/trigger"
+        action_name: "~/execute"
+
+        arm_support_service_name: "/trajectory_sender/up_step_arm_support"
+        arm_support_wait_for_service_timeout_sec: 2.0
+        arm_support_response_timeout_sec: 5.0
+        get_chassis_control_source_list_service_name: "/remote_controller/get_chassis_control_source_list"
+        get_current_chassis_control_source_service_name: "/remote_controller/get_current_chassis_control_source"
+        set_current_chassis_control_source_service_name: "/remote_controller/set_current_chassis_control_source"
+        chassis_control_source_wait_for_service_timeout_sec: 2.0
+        chassis_control_source_response_timeout_sec: 5.0
+
+        # Placeholder values. Replace with measured timings before real deployment.
+        wait_after_arm_support_sec: 1.5
+        wait_after_rear_support_enable_sec: 1.6
+
+        chassis_twist_topic: "/up_bech/cmd_vel"
+        chassis_twist_frame_id: "base_link"
+        twist_publish_rate_hz: 20.0
+
+        # [lx, ly, lz, ax, ay, az]
+        first_motion_twist: [3.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        first_motion_duration_sec: 1.3
+
+        arm_raise_topic: "/arm_pose_sender/pass_step/trigger"
+        wait_after_arm_raise_sec: 0.5
+
+        rear_support_enable_topics: ["/supporter/down"]
+
+        second_motion_twist: [3.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        second_motion_duration_sec: 1.0
+
+        rear_support_retract_topics: ["/supporter/rise"]
+        arm_home_topic: "/arm_pose_sender/home/trigger"
+
+auto_up_bench_trigger:
+    ros__parameters:
+        input_topic: "/remote_controller/button/Q"
+        service_name: "auto_up_bench/trigger"
+        subscription_queue_size: 1
+        wait_for_service_timeout_sec: 2.0
+        service_response_timeout_sec: 9.0

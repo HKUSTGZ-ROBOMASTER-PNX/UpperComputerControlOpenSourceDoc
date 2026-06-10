@@ -1,0 +1,51 @@
+mounts:
+  - name: "left_arm_pos0_out"
+    service: "~/left_arm_pos0_out"
+    trajectory_topic: "/left_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/core/control_debug/arm_trajectory_record_replay/config/trajectories/left_arm_pos0_out.yaml"
+
+  - name: "left_arm_pos0_get"
+    service: "~/left_arm_pos0_get"
+    trajectory_topic: "/left_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/core/control_debug/arm_trajectory_record_replay/config/trajectories/left_arm_pos0_get.yaml"
+
+  - name: "left_arm_pos1_get"
+    service: "~/left_arm_pos1_get"
+    trajectory_topic: "/left_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/core/control_debug/arm_trajectory_record_replay/config/trajectories/left_arm_pos1_get.yaml"
+
+  - name: "left_arm_pos1_out"
+    service: "~/left_arm_pos1_out"
+    trajectory_topic: "/left_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/core/control_debug/arm_trajectory_record_replay/config/trajectories/left_arm_pos1_out.yaml"
+
+
+  - name: "right_stage3"
+    service: "~/right_stage3"
+    trajectory_topic: "/right_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/right_arm_recorded_trajectory.yaml"
+
+  - name: "left_get_5"
+    service: "~/left_get_5"
+    trajectory_topic: "/left_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/left_arm_recorded_trajectory_get_5.yaml"
+
+  - name: "right_get_5"
+    service: "~/right_get_5"
+    trajectory_topic: "/right_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/right_arm_recorded_trajectory_get_5.yaml"
+
+  - name: "right_stage1_1"
+    service: "~/right_stage1_1"
+    trajectory_topic: "/right_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/right_arm_recorded_trajectory_stage_1.yaml"
+
+  - name: "right_stage3_1"
+    service: "~/right_stage3_1"
+    trajectory_topic: "/right_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/right_arm_recorded_trajectory_stage_3_1.yaml"
+
+  - name: "right_stage3_2"
+    service: "~/right_stage3_2"
+    trajectory_topic: "/right_arm_control_group_controller/joint_trajectory"
+    trajectory_file: "/home/pnx/code/RMController/right_arm_recorded_trajectory_stage_3_2.yaml"
