@@ -206,7 +206,16 @@ core/rm_chasis_power_controller/QUICKSTART.md
 core/rm_chasis_power_controller/launch/fit_chasis/config/ros2_controller.yaml
 ```
 
-### 2.4 使用风险
+### 2.4 开源致谢
+
+底盘功率控制的建模、限幅和参数拟合思路离不开 RoboMaster 社区已有开源资料的启发。特别感谢以下队伍的公开分享：
+
+- 香港科技大学 ENTERPRIZE 战队：[【RM2024-功率控制算法开源（含舵轮，轮腿，全自动调参）】香港科技大学ENTERPRIZE战队](https://bbs.robomaster.com/article/54121?source=4)。
+- 西交利物浦大学：[【RM2023-电机功率模型与功率控制开源】西交利物浦大学](https://bbs.robomaster.com/article/9438?source=4)。
+
+本工程的功率控制实现仍以当前源码中的 controller 链路和实车参数为准；阅读上述开源时，建议重点对照功率模型形式、限幅策略、参数辨识流程和超级电容/裁判系统约束的处理方式。
+
+### 2.5 使用风险
 
 - `chasis` 是源码拼写，controller 名称和 topic 都要保持一致。
 - 功率限制效果依赖 `k1/k2/alpha` 准确性，换底盘、换轮、电机参数变化后应重新拟合。

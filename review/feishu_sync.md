@@ -758,3 +758,29 @@ Fetch 回读验证：
 
 本地检查：
 - `git diff --check` 通过。
+
+## 增量同步 2026-06-10 - 09 章底盘功率控制开源致谢
+
+触发原因：用户要求在底盘功率控制部分鸣谢 RoboMaster 社区中两所学校的功率控制开源资料。
+
+来源核对：
+- `https://bbs.robomaster.com/article/54121?source=4` 页面标题为 `【RM2024-功率控制算法开源（含舵轮，轮腿，全自动调参）】香港科技大学ENTERPRIZE战队`。
+- `https://bbs.robomaster.com/article/9438?source=4` 页面标题为 `【RM2023-电机功率模型与功率控制开源】西交利物浦大学`。
+
+本地变更：
+- `report/09_arm_and_chassis_power_features.md` 在 `ParamFitController` 之后新增 `### 2.4 开源致谢`。
+- 鸣谢香港科技大学 ENTERPRIZE 战队和西交利物浦大学的公开分享，并提示读者可对照功率模型形式、限幅策略、参数辨识流程和超级电容/裁判系统约束处理方式。
+- 原 `### 2.4 使用风险` 顺延为 `### 2.5 使用风险`。
+
+飞书覆盖结果：
+
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/09_arm_and_chassis_power_features.md` | `Gm0WdAsC3oMQo5xWqgcc2oijnHd` | success | 16 | 16 | none |
+
+Fetch 回读验证：
+- 远端命中 `### 2.4 开源致谢`、`香港科技大学 ENTERPRIZE 战队`、`西交利物浦大学`、`bbs.robomaster.com/article/54121`、`bbs.robomaster.com/article/9438`。
+
+本地检查：
+- `rg -n "开源致谢|香港科技大学|西交利物浦|RM2024-功率控制|RM2023-电机功率|### 2\\.5" report/09_arm_and_chassis_power_features.md` 命中预期内容。
+- `git diff --check` 通过。
