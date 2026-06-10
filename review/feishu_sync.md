@@ -509,6 +509,27 @@ Fetch 回读验证：
 
 本地检查：
 - `git diff --check` 通过。
+
+## 增量同步 2026-06-10 - 01 章补充 controller_manager 插件关系
+
+触发原因：用户要求在整体框架介绍中说明 controller 和 hardware interface 在 `controller_manager` 中的地位是插件。
+
+本地变更：
+- `01_overall_architecture.md` 在总体数据方向图后补充说明：`controller_manager` 是 ros2_control 中运行时装载、配置、激活和调度插件的核心节点。
+- 明确 hardware interface 插件由 `<ros2_control>` 中的 `<hardware><plugin>` 声明，例如 `RM_hardware_interface/RM_CanDeviceHardwareInterface`。
+- 明确 controller 插件由 controller YAML 中的 `type: <plugin_name>` 声明，例如 `rm_joint_trajectory_controller/JointTrajectoryController`、`RMMitController`、`RMChasisPowerController`。
+- 说明新增硬件抽象或新增控制器时，应实现并导出符合 ros2_control/pluginlib 约定的插件，通常不需要修改 `controller_manager` 本身。
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/01_overall_architecture.md` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 25 | 25 | none |
+
+Fetch 回读验证：
+- 远端命中 `运行时装载、配置、激活和调度插件`、`hardware interface 插件`、`controller 插件`、`通常不需要修改` 和 `controller_manager`。
+
+本地检查：
+- `git diff --check` 通过。
 - `rg -n -- "/home/pnx|/path/to|D:\\|C:\\" src report` 无命中。
 
 ## 增量同步 2026-06-10 - 移除非电机插件说明

@@ -31,6 +31,13 @@ SocketCAN can0..canN  (当前 CAN 设备接入方式)
         +--> Sland CAN/slcan/原生 SocketCAN USB2CAN --> 物理 CAN
 ```
 
+在 ros2_control 中，`controller_manager` 是运行时装载、配置、激活和调度插件的核心节点。它本身不实现具体机械臂、底盘或电机控制逻辑，也不直接解析某个 CAN 设备协议；这些能力分别由两类插件提供：
+
+- hardware interface 插件：在 `<ros2_control>` 的 `<hardware><plugin>...</plugin></hardware>` 中声明，例如本工程的 `RM_hardware_interface/RM_CanDeviceHardwareInterface`。它负责向 `controller_manager` 暴露 state/command interface，并在 `read()`/`write()` 中把这些接口映射到底层设备通信。
+- controller 插件：在 controller YAML 中通过 `type: <plugin_name>` 声明，例如 `rm_joint_trajectory_controller/JointTrajectoryController`、`RM_hardware_interface/RMMitController`、`RM_hardware_interface/RMChasisPowerController`。它们由 `controller_manager` 加载后 claim 对应接口，并在控制周期内读取 state/reference、写出 command/reference。
+
+因此，新增硬件抽象或新增控制器时，核心工作是实现并导出符合 ros2_control/pluginlib 约定的插件，再在 robot description 或 controller YAML 中配置它；通常不需要修改 `controller_manager` 本身。
+
 ## 2. 仓库之间的依赖关系
 
 这里的依赖关系按四个开源仓库的边界理解，而不是按每个 `package.xml` 展开包级依赖树。读整车框架时，可以先把四个仓库看成四个职责块：
