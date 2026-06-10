@@ -72,7 +72,7 @@ joint_state_broadcaster
 `rm26_version3_engineering_model.ros2_control.xacro` 定义 4 个 CAN 硬件组：
 
 ```text
-can0: chasis_hardware        -> C620 底盘 + 超级电容
+can0: chasis_hardware        -> C620 底盘
 can1: supporter_hardware     -> image_pitch_motor
 can2: j0j3_hardware          -> j0..j3 DM MIT
 can3: j4j6end_hardware       -> j4 DM MIT + j5/j6/end effort

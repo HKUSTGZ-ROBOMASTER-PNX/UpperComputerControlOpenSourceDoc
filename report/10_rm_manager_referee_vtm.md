@@ -139,15 +139,13 @@ content_id + sender_id + receiver_id + user_data
 
 `rm26_ui_hub` 在整机 launch 中启动多个 UI 节点，用于显示主从臂状态、底盘控制源、能量机关控制、夹爪状态、线条和字符串 topic。
 
-## 6. 自定义控制器状态与 IMU
+## 6. 自定义控制器状态
 
 `rm_custom_controller_state` 订阅 `rm_message/msg/CustomController`，解析 30 字节数据为关节状态、通道和 GPIO，发布：
 
 - `sensor_msgs/msg/JointState`
 - 可选底盘 `TwistStamped`
 - `~/gpio0_state` 到 `~/gpio7_state`
-
-`rm_custom_controller_imu` 同样消费 `CustomController`，但协议格式不同：首字节区分四元数/位置包和通道/GPIO 包。部署时必须确认图传端发送的数据格式，否则两个节点不能随意混用。
 
 ## 7. 使用前需要核对的官方协议项
 

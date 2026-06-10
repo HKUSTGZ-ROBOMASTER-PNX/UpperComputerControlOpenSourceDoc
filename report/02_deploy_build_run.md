@@ -193,7 +193,7 @@ source install/setup.bash
 
 | 硬件组 | `can_port` | 内容 |
 | --- | --- | --- |
-| `chasis_hardware` | `can0` | 四个 C620 底盘轮电机、超级电容 |
+| `chasis_hardware` | `can0` | 四个 C620 底盘轮电机 |
 | `supporter_hardware` | `can1` | 当前启用 `image_pitch_motor`；左右 supporter 电机配置保留但被注释 |
 | `j0j3_hardware` | `can2` | 机械臂 j0-j3 DM MIT 电机 |
 | `j4j6end_hardware` | `can3` | 机械臂 j4、末端差动电机、夹爪 |

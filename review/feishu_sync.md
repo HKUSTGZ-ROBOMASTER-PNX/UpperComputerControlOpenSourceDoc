@@ -510,3 +510,37 @@ Fetch 回读验证：
 本地检查：
 - `git diff --check` 通过。
 - `rg -n -- "/home/pnx|/path/to|D:\\|C:\\" src report` 无命中。
+
+## 增量同步 2026-06-10 - 移除非电机插件说明
+
+触发原因：用户要求本开源报告聚焦电机控制，删除报告中 IMU 插件相关部分；RMSuperCap 同样不作为本次开源报告内容。
+
+本地变更：
+- `README.md` 的源码概览改为只列 `RM_CanDeviceHardwareInterface`、DJI/DM 电机和 SocketCAN 驱动封装。
+- `01_overall_architecture.md` 的物理 CAN 末端设备改为 DJI/DM 电机等 CAN 设备。
+- `02_deploy_build_run.md`、`08_control_launch_data_flow.md` 的 v3 底盘硬件说明移除超级电容描述。
+- `06_existing_hardware_interface_usage.md` 删除 IMU 插件和超级电容插件两个小节，整机 v3 硬件表只保留电机设备，并重排后续章节编号。
+- `10_rm_manager_referee_vtm.md` 删除自定义控制器 IMU 描述，小节标题改为自定义控制器状态。
+
+飞书覆盖命令模式：
+```powershell
+lark-cli docs +update --as user --api-version v2 --doc <doc_token> --command overwrite --doc-format markdown --content @report/<file>.md --format json
+```
+
+覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings | 禁用关键词命中 |
+|---|---|---|---:|---:|---|---|
+| `report/README.md` | `DsPFdsuV7ob6GYxCXk3cZRk9nKg` | success | 16 | 17 | none | none |
+| `report/01_overall_architecture.md` | `PtN8dWLoCoiRFVxhpeec5AF4nEf` | success | 22 | 23 | none | none |
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 32 | 33 | none | none |
+| `report/06_existing_hardware_interface_usage.md` | `Lse3dLSoYocXb3xDXPgcgOMAnOg` | success | 15 | 15 | none | none |
+| `report/08_control_launch_data_flow.md` | `EXpUd48qaobgZwxSKokcWhb0nHb` | success | 19 | 19 | none | none |
+| `report/10_rm_manager_referee_vtm.md` | `DEUhd0jaXoJIk9xDknkcBF80nkd` | success | 11 | 14 | none | none |
+
+Fetch 回读验证：
+- 远端 README、01、02、06、08、10 均未命中 `IMU`、`imu`、`RMSuperCap`、`SuperCap`、`supercap`、`超级电容`、`RM_IMU`、`ICM42688`、`G431`、`power_sensor`。
+
+本地检查：
+- `rg -n "IMU|imu|RMSuperCap|SuperCap|supercap|超级电容|RM_IMU|ICM42688|G431" report` 无命中。
+- `rg -n "power_sensor|cap_state|cap_voltage|input_power|cap_power|fly_extra|battery_consumption" report` 无命中。
+- `git diff --check` 通过。

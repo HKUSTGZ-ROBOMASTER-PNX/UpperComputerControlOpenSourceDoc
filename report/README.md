@@ -12,7 +12,7 @@
 
 | 源码目录 | 主要内容 | 报告重点 |
 | --- | --- | --- |
-| `src/RM/RMHardwearInterface/` | `RM_CanDeviceHardwareInterface`、DJI/DM 电机、IMU、超级电容、SocketCAN 驱动封装 | 硬件接口、CAN 设备开发、现有设备用法 |
+| `src/RM/RMHardwearInterface/` | `RM_CanDeviceHardwareInterface`、DJI/DM 电机、SocketCAN 驱动封装 | 硬件接口、CAN 设备开发、现有设备用法 |
 | `src/RM/RMController/` | ros2_control 控制器、MoveIt 模型、整机 v3 launch、机械臂与底盘应用节点 | controller 编写、整车数据流、机械臂与底盘功率控制 |
 | `src/RM/RMManager/` | 裁判系统/图传串口解析、`rm_message`、UI、遥控器映射 | 裁判系统通信、遥控输入、UI 绘制 |
 | `src/ecat_interface/` | SOEM/EtherCAT、`rm_ecat2can`、vcan manager、SocketCAN 桥接 | EtherCAT-CAN 桥接、vcan/Sland CAN 替代路径 |

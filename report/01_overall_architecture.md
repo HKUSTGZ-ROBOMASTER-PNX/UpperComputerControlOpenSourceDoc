@@ -67,7 +67,7 @@ RMHardwearInterface
   -- SocketCAN can0..canN -->
 ecat_interface / Sland CAN / 原生 SocketCAN 设备
   -- 物理 CAN -->
-电机、IMU、超级电容等 CAN 设备
+DJI/DM 电机等 CAN 设备
 ```
 
 `ecat_interface` 和 Sland CAN 是同一位置的两种替代路径：整车控制框架只看到 `can_port`，例如 v3 模型中把底盘、云台/辅助机构、机械臂不同 CAN 段分别配置到 `can0`、`can1`、`can2`、`can3`。这些接口可以来自 ecat2can 创建/桥接的 vcan，也可以来自 Sland CAN 这类 USB2CAN 设备注册出的 SocketCAN 口。对于上层 controller 来说，通信链路的变化不应改变它声明和使用的 joint/sensor/gpio interface。

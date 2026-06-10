@@ -1,6 +1,6 @@
 # 06 现有 hardware interface 功能与使用
 
-本章介绍仓库中已经实现的硬件接口和 CAN 设备插件。主入口统一是 `RM_hardware_interface/RM_CanDeviceHardwareInterface`。
+本章介绍仓库中已经实现的硬件接口和电机类 CAN 设备插件。主入口统一是 `RM_hardware_interface/RM_CanDeviceHardwareInterface`。
 
 ## 1. RM_CanDeviceHardwareInterface
 
@@ -127,52 +127,7 @@ RM_hardware_interface/DMMotor
 - `j0..j4` 为 DM MIT 模式。
 - `j5_joint_motor`、`j6_joint_motor`、`end_joint` 为 effort 模式，用于末端差动和夹爪。
 
-## 4. IMU 插件
-
-插件名：
-
-```text
-RM_hardware_interface/RM_IMU_G431ICM42688
-```
-
-配置为 `<sensor>`。该插件依赖连续帧顺序，测试配置要求 `read_all_frames=true`，否则按 ID 去重可能破坏 `0xC5/0xC6` 这类成对帧处理。
-
-常用参数：
-
-| 参数 | 说明 |
-| --- | --- |
-| `base_link` | TF 父坐标系 |
-| `child_link` | TF 子坐标系 |
-| `debug` | 调试输出 |
-| `pair_timeout_ms` | 成对帧超时 |
-
-IMU 插件不向 ros2_control 导出 state interface 或 command interface，正式输出是 `base_link -> child_link` TF；`debug=true` 时额外发布四元数等调试 topic。因为它依赖 `0xC5/0xC6` 这类成对帧，实际使用时应让所属硬件组配置 `read_all_frames=true`。
-
-## 5. 超级电容插件
-
-插件名：
-
-```text
-RM_hardware_interface/RMSuperCap
-```
-
-典型配置：
-
-```xml
-<sensor name="power_sensor">
-  <param name="type">RM_hardware_interface/RMSuperCap</param>
-  <param name="can_id">0xB4</param>
-  <param name="send_can_id">0xC5</param>
-  <param name="power_limit">45</param>
-  <param name="debug">true</param>
-</sensor>
-```
-
-状态接口：`cap_state`、`cap_voltage`、`input_power`、`cap_power`。
-
-代码实际导出的 command interface 只有 `fly_extra`、`battery_consumption`；`power_limit` 是参数，不是 command interface。`can_id` 与 `send_can_id` 必填，`power_limit` 未配置时源码默认 `50.0`。README 中部分 command interface 描述和代码不完全一致，使用时以源码为准。
-
-## 6. 整机 v3 硬件配置
+## 4. 整机 v3 硬件配置
 
 关键文件：
 
@@ -184,12 +139,12 @@ src/RM/RMController/core/test/rm26_version3_engineering_model_moveit/config/rm26
 
 | ros2_control name | CAN 口 | 设备 |
 | --- | --- | --- |
-| `chasis_hardware` | `can0` | `fl/fr/rl/rr_joint` C620，`power_sensor` 超级电容 |
+| `chasis_hardware` | `can0` | `fl/fr/rl/rr_joint` C620 |
 | `supporter_hardware` | `can1` | `image_pitch_motor` C610 |
 | `j0j3_hardware` | `can2` | `j0..j3` DM MIT |
 | `j4j6end_hardware` | `can3` | `j4` DM MIT，`j5/j6/end` DM effort |
 
-## 7. 调试 topic
+## 5. 调试 topic
 
 `debug=true` 时硬件接口发布：
 
@@ -202,8 +157,7 @@ src/RM/RMController/core/test/rm26_version3_engineering_model_moveit/config/rm26
 
 这些 topic 适合定位 CAN 口是否有反馈、控制循环是否抖动、写帧是否异常。
 
-## 8. 已知风险
+## 6. 已知风险
 
 - `RMHardwearInterface` 拼写保留源码现状。
 - 个别 README 和代码不一致，报告中以源码为准。
-- IMU 这类需要完整帧序列的设备不能使用默认去重读取模式。
