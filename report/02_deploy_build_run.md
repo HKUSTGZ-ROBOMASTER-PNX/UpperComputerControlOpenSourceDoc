@@ -56,32 +56,14 @@ docker info
 
 ### 2.1 干净 Ubuntu 24.04 安装 ROS 2 Jazzy
 
-如果机器或容器里还没有 ROS 2 Jazzy，先按官方 Jazzy deb 安装流程配置 Ubuntu Noble 24.04。下面命令面向普通 Ubuntu 用户；如果在 root 容器中执行，可去掉 `sudo`。
+如果机器或容器里还没有 ROS 2 Jazzy，直接按 ROS 2 官方 Ubuntu deb 安装教程配置 Ubuntu Noble 24.04：<https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html>。
+
+完成官方教程后，确认当前终端可以 source Jazzy 环境：
 
 ```bash
-sudo apt update
-sudo apt install -y locales software-properties-common curl ca-certificates
-sudo locale-gen en_US en_US.UTF-8
-sudo update-locale LC_ALL=en_US.UTF-8 LANG=en_US.UTF-8
-export LANG=en_US.UTF-8
-
-sudo add-apt-repository universe -y
-sudo apt update
-export ROS_APT_SOURCE_VERSION=$(
-  curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest \
-    | grep -F "tag_name" | awk -F'"' '{print $4}'
-)
-curl -L -o /tmp/ros2-apt-source.deb \
-  "https://github.com/ros-infrastructure/ros-apt-source/releases/download/${ROS_APT_SOURCE_VERSION}/ros2-apt-source_${ROS_APT_SOURCE_VERSION}.$(. /etc/os-release && echo ${UBUNTU_CODENAME:-${VERSION_CODENAME}})_all.deb"
-sudo dpkg -i /tmp/ros2-apt-source.deb
-
-sudo apt update
-sudo apt upgrade -y
-sudo apt install -y ros-jazzy-desktop ros-dev-tools
 source /opt/ros/jazzy/setup.bash
+ros2 --help
 ```
-
-`ros-jazzy-desktop` 更适合开发机和验证环境；如果是无图形界面的最小部署机，也可以先装 `ros-jazzy-ros-base`，再依赖后续 `rosdep install` 补齐工程需要的 ROS 包。
 
 依赖安装原则：
 
@@ -172,12 +154,11 @@ colcon build --cmake-args -DDEBUG=ON
 source install/setup.bash
 ```
 
-再构建 RM 控制框架工作区。若需要在同一终端中使用 ecat2can 相关包，可以先 source `~/rm26_ecat_ws/install/setup.bash`，再对 RM 工作区执行 rosdep 和 colcon：
+再构建 RM 控制框架工作区：
 
 ```bash
 cd ~/rm26_upper_ws
 source /opt/ros/jazzy/setup.bash
-source ~/rm26_ecat_ws/install/setup.bash
 rosdep install --from-paths src --ignore-src -r -y
 colcon build --cmake-args -DDEBUG=ON
 source install/setup.bash

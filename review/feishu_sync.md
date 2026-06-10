@@ -510,6 +510,30 @@ Fetch 回读验证：
 本地检查：
 - `git diff --check` 通过。
 
+## 增量同步 2026-06-10 - 02 章精简 ROS 2 Jazzy 安装与 RM 工作区构建
+
+触发原因：用户要求 `安装 ROS 2 Jazzy` 部分直接采用官方教程，给链接即可；同时指出部署章中不存在“同一终端使用 ecat2can 相关包”的需求，应删除该描述。
+
+本地变更：
+- `02_deploy_build_run.md` 的 `干净 Ubuntu 24.04 安装 ROS 2 Jazzy` 小节删除手写 apt source、`ros2-apt-source`、`ros-jazzy-desktop` 等安装命令。
+- 改为直接引用 ROS 2 Jazzy 官方 Ubuntu deb 安装教程：`https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html`。
+- 保留安装后校验命令：`source /opt/ros/jazzy/setup.bash` 和 `ros2 --help`。
+- `安装依赖并构建` 中删除“若需要在同一终端中使用 ecat2can 相关包，可以先 source ecat workspace”的描述。
+- RM 工作区构建命令删除 `source ~/rm26_ecat_ws/install/setup.bash`。
+
+飞书覆盖结果：
+| 本地文件 | doc token | 覆盖结果 | update revision_id | fetch revision_id | warnings |
+|---|---|---|---:|---:|---|
+| `report/02_deploy_build_run.md` | `NahSd3r87o4pu3xIvagcqEGWnLb` | success | 48 | 48 | none |
+
+Fetch 回读验证：
+- 远端正文命中 `docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html`、`ros2 --help`、`再构建 RM 控制框架工作区`。
+- 远端正文中未见旧的 ROS apt source 安装块，也未见 RM 工作区构建命令中的 `source ~/rm26_ecat_ws/install/setup.bash`。
+
+本地检查：
+- `rg -n "ros2-apt-source|ROS_APT_SOURCE_VERSION|source ~/rm26_ecat_ws/install/setup.bash|ecat2can 相关包|ros-jazzy-desktop|ros-jazzy-ros-base" report/02_deploy_build_run.md` 无命中。
+- `git diff --check` 通过。
+
 ## 增量同步 2026-06-10 - 流程图改用 Mermaid
 
 触发原因：用户希望报告中的流程图如果可以就使用 Mermaid 绘制。
